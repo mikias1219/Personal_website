@@ -84,7 +84,7 @@ export default async function CaseStudy({
           <div>
             <ul className="mb-5 flex flex-wrap gap-2">
               {project.origin === "company" ? (
-                <li className="btn-grad inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold text-on-accent">
+                <li className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-sm font-semibold text-accent">
                   <Building2 className="size-3.5" aria-hidden /> {project.org}
                 </li>
               ) : (

@@ -69,9 +69,9 @@ export function ContactForm() {
       onSubmit={submit}
       noValidate
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))]">
         {(["name", "email"] as const).map((name) => (
-          <div className="grid gap-1.5" key={name}>
+          <div className="grid min-w-0 gap-1.5" key={name}>
             <label htmlFor={`contact-${name}`} className="text-sm font-semibold">
               {name === "name" ? "Your name" : "Email address"}
             </label>
@@ -84,7 +84,7 @@ export function ContactForm() {
               maxLength={name === "email" ? 254 : 100}
               aria-invalid={!!errors[name]}
               aria-describedby={errors[name] ? `${name}-error` : undefined}
-              className="min-h-12 rounded-xl border border-line bg-bg px-3.5 outline-none focus:border-accent focus:ring-4 focus:ring-accent/15"
+              className="min-h-12 w-full min-w-0 rounded-xl border border-line bg-bg px-3.5 outline-none focus:border-accent focus:ring-4 focus:ring-accent/15"
             />
             {errors[name] ? (
               <p id={`${name}-error`} className="text-sm text-danger">
@@ -108,7 +108,7 @@ export function ContactForm() {
           placeholder="A role, a product idea, a problem to solve…"
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? "message-error" : undefined}
-          className="min-h-32 resize-y rounded-xl border border-line bg-bg px-3.5 py-3 outline-none focus:border-accent focus:ring-4 focus:ring-accent/15"
+          className="min-h-32 w-full min-w-0 resize-y rounded-xl border border-line bg-bg px-3.5 py-3 outline-none focus:border-accent focus:ring-4 focus:ring-accent/15"
         />
         {errors.message ? (
           <p id="message-error" className="text-sm text-danger">

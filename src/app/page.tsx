@@ -1,5 +1,4 @@
 import { Hero } from "@/components/Hero";
-import { TechMarquee } from "@/components/TechMarquee";
 import {
   WorkSection,
   ExperienceSection,
@@ -13,7 +12,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <TechMarquee />
       <WorkSection />
       <ExperienceSection />
       <SkillsSection />

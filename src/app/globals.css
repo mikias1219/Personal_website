@@ -33,14 +33,14 @@
   --danger: #b42318;
   --ok: #067647;
   --shadow: 0 1px 2px rgb(11 16 32 / 0.04), 0 12px 32px -16px rgb(40 50 120 / 0.22);
-  --glow: 0 10px 40px -12px rgb(67 56 202 / 0.45);
+  --glow: 0 12px 32px -18px rgb(40 50 120 / 0.35);
   --overlay: rgb(11 16 32 / 0.45);
   --header-h: 4.5rem;
   --grad: linear-gradient(120deg, var(--accent), var(--accent-2));
   color-scheme: light;
 }
 
-/* Dark theme (default) */
+/* Dark theme */
 :root[data-theme="dark"] {
   --bg: #060914;
   --surface: #0d1325;
@@ -55,7 +55,7 @@
   --danger: #fca5a5;
   --ok: #6ee7a8;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 20px 50px -24px rgb(0 0 0 / 0.7);
-  --glow: 0 10px 50px -10px rgb(139 155 255 / 0.4);
+  --glow: 0 16px 40px -20px rgb(0 0 0 / 0.8);
   --overlay: rgb(0 0 0 / 0.65);
   color-scheme: dark;
 }
@@ -198,74 +198,37 @@ body {
 
 /* ───────── Design system ───────── */
 
+/* One solid accent. No gradient text or buttons. */
 .grad-text {
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 
 .btn-grad {
-  background: var(--grad);
+  background: var(--accent);
   border: 1px solid transparent;
-  box-shadow: var(--glow);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
 }
 .btn-grad:hover {
-  filter: brightness(1.08);
+  background: color-mix(in srgb, var(--accent) 88%, var(--text));
 }
 
 .glass {
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
-  border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid var(--line);
 }
 
-/* Card with a gradient hairline on hover */
+/* Cards: a quiet border change on hover, no lift or glow */
 .card-glow {
   position: relative;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.2s ease;
 }
 .card-glow:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
-  box-shadow: var(--shadow), var(--glow);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
 }
 
-/* Hero backdrop */
-.aurora {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-.aurora::before,
-.aurora::after {
-  content: "";
-  position: absolute;
-  width: 46rem;
-  height: 46rem;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.32;
-  animation: drift 18s ease-in-out infinite alternate;
-}
-.aurora::before {
-  top: -18rem;
-  left: -10rem;
-  background: var(--accent);
-}
-.aurora::after {
-  top: -8rem;
-  right: -14rem;
-  background: var(--accent-2);
-  animation-delay: -9s;
-}
-:root:not([data-theme="dark"]) .aurora::before,
-:root:not([data-theme="dark"]) .aurora::after {
-  opacity: 0.16;
-}
+/* Hero backdrop: a faint grid that fades out, nothing else */
 .grid-bg {
   position: absolute;
   inset: 0;
@@ -275,14 +238,9 @@ body {
     linear-gradient(var(--line) 1px, transparent 1px),
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 56px 56px;
-  opacity: 0.5;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
-}
-@keyframes drift {
-  to {
-    transform: translate3d(5rem, 3rem, 0) scale(1.1);
-  }
+  opacity: 0.35;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 0%, #000 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 0%, #000 20%, transparent 70%);
 }
 
 /* Availability pulse */
@@ -299,29 +257,6 @@ body {
   100% {
     transform: scale(2.6);
     opacity: 0;
-  }
-}
-
-/* Tech marquee */
-.marquee {
-  display: flex;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-.marquee-track {
-  display: flex;
-  flex-shrink: 0;
-  gap: 0.75rem;
-  padding-right: 0.75rem;
-  animation: scroll 40s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes scroll {
-  to {
-    transform: translateX(-100%);
   }
 }
 
@@ -373,7 +308,7 @@ body {
 
 /* Timeline */
 .timeline-line {
-  background: linear-gradient(to bottom, var(--accent), var(--line) 30%, var(--line));
+  background: var(--line);
 }
 
 dialog::backdrop {
@@ -382,21 +317,21 @@ dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 
-/* Solid, high-contrast chat window (readable over the aurora in both themes) */
+/* Certificate thumbnails: white paper, toned down on dark pages */
+:root[data-theme="dark"] .cert-thumb img {
+  filter: brightness(0.86);
+}
+
+/* Solid, high-contrast chat window in both themes */
 .chat-surface {
   background: color-mix(in srgb, var(--surface) 96%, transparent);
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
   border: 1px solid var(--line);
 }
-:root:not([data-theme="dark"]) .aurora::before,
-:root:not([data-theme="dark"]) .aurora::after {
-  opacity: 0.12;
-}
 
 .btn-grad:disabled {
   background: var(--surface-2);
   color: var(--muted);
   box-shadow: none;
-  filter: none;
 }

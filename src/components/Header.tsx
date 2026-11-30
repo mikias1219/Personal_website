@@ -30,22 +30,34 @@ export function Header() {
     openPanel();
   }
 
+  // Highlight the section under a line 35% down the viewport; none above the first.
   useEffect(() => {
-    const sections = navigation
-      .map((item) => document.getElementById(item.id))
-      .filter(Boolean) as HTMLElement[];
-    if (!sections.length) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target?.id) setActive(visible.target.id);
-      },
-      { rootMargin: "-20% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const ids = navigation.map((item) => item.id);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = innerHeight * 0.35;
+      let current = "";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      // At the very bottom, the last section is the one being read.
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
+        current = ids[ids.length - 1];
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -82,7 +94,7 @@ export function Header() {
               >
                 M
               </span>
-              <span className="hidden sm:inline">{site.name}</span>
+              <span>{site.name}</span>
             </Link>
             <nav
               className="ml-auto hidden items-center gap-0.5 lg:flex"

@@ -124,27 +124,26 @@ try {
     }),
   );
   await page.goto(base, { waitUntil: "networkidle" });
-  await page
-    .locator("#ask")
+  // Starter questions answer inline in the hero chat.
+  const hero = page.locator("#ask");
+  await hero
     .getByRole("button", { name: "What has he built with Azure AI?" })
     .click();
-  await page.getByRole("dialog").waitFor();
-  await page
-    .getByRole("dialog")
-    .getByRole("link", { name: "Checkpoint" })
-    .waitFor();
+  await hero.getByRole("link", { name: "Checkpoint" }).waitFor();
   await page.unroute("**/api/chat");
-  await page.locator("#floating-question").fill("What is his current role?");
-  await page
-    .getByRole("dialog")
-    .getByRole("button", { name: "Send question" })
-    .click();
-  await page.getByRole("dialog").getByText(/From portfolio records|Tech \/ Product Engineer|Software Engineer/).waitFor();
+  await page.locator("#portfolio-question").fill("What is his current role?");
+  await hero.getByRole("button", { name: "Send question" }).click();
+  await hero
+    .getByText(/From portfolio records|Tech \/ Product Engineer|Software Engineer/)
+    .first()
+    .waitFor();
 
-  await page.keyboard.press("Escape");
+  // The floating window never opens by itself; the bar opens the same conversation.
   await page.locator("#contact").scrollIntoViewIfNeeded();
-  const launcher = page.getByRole("button", { name: "Ask about Mikias" });
-  await launcher.click();
+  await page.waitForTimeout(500);
+  if (await page.locator("dialog[open]").count())
+    throw new Error("Chat window opened without being asked");
+  await page.getByRole("button", { name: /Continue chat|Ask Mikias/ }).click();
   await page.getByRole("dialog").waitFor();
   await page.locator("#floating-question").waitFor();
   await page.keyboard.press("Escape");

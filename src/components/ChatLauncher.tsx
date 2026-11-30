@@ -23,9 +23,10 @@ function readOffset(): Offset {
 }
 
 /**
- * Persistent assistant. The hero chat is the "home" window. Once it scrolls out of
- * view, a floating window appears automatically: draggable by its header, position
- * remembered, minimizes to a pinned bar, and the bar itself can be dismissed.
+ * Persistent assistant. The hero chat is the "home" window. Once the visitor has
+ * scrolled past it, a small "Ask" bar appears; the floating window opens only when
+ * they ask for it (bar, header button or ⌘K). The window is draggable by its header,
+ * remembers its position and minimizes back to the bar, which can be dismissed.
  * The page keeps scrolling behind it (non-modal).
  */
 export function ChatLauncher() {
@@ -35,24 +36,19 @@ export function ChatLauncher() {
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [heroInView, setHeroInView] = useState(true);
+  const [pastHero, setPastHero] = useState(false);
   const [offset, setOffset] = useState<Offset>({ x: 0, y: 0 });
   const [barHidden, setBarHidden] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const dismissed = useRef(false); // user minimized it: do not auto-open again
   const drag = useRef<{
     px: number;
     py: number;
     start: Offset;
     base: DOMRect;
   } | null>(null);
-  const openRef = useRef(openPanel);
-  useEffect(() => {
-    openRef.current = openPanel;
-  });
-
   const heroVisible = pathname === "/" && heroInView;
   const expanded = open && !heroVisible;
-  const showBar = !heroVisible && !open && !barHidden;
+  const showBar = pastHero && !heroVisible && !open && !barHidden;
 
   // Restore the remembered position after mount.
   useEffect(() => {
@@ -60,19 +56,23 @@ export function ChatLauncher() {
     setOffset(readOffset());
   }, []);
 
-  // Watch the hero chat; auto-open the floating window when it scrolls away.
+  // Watch the hero chat. The bar shows only once it has scrolled above the viewport,
+  // so it never covers the hero on first load (phones) and never opens by itself.
   useEffect(() => {
     const ask = document.getElementById("ask");
-    if (!ask) return;
+    if (!ask) {
+      const onScroll = () => setPastHero(window.scrollY > 400);
+      const first = requestAnimationFrame(onScroll);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => {
+        cancelAnimationFrame(first);
+        window.removeEventListener("scroll", onScroll);
+      };
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         setHeroInView(entry.isIntersecting);
-        if (
-          !entry.isIntersecting &&
-          !dismissed.current &&
-          window.matchMedia(DESKTOP).matches
-        )
-          openRef.current();
+        setPastHero(!entry.isIntersecting && entry.boundingClientRect.top < 0);
       },
       { threshold: 0.35 },
     );
@@ -203,7 +203,6 @@ export function ChatLauncher() {
   };
 
   function minimize() {
-    dismissed.current = true;
     closePanel();
   }
 
@@ -221,10 +220,7 @@ export function ChatLauncher() {
       >
         <button
           type="button"
-          onClick={() => {
-            dismissed.current = false;
-            openPanel();
-          }}
+          onClick={openPanel}
           aria-haspopup="dialog"
           aria-expanded={expanded}
           tabIndex={showBar ? 0 : -1}

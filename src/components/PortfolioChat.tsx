@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUp, RotateCcw, Sparkles, Square, X, type LucideIcon } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChatAnswer } from "./ChatAnswer";
 import { usePortfolioConversation } from "./ChatProvider";
@@ -9,6 +10,14 @@ import { site } from "@/data/profile";
 import { FIT_PREFIX } from "@/lib/fit-check";
 
 const greeting = `Hi, I’m ${site.name.split(" ")[0]}’s AI assistant. Ask me anything about his experience, projects or skills.`;
+
+/** Starter questions shown before the first message. Answerable from the data files. */
+const starters = [
+  "What does he do at IE Network Solutions?",
+  "What has he built with Azure AI?",
+  "What is his main tech stack?",
+  "Is he open to remote roles?",
+];
 
 function Avatar({ size = 36 }: { size?: number }) {
   return (
@@ -137,6 +146,25 @@ export function PortfolioChat({
           </div>
         </div>
 
+        {messages.length === 0 ? (
+          <div className="msg-in pl-[2.375rem]">
+            <p className="mb-2 text-xs font-medium text-muted">Try asking</p>
+            <ul className="flex flex-col items-start gap-2">
+              {starters.map((q) => (
+                <li key={q}>
+                  <button
+                    type="button"
+                    onClick={() => send(q)}
+                    className="rounded-full border border-line bg-surface px-3.5 py-2 text-left text-sm text-text transition hover:border-accent hover:bg-accent-soft"
+                  >
+                    {q}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
         {messages.map((m, index) => {
           const isLast = index === messages.length - 1;
           const streaming = isLast && busy && m.role === "assistant";
@@ -176,6 +204,20 @@ export function PortfolioChat({
                     ))}
                   </span>
                 )}
+                {m.sources?.length && !streaming ? (
+                  <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Related pages">
+                    {m.sources.map((src) => (
+                      <li key={src.href}>
+                        <Link
+                          href={src.href}
+                          className="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-medium text-accent no-underline transition hover:border-accent"
+                        >
+                          {src.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
                 {m.notice ? (
                   <p className="mt-2 text-xs text-muted">{m.notice}</p>
                 ) : null}

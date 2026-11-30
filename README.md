@@ -78,6 +78,8 @@ Credential sources, dates and all six available PDF copies are documented in [do
 
 ## Visual system
 
-Calm and plain. A soft green-grey page, white surfaces and deep green ink, with one marigold accent used for the main buttons and the chat. Headings use Bricolage Grotesque and text uses Figtree. Sections are simple lists, not grids of cards; the chat is the one bold element. Light and dark themes follow the visitor's system setting and can be switched in the header. Motion is limited to one entrance on the hero and the chat messages, and is turned off for visitors who prefer reduced motion.
+Calm and plain. A cool grey page, white surfaces and deep ink, with one solid indigo accent (periwinkle in dark mode) for the main buttons, links and the chat. No gradient text, gradient buttons or glow effects; the hero has only a faint fading grid. Sections are simple lists and quiet cards; hover changes a border, not the layout. Light and dark themes follow the visitor's system setting and can be switched in the header (the choice is remembered). Motion is limited to one entrance on the hero and the chat messages, and is turned off for visitors who prefer reduced motion.
 
-The chat opens as a panel in the hero. Once it scrolls out of view, a floating **Ask about Mikias** button opens the same conversation in a drawer, so a visitor can ask a question from anywhere on the page.
+The chat opens as a panel in the hero with four starter questions. Answers show links to the related pages. Once the visitor scrolls past the hero chat, a small **Ask Mikias’s AI** bar appears in the corner; the floating window opens only when they click it, use the header button or press ⌘K, so it never covers the page on its own.
+
+The Experience section shows the main roles as a timeline; internships and earlier self-employed work are folded into a short **Earlier** list. Credentials use small certificate thumbnails (dimmed slightly in dark mode) next to their details.

@@ -1,8 +1,7 @@
 import Image from "next/image";
-import { ArrowDown, Download, Mail } from "lucide-react";
+import { Download, Mail } from "lucide-react";
 import { site } from "@/data/profile";
 import { certifications, cv, experience } from "@/data/experience";
-import { projects } from "@/data/projects";
 import { Button, Container } from "./ui";
 import { LocalTime } from "./LocalTime";
 import { SocialLinks } from "./SocialLinks";
@@ -15,15 +14,23 @@ export function Hero() {
   const lead = split > 0 ? site.headline.slice(0, split) : site.headline;
   const tail = split > 0 ? site.headline.slice(split) : "";
 
-  const stats = [
-    { value: `${projects.length}`, label: "Selected projects" },
-    { value: `${certifications.length}`, label: "Certifications" },
-    { value: "3", label: "Stacks: API · Web · Mobile" },
+  // Facts only, all read from the data files.
+  const companyRoles = experience.filter((r) => r.org === current.org);
+  const since = companyRoles[companyRoles.length - 1]?.period.split(" – ")[0];
+  const microsoft = certifications.filter((c) => c.issuer === "Microsoft");
+  const facts = [
+    {
+      label: `Microsoft Certified (${microsoft.length})`,
+      value: microsoft
+        .map((c) => c.name.replace("Microsoft Certified: Azure ", "").replace(" Associate", ""))
+        .join(" · "),
+    },
+    { label: `At ${current.org}`, value: since ? `Since ${since}` : current.period },
+    { label: "Ships end to end", value: "API · Web · Mobile · AI" },
   ];
 
   return (
     <div id="top" className="relative isolate overflow-hidden">
-      <div className="aurora" aria-hidden />
       <div className="grid-bg" aria-hidden />
       <Container className="relative z-10">
         <section
@@ -38,10 +45,10 @@ export function Hero() {
                 width={160}
                 height={160}
                 priority
-                className="size-16 rounded-full object-cover object-[50%_12%] shadow-card ring-1 ring-line"
+                className="size-[4.5rem] rounded-full object-cover object-[50%_14%] ring-2 ring-surface shadow-card"
               />
               <div>
-                <p className="font-semibold leading-tight">{site.name}</p>
+                <p className="text-lg font-semibold leading-tight">{site.name}</p>
                 <p className="text-sm text-muted">
                   {current.title} · {current.org}
                 </p>
@@ -61,7 +68,7 @@ export function Hero() {
               className="mt-5 max-w-[21ch] text-[2.5rem] leading-[1.05] tracking-tight sm:text-6xl lg:text-[3.25rem] xl:text-[3.75rem]"
             >
               {lead}
-              {tail ? <span className="grad-text block">{tail}</span> : null}
+              {tail ? <span className="block text-accent">{tail}</span> : null}
             </h1>
             <p className="mt-5 max-w-[56ch] text-base text-muted md:text-lg">
               {site.statement}
@@ -74,23 +81,17 @@ export function Hero() {
               <Button href={`mailto:${site.email}`} variant="secondary">
                 <Mail className="size-4" /> Contact me
               </Button>
-              <Button href="/#work" variant="ghost">
-                See my work <ArrowDown className="size-4" />
-              </Button>
             </div>
 
-            <dl className="mt-10 grid max-w-lg grid-cols-3 gap-3">
-              {stats.map((s) => (
-                <div
-                  key={s.label}
-                  className="glass rounded-2xl px-4 py-3"
-                >
-                  <dd className="grad-text text-3xl font-semibold tracking-tight">
-                    {s.value}
-                  </dd>
-                  <dt className="mt-0.5 text-xs leading-snug text-muted">
-                    {s.label}
+            <dl className="mt-10 grid max-w-xl gap-x-6 gap-y-4 border-t border-line pt-6 sm:grid-cols-3">
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <dt className="text-xs font-medium uppercase tracking-wider text-muted">
+                    {f.label}
                   </dt>
+                  <dd className="mt-1 text-sm font-semibold leading-snug">
+                    {f.value}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -105,11 +106,6 @@ export function Hero() {
 
           <Reveal delay={0.08}>
             <div className="relative">
-              <div
-                className="absolute -inset-2 -z-10 rounded-[2rem] opacity-30 blur-2xl"
-                style={{ background: "var(--grad)" }}
-                aria-hidden
-              />
               <div
                 id="ask"
                 className="chat-surface flex h-[36rem] scroll-mt-28 flex-col overflow-hidden rounded-[1.5rem] shadow-card sm:h-[38rem]"

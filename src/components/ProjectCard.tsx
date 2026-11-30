@@ -24,12 +24,12 @@ export function ProjectMedia({
         height={Math.round((first.width * 10) / 16)}
         label={project.title}
         priority={priority}
-        className="transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[var(--glow)]"
+        className="transition duration-300 group-hover:shadow-[var(--glow)]"
       />
     );
   }
   return (
-    <div className="overflow-hidden rounded-xl border border-line shadow-card transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[var(--glow)]">
+    <div className="overflow-hidden rounded-xl border border-line shadow-card transition duration-300 group-hover:shadow-[var(--glow)]">
       <ProjectVisual project={project} />
     </div>
   );
@@ -52,7 +52,7 @@ export function ProjectCard({
         <Link
           href={href}
           aria-label={`${project.title}: read the case study`}
-          className={`relative flex items-center bg-gradient-to-br from-accent-soft via-surface-2 to-transparent p-5 no-underline sm:p-8 lg:p-10 ${
+          className={`relative flex items-center bg-surface-2 p-5 no-underline sm:p-8 lg:p-10 ${
             flip ? "lg:order-2" : ""
           }`}
         >
@@ -70,7 +70,7 @@ export function ProjectCard({
         <div className="flex flex-col gap-5 p-6 md:p-8 lg:p-10">
           <div className="flex flex-wrap gap-2">
             {project.origin === "company" ? (
-              <span className="btn-grad inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.8rem] font-semibold text-on-accent">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-[0.8rem] font-semibold text-accent">
                 <Building2 className="size-3.5" aria-hidden /> {project.org}
               </span>
             ) : (

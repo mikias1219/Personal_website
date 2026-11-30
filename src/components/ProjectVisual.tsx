@@ -57,8 +57,10 @@ export function ProjectVisual({ project }: { project: Project }) {
           </pattern>
         </defs>
         <rect width="560" height="350" fill={`url(#dots-${project.slug})`} />
-        {(steps.length ? steps : [project.title]).map((step, i) => {
-          const y = 56 + i * 62;
+        {(steps.length ? steps : [project.title]).map((step, i, all) => {
+          // Center the stack of boxes vertically in the 350px frame.
+          const top = Math.max(24, (350 - (all.length * 62 - 18)) / 2);
+          const y = top + i * 62;
           return (
             <g key={`${step}-${i}`}>
               {i > 0 && (

@@ -6,6 +6,7 @@ import {
   Brain,
   Cloud,
   Download,
+  Mail,
   ExternalLink,
   FileText,
   GraduationCap,
@@ -28,7 +29,8 @@ import { companyProjects, personalProjects } from "@/data/projects";
 import { Badge, Button, Card, Container, Section, SectionHead } from "./ui";
 import { ProjectCard } from "./ProjectCard";
 import { ContactForm } from "./ContactForm";
-import { ContactCta } from "./ContactCta";
+import { AskAiButton } from "./AskAiButton";
+import { LocalTime } from "./LocalTime";
 import { SocialLinks } from "./SocialLinks";
 import { Reveal } from "./Reveal";
 
@@ -67,21 +69,24 @@ export function WorkSection() {
   );
 }
 
+const isInternship = (title: string) => /intern/i.test(title);
+
 export function Timeline() {
+  const roles = experience.filter((r) => !isInternship(r.title));
   return (
     <ol className="relative space-y-5 pl-8 md:pl-10">
       <span
         className="timeline-line absolute bottom-2 left-[0.55rem] top-2 w-px md:left-[0.8rem]"
         aria-hidden
       />
-      {experience.map((role) => (
+      {roles.map((role) => (
         <li
           key={`${role.title}-${role.org}-${role.period}`}
           className="relative"
         >
           <span
             className={`absolute -left-8 top-6 size-3 rounded-full ring-4 ring-bg md:-left-10 md:size-3.5 ${
-              role.current ? "btn-grad pulse-dot" : "bg-line"
+              role.current ? "pulse-dot bg-accent" : "bg-line"
             }`}
             aria-hidden
           />
@@ -90,7 +95,7 @@ export function Timeline() {
               <h3 className="text-lg font-semibold tracking-tight md:text-xl">
                 {role.title}
                 {role.current ? (
-                  <span className="btn-grad ml-2 inline-flex rounded-full px-2.5 py-0.5 align-middle text-xs font-semibold text-on-accent">
+                  <span className="ml-2 inline-flex rounded-full bg-accent-soft px-2.5 py-0.5 align-middle text-xs font-semibold text-accent">
                     Current
                   </span>
                 ) : null}
@@ -138,10 +143,28 @@ export function ExperienceSection() {
           }
         />
         <Timeline />
-        <p className="mt-6 text-sm text-muted">
-          Earlier: {earlierExperience.title} · {earlierExperience.org} ·{" "}
-          {earlierExperience.type} · {earlierExperience.period}
-        </p>
+        <div className="mt-8 rounded-[1.25rem] border border-dashed border-line p-5 md:p-6">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">
+            Earlier
+          </h3>
+          <ul className="mt-3 divide-y divide-line text-sm">
+            {[
+              ...experience.filter((r) => isInternship(r.title)),
+              earlierExperience,
+            ].map((r) => (
+              <li
+                key={`${r.title}-${r.period}`}
+                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2.5"
+              >
+                <span>
+                  <span className="font-medium">{r.title}</span>
+                  <span className="text-muted"> · {r.org}</span>
+                </span>
+                <span className="text-muted">{r.period}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Container>
     </Section>
   );
@@ -216,10 +239,10 @@ export function CredentialsSection() {
         />
         <div className="grid gap-4 md:grid-cols-2">
           {preview.map((c) => (
-            <Card key={c.id} className="flex flex-col gap-3">
+            <Card key={c.id} className="flex gap-4 p-5 sm:gap-5">
               {c.previewUrl && c.pdfUrl ? (
                 <a
-                  className="overflow-hidden rounded-xl border border-line bg-surface-2"
+                  className="cert-thumb block w-28 shrink-0 self-start overflow-hidden rounded-lg border border-line bg-white sm:w-36"
                   href={c.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -229,41 +252,43 @@ export function CredentialsSection() {
                     src={c.previewUrl}
                     width={1000}
                     height={707}
-                    sizes="(max-width: 52rem) 90vw, 520px"
+                    sizes="144px"
                     alt={`Certificate for ${c.name}, awarded to Mikias Abate`}
-                    className="w-full"
+                    className="aspect-[1000/707] w-full object-cover"
                   />
                 </a>
               ) : null}
-              <p className="inline-flex items-center gap-2 text-sm text-muted">
-                <BadgeCheck className="size-4 text-ok" aria-hidden />
-                {c.issuer}
-                {c.code ? ` · ${c.code}` : ""}
-              </p>
-              <h3 className="text-lg font-semibold tracking-tight">
-                {c.name.replace("Microsoft Certified: ", "")}
-              </h3>
-              <p className="text-sm text-muted">
-                Issued {c.issued} · Valid until {c.validTo}
-              </p>
-              <div className="mt-auto flex flex-wrap gap-4 pt-2 text-sm font-semibold">
-                <a
-                  href={c.verifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1 text-accent no-underline"
-                >
-                  Verify <ExternalLink className="size-4" />
-                </a>
-                {c.pdfUrl ? (
+              <div className="flex min-w-0 flex-1 flex-col">
+                <p className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
+                  <BadgeCheck className="size-3.5 text-ok" aria-hidden />
+                  {c.issuer}
+                  {c.code ? ` · ${c.code}` : ""}
+                </p>
+                <h3 className="mt-1 text-base font-semibold leading-snug tracking-tight md:text-lg">
+                  {c.name.replace("Microsoft Certified: ", "")}
+                </h3>
+                <p className="mt-1 text-xs text-muted">
+                  Issued {c.issued} · Valid until {c.validTo}
+                </p>
+                <div className="mt-auto flex flex-wrap gap-x-4 pt-2 text-sm font-semibold">
                   <a
-                    href={c.pdfUrl}
-                    download
-                    className="inline-flex min-h-11 items-center gap-1 text-muted no-underline hover:text-text"
+                    href={c.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1 text-accent no-underline"
                   >
-                    <FileText className="size-4" /> PDF
+                    Verify <ExternalLink className="size-3.5" />
                   </a>
-                ) : null}
+                  {c.pdfUrl ? (
+                    <a
+                      href={c.pdfUrl}
+                      download
+                      className="inline-flex min-h-11 items-center gap-1 text-muted no-underline hover:text-text"
+                    >
+                      <FileText className="size-3.5" /> PDF
+                    </a>
+                  ) : null}
+                </div>
               </div>
             </Card>
           ))}
@@ -288,7 +313,6 @@ export function CredentialsSection() {
 
 export function AboutSection() {
   const facts = [
-    { label: "Based in", value: site.location, icon: MapPin },
     { label: "Works at", value: experience[0].org, icon: Building2 },
     { label: "Studied at", value: education.school, icon: GraduationCap },
   ];
@@ -300,14 +324,14 @@ export function AboutSection() {
           titleId="about-title"
           eyebrow="05 · About"
           title="A bit about me"
-          lede="Short and to the point."
+          lede="Who I am, what I work on, and what I’m looking for next."
         />
-        <div className="grid items-start gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+        <div className="grid items-start gap-10 md:grid-cols-[minmax(0,1fr)_16rem] lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
           <div className="max-w-[70ch] space-y-4 text-base text-muted md:text-lg">
             {about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            <dl className="mt-8 grid gap-3 sm:grid-cols-3">
+            <dl className="mt-8 grid gap-3 sm:grid-cols-2">
               {facts.map((fact) => (
                 <div
                   key={fact.label}
@@ -324,15 +348,21 @@ export function AboutSection() {
               ))}
             </dl>
           </div>
-          <figure className="relative overflow-hidden rounded-[1.5rem] border border-line bg-surface shadow-card">
-            <Image
-              src="/portraits/portrait-casual-800.webp"
-              alt="Portrait of Mikias Abate"
-              width={800}
-              height={1000}
-              sizes="(max-width: 768px) 90vw, 360px"
-              className="aspect-[4/5] w-full object-cover object-top"
-            />
+          <figure className="order-first mx-auto w-full max-w-[18rem] md:order-none md:mx-0 md:max-w-none">
+            <div className="overflow-hidden rounded-[1.5rem] border border-line bg-surface-2 shadow-card">
+              <Image
+                src="/portraits/portrait-casual-800.webp"
+                alt="Portrait of Mikias Abate"
+                width={800}
+                height={1000}
+                sizes="(max-width: 768px) 288px, 320px"
+                className="aspect-square w-full object-cover object-[50%_22%]"
+              />
+            </div>
+            <figcaption className="mt-3 flex items-center gap-2 text-sm text-muted">
+              <MapPin className="size-4 text-accent" aria-hidden />
+              {site.location} · {site.utcOffset}
+            </figcaption>
           </figure>
         </div>
       </Container>
@@ -348,32 +378,48 @@ export function ContactSection() {
           titleId="contact-title"
           eyebrow="06 · Contact"
           title="Let’s work together"
-          lede="Say hello about a role, a contract, or a product problem. I reply fast."
+          lede="Hiring for a product or AI engineer, or have a project in mind? Email me, use the form, or ask the AI first for quick answers."
         />
-        <ContactCta />
-        <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-          <Card className="flex flex-col gap-5">
+        <div className="grid gap-6 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <Card className="flex flex-col gap-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-muted">
                 Email
               </p>
               <a
                 href={`mailto:${site.email}`}
-                className="mt-1 inline-block break-all text-lg font-semibold tracking-tight text-accent underline decoration-2 underline-offset-4"
+                className="mt-1 inline-flex items-center gap-2 break-all text-lg font-semibold tracking-tight text-accent no-underline hover:underline"
               >
+                <Mail className="size-5 shrink-0" aria-hidden />
                 {site.email}
               </a>
             </div>
-            <p className="text-sm text-muted">{site.availability}</p>
-            <SocialLinks />
-            <Button
-              href={cv.url}
-              variant="secondary"
-              className="mt-auto self-start"
-              download={cv.filename}
-            >
-              <Download className="size-4" /> Download CV
-            </Button>
+            <dl className="grid gap-4 border-y border-line py-5 text-sm">
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  Availability
+                </dt>
+                <dd className="mt-1 flex items-center gap-2 font-medium">
+                  <span className="pulse-dot relative size-2 shrink-0 rounded-full bg-ok" aria-hidden />
+                  {site.availability}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  Location
+                </dt>
+                <dd className="mt-1 font-medium">
+                  <LocalTime />
+                </dd>
+              </div>
+            </dl>
+            <div className="flex flex-wrap gap-3">
+              <AskAiButton variant="primary" />
+              <Button href={cv.url} variant="secondary" download={cv.filename}>
+                <Download className="size-4" /> Download CV
+              </Button>
+            </div>
+            <SocialLinks includeEmail={false} />
           </Card>
           <ContactForm />
         </div>
