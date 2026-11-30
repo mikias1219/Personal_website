@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, CheckCircle2, Mail, RotateCcw } from "lucide-react";
 import { useRef, useState } from "react";
 import { site } from "@/data/profile";
 import { Button } from "./ui";
@@ -14,6 +14,8 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Partial<Record<Fields, string>>>({});
   const [error, setError] = useState("");
   const [emailDraft, setEmailDraft] = useState<string | null>(null);
+  const [sentTo, setSentTo] = useState("");
+  const doneRef = useRef<HTMLHeadingElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -54,14 +56,42 @@ export function ContactForm() {
       });
       const payload = await res.json();
       if (!res.ok) throw new Error(payload.error || "Could not send.");
+      setSentTo(values.name.split(" ")[0]);
       setStatus("success");
       form.reset();
+      requestAnimationFrame(() => doneRef.current?.focus());
+      return;
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not send.");
       setStatus("error");
     }
     statusRef.current?.focus();
   }
+
+  if (status === "success")
+    return (
+      <div
+        className="msg-in grid place-items-center gap-4 rounded-2xl border border-line bg-surface p-8 text-center shadow-card md:p-12"
+        role="status"
+      >
+        <span className="inline-grid size-16 place-items-center rounded-full bg-ok/10 text-ok">
+          <CheckCircle2 className="size-8" aria-hidden />
+        </span>
+        <h3
+          ref={doneRef}
+          tabIndex={-1}
+          className="text-2xl font-semibold tracking-tight outline-none"
+        >
+          Thanks{sentTo ? `, ${sentTo}` : ""}. Your message is on its way.
+        </h3>
+        <p className="max-w-[42ch] text-muted">
+          It went straight to my inbox. I’ll reply to the email address you gave.
+        </p>
+        <Button variant="secondary" onClick={() => setStatus("idle")}>
+          <RotateCcw className="size-4" /> Send another message
+        </Button>
+      </div>
+    );
 
   return (
     <form
@@ -142,9 +172,7 @@ export function ContactForm() {
         role="status"
         className={`min-h-5 text-sm ${status === "error" ? "text-danger" : "text-muted"}`}
       >
-        {status === "success"
-          ? "Thanks — your message has been sent."
-          : status === "error"
+        {status === "error"
             ? (
               <>
                 {error}{" "}

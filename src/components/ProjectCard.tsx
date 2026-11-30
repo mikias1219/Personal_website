@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ArrowUpRight, Building2, Code2, Lock } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { Badge, Button } from "./ui";
 import { ProjectVisual } from "./ProjectVisual";
 import { ShotFrame } from "./ShotFrame";
 import { Reveal } from "./Reveal";
+import { ScreensButton } from "./ScreenGallery";
 
 /** Cover media: a framed screenshot, a plain composite, or the diagram fallback. */
 export function ProjectMedia({
@@ -17,6 +19,7 @@ export function ProjectMedia({
   const first = project.screenshots?.[0];
   if (project.image && project.frame === "browser" && first) {
     return (
+      <ViewTransition name={`project-media-${project.slug}`} share="morph" default="none">
       <ShotFrame
         src={project.image}
         alt={`${project.title} screenshot`}
@@ -26,12 +29,15 @@ export function ProjectMedia({
         priority={priority}
         className="transition duration-300 group-hover:shadow-[var(--glow)]"
       />
+      </ViewTransition>
     );
   }
   return (
-    <div className="overflow-hidden rounded-xl border border-line shadow-card transition duration-300 group-hover:shadow-[var(--glow)]">
-      <ProjectVisual project={project} />
-    </div>
+    <ViewTransition name={`project-media-${project.slug}`} share="morph" default="none">
+      <div className="overflow-hidden rounded-xl border border-line shadow-card transition duration-300 group-hover:shadow-[var(--glow)]">
+        <ProjectVisual project={project} />
+      </div>
+    </ViewTransition>
   );
 }
 
@@ -84,9 +90,11 @@ export function ProjectCard({
 
           <div>
             <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">
-              <Link href={href} className="no-underline hover:text-accent">
-                {project.title}
-              </Link>
+              <ViewTransition name={`project-title-${project.slug}`} share="morph" default="none">
+                <Link href={href} className="no-underline hover:text-accent">
+                  {project.title}
+                </Link>
+              </ViewTransition>
             </h3>
             {project.tagline ? (
               <p className="mt-2 text-base font-medium text-accent md:text-lg">
@@ -139,6 +147,7 @@ export function ProjectCard({
                 Live demo <ArrowUpRight className="size-4" />
               </Button>
             ) : null}
+            <ScreensButton project={project} />
             {project.githubLink ? (
               <Button href={project.githubLink} variant="ghost">
                 <Code2 className="size-4" /> Source

@@ -29,7 +29,7 @@ export function ProjectVisual({ project }: { project: Project }) {
           src={project.image}
           alt={`${project.title} screenshot`}
           fill
-          className="object-cover"
+          className="object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
           sizes="(max-width: 768px) 100vw, 560px"
         />
       </div>

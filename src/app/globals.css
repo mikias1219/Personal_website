@@ -335,3 +335,48 @@ dialog::backdrop {
   color: var(--muted);
   box-shadow: none;
 }
+
+/* Lightbox */
+.lightbox[open] {
+  animation: lightbox-fade 0.2s ease-out;
+}
+.lightbox-in {
+  animation: lightbox-in 0.28s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* Page transitions: project image and title glide between the card and the case study */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -3,6 +3,7 @@
 import { ArrowUp, RotateCcw, Sparkles, Square, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import { ChatAnswer } from "./ChatAnswer";
 import { usePortfolioConversation } from "./ChatProvider";
 import { cv } from "@/data/experience";
@@ -18,6 +19,33 @@ const starters = [
   "What is his main tech stack?",
   "Is he open to remote roles?",
 ];
+
+/** Types the greeting once, as if live. Screen readers get the full text at once. */
+function TypedGreeting({ text }: { text: string }) {
+  const reduce = useReducedMotion();
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    let n = 0;
+    const id = window.setInterval(
+      () => {
+        n = reduce ? text.length : n + 2;
+        setShown(Math.min(n, text.length));
+        if (n >= text.length) window.clearInterval(id);
+      },
+      reduce ? 0 : 22,
+    );
+    return () => window.clearInterval(id);
+  }, [reduce, text]);
+  const done = shown >= text.length;
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden className={done ? "" : "stream-cursor"}>
+        {text.slice(0, shown)}
+      </span>
+    </>
+  );
+}
 
 function Avatar({ size = 36 }: { size?: number }) {
   return (
@@ -142,7 +170,7 @@ export function PortfolioChat({
         <div className="msg-in flex items-start gap-2.5">
           <Avatar size={28} />
           <div className="max-w-[88%] rounded-2xl rounded-tl-md bg-surface-2 px-4 py-3 text-sm leading-relaxed">
-            {greeting}
+            {variant === "hero" ? <TypedGreeting text={greeting} /> : greeting}
           </div>
         </div>
 

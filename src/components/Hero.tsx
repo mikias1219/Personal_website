@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Download, Mail } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Download, Mail } from "lucide-react";
 import { site } from "@/data/profile";
 import { certifications, cv, experience } from "@/data/experience";
 import { Button, Container } from "./ui";
@@ -7,6 +8,7 @@ import { LocalTime } from "./LocalTime";
 import { SocialLinks } from "./SocialLinks";
 import { Reveal } from "./Reveal";
 import { PortfolioChat } from "./PortfolioChat";
+import { HeroTitle } from "./HeroTitle";
 
 export function Hero() {
   const current = experience[0];
@@ -55,21 +57,27 @@ export function Hero() {
               </div>
             </div>
 
-            <p className="relative mt-7 flex w-fit items-center gap-2.5 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-sm font-medium backdrop-blur">
+            <Link
+              href="/#contact"
+              className="group relative mt-7 flex w-fit items-center gap-2.5 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-sm font-medium text-text no-underline backdrop-blur transition hover:border-ok/60"
+            >
               <span
-                className="pulse-dot relative size-2 rounded-full bg-ok"
+                className="pulse-dot relative size-2 shrink-0 rounded-full bg-ok"
                 aria-hidden
               />
               {site.availability}
-            </p>
+              <ArrowRight
+                className="size-3.5 text-muted transition group-hover:translate-x-0.5 group-hover:text-text"
+                aria-hidden
+              />
+            </Link>
 
-            <h1
+            <HeroTitle
               id="hero-title"
+              lead={lead}
+              tail={tail || undefined}
               className="mt-5 max-w-[21ch] text-[2.5rem] leading-[1.05] tracking-tight sm:text-6xl lg:text-[3.25rem] xl:text-[3.75rem]"
-            >
-              {lead}
-              {tail ? <span className="block text-accent">{tail}</span> : null}
-            </h1>
+            />
             <p className="mt-5 max-w-[56ch] text-base text-muted md:text-lg">
               {site.statement}
             </p>

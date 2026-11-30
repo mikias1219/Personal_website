@@ -4,10 +4,12 @@ import Image from "next/image";
 import { Download, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import type { Credential } from "@/data/experience";
+import { Lightbox, useLightbox } from "./Lightbox";
 
 type Issuer = "All" | Credential["issuer"];
 
 function CertificateCard({ c }: { c: Credential }) {
+  const box = useLightbox();
   return (
     <article
       className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 shadow-card"
@@ -23,22 +25,39 @@ function CertificateCard({ c }: { c: Credential }) {
         </h3>
       </div>
       {c.previewUrl && c.pdfUrl ? (
-        <a
-          className="overflow-hidden rounded-xl border border-line bg-surface-2"
-          href={c.pdfUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open the ${c.name} certificate PDF`}
-        >
-          <Image
-            src={c.previewUrl}
-            width={1000}
-            height={707}
-            sizes="(max-width: 52rem) 90vw, 520px"
-            alt={`Certificate for ${c.name}, awarded to Mikias Abate`}
-            className="w-full"
+        <>
+          <button
+            type="button"
+            className="cert-thumb group block cursor-zoom-in overflow-hidden rounded-xl border border-line bg-white"
+            onClick={() => box.open(0)}
+            aria-haspopup="dialog"
+            aria-label={`View the ${c.name} certificate`}
+          >
+            <Image
+              src={c.previewUrl}
+              width={1000}
+              height={707}
+              sizes="(max-width: 52rem) 90vw, 520px"
+              alt={`Certificate for ${c.name}, awarded to Mikias Abate`}
+              className="w-full transition duration-500 group-hover:scale-[1.02]"
+            />
+          </button>
+          <Lightbox
+            images={[
+              {
+                src: c.previewUrl,
+                alt: `Certificate for ${c.name}, awarded to Mikias Abate`,
+                width: 1000,
+                height: 707,
+                caption: c.name,
+              },
+            ]}
+            index={box.index}
+            onIndex={box.setIndex}
+            onClose={box.close}
+            label="Certificate preview"
           />
-        </a>
+        </>
       ) : null}
       <p className="text-sm text-muted md:text-base">{c.summary}</p>
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">

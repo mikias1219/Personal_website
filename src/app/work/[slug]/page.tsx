@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Building2, Code2, Lock } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { Button, Container, Section } from "@/components/ui";
@@ -106,9 +107,11 @@ export default async function CaseStudy({
                 </li>
               ) : null}
             </ul>
-            <h1 className="text-4xl tracking-tight md:text-5xl">
-              {project.title}
-            </h1>
+            <ViewTransition name={`project-title-${project.slug}`} share="morph" default="none">
+              <h1 className="text-4xl tracking-tight md:text-5xl">
+                {project.title}
+              </h1>
+            </ViewTransition>
             <p className="mt-4 text-lg text-muted">
               {project.tagline ?? project.outcome ?? project.summary}
             </p>
@@ -134,7 +137,7 @@ export default async function CaseStudy({
               ) : null}
             </div>
           </div>
-          <div className="rounded-[1.5rem] border border-line bg-gradient-to-br from-accent-soft via-surface-2 to-transparent p-5 sm:p-8">
+          <div className="rounded-[1.5rem] border border-line bg-surface-2 p-5 sm:p-8">
             <ProjectMedia project={project} priority />
           </div>
         </header>

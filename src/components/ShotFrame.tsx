@@ -45,7 +45,7 @@ export function ShotFrame({
         height={height}
         priority={priority}
         sizes={sizes}
-        className="block h-auto w-full"
+        className="block h-auto w-full transition duration-500 ease-out group-hover:scale-[1.03]"
       />
     </div>
   );

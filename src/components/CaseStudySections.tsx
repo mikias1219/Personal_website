@@ -1,9 +1,8 @@
-import Image from "next/image";
 import { Code2, ExternalLink } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { Badge } from "./ui";
 import { ProjectVisual } from "./ProjectVisual";
-import { ShotFrame } from "./ShotFrame";
+import { ScreenGallery } from "./ScreenGallery";
 
 export type CaseSection =
   | "problem"
@@ -40,44 +39,7 @@ export function CaseStudySections({
       return project.screenshots?.length ? (
         <section id="screens" className="space-y-4">
           <h2 className="text-2xl font-semibold tracking-tight">Screens</h2>
-          <ul className="grid gap-6 sm:grid-cols-2">
-            {project.screenshots.map((shot) => {
-              const portrait = shot.height > shot.width;
-              return (
-                <li
-                  key={shot.src}
-                  className={`space-y-2 ${portrait ? "" : "sm:col-span-2"}`}
-                >
-                  <figure className="space-y-3">
-                    {portrait || project.frame !== "browser" ? (
-                      <div className="overflow-hidden rounded-2xl border border-line bg-surface-2">
-                        <Image
-                          src={shot.src}
-                          alt={shot.alt}
-                          width={shot.width}
-                          height={shot.height}
-                          className={`h-auto ${portrait ? "mx-auto max-w-[320px]" : "w-full"}`}
-                          sizes="(max-width: 768px) 100vw, 768px"
-                        />
-                      </div>
-                    ) : (
-                      <ShotFrame
-                        src={shot.src}
-                        alt={shot.alt}
-                        width={shot.width}
-                        height={shot.height}
-                        label={project.title}
-                        sizes="(max-width: 1024px) 100vw, 768px"
-                      />
-                    )}
-                    <figcaption className="text-sm text-muted">
-                      {shot.caption}
-                    </figcaption>
-                  </figure>
-                </li>
-              );
-            })}
-          </ul>
+          <ScreenGallery project={project} />
         </section>
       ) : null;
     case "role":

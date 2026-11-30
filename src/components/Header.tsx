@@ -8,6 +8,7 @@ import { site } from "@/data/profile";
 import { cv } from "@/data/experience";
 import { Container } from "./ui";
 import { ThemeToggle } from "./ThemeToggle";
+import { ScrollProgress } from "./ScrollProgress";
 import { useChatPanel } from "./ChatProvider";
 
 export function Header() {
@@ -75,14 +76,21 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 pt-3">
+    <header
+      className={`sticky top-0 z-40 transition-[padding] duration-300 ${scrolled ? "pt-2" : "pt-3"}`}
+    >
       <Container>
         <div
-          className={`glass rounded-full px-3 transition-shadow duration-300 sm:px-4 ${
+          className={`glass relative rounded-full px-3 transition-shadow duration-300 sm:px-4 ${
             scrolled ? "shadow-card" : ""
           }`}
         >
-          <div className="flex min-h-14 items-center gap-3">
+          <ScrollProgress />
+          <div
+            className={`flex items-center gap-3 transition-[min-height] duration-300 ${
+              scrolled ? "min-h-12" : "min-h-14"
+            }`}
+          >
             <Link
               href="/#top"
               className="inline-flex items-center gap-2 pl-1 text-base font-semibold tracking-tight no-underline"
