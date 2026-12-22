@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   Brain,
+  Users,
   Cloud,
   Layout,
   Server,
@@ -16,6 +17,7 @@ import type { Project } from "@/data/projects";
 import { useChatPanel, usePortfolioConversation } from "./ChatProvider";
 
 const icons: Record<string, LucideIcon> = {
+  "Product & Leadership": Users,
   "AI & Machine Learning": Brain,
   "Backend & APIs": Server,
   "Frontend & Mobile": Layout,

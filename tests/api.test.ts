@@ -248,7 +248,7 @@ test("provider errors fall back to disclosed portfolio facts instead of an empty
       .split("\n")
       .map((line) => JSON.parse(line));
     const fallback = events.find((e) => e.type === "fallback");
-    assert.ok(fallback.text.includes("Tech / Product Engineer"));
+    assert.ok(fallback.text.includes("Product Engineer"));
     assert.ok(fallback.text.includes("IE Network Solutions"));
     assert.ok(!JSON.stringify(events).includes("private provider detail"));
     assert.equal(events.at(-1).type, "done");

@@ -1,7 +1,6 @@
 import { site, skills, about } from "@/data/profile";
 import {
   experience,
-  earlierExperience,
   education,
   certifications,
   cv,
@@ -258,10 +257,10 @@ export function portfolioLookup(
 
   if (wantsRoles) {
     let roles = experience;
-    if (/\bgtp\b/.test(current))
-      roles = experience.filter((r) => r.title === "AI GTP");
+    if (/\bgtp\b|trainee/.test(current))
+      roles = experience.filter((r) => /trainee/i.test(r.title));
     else if (/atlas/.test(current))
-      roles = experience.filter((r) => r.org === "Atlas Group");
+      roles = experience.filter((r) => r.org === "ATLAS");
     else if (/prodigy/.test(current))
       roles = experience.filter((r) => r.org === "Prodigy InfoTech");
     else if (/junior/.test(current))
@@ -274,11 +273,6 @@ export function portfolioLookup(
     else if (!/all|career|history|previous|timeline/.test(current))
       roles = experience.slice(0, 3);
     lines.push(roles.map(shortRole).join("\n\n"));
-    if (/self.employ|2022/.test(current)) {
-      lines.push(
-        `Earlier: ${earlierExperience.title} · ${earlierExperience.org} · ${earlierExperience.period}.`,
-      );
-    }
   }
 
   if (wantsProjects) {
@@ -309,8 +303,8 @@ export function portfolioLookup(
       const mobile = skills.find((s) => /mobile/i.test(s.title));
       lines.push(
         /mobile/.test(current) && mobile
-          ? `None of his four featured projects is mobile-focused. His mobile skills are **${mobile.items.join(", ")}**. Ask him about mobile work directly via [Contact](/#contact).`
-          : "None of his four featured projects falls in that category. See [Work](/#work) for the full selection.",
+          ? `None of his five featured projects is mobile-focused. His mobile skills are **${mobile.items.join(", ")}**. Ask him about mobile work directly via [Contact](/#contact).`
+          : "None of his five featured projects falls in that category. See [Work](/#work) for the full selection.",
       );
     } else lines.push(chosen.map((p) => shortProject(p)).join("\n\n"));
   }

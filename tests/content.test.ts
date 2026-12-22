@@ -19,10 +19,10 @@ test("confirmed facts reach chat without obsolete claims or phone data", () => {
   assert.equal(site.linkedin, "https://www.linkedin.com/in/mikiasabate/");
   assert.ok(prompt.includes(site.linkedin));
   assert.ok(prompt.includes("Nov 2026 – present"));
-  assert.ok(prompt.includes("AI GTP"));
+  assert.ok(prompt.includes("AI & Data Science Graduate Trainee"));
   for (const bad of ["/in/mikiyasabate", "+251", "Private Company", "40%"])
     assert.ok(!prompt.includes(bad));
-  assert.equal(experience[0].title, "Tech / Product Engineer");
+  assert.equal(experience[0].title, "Product Engineer");
   assert.equal(education.period, "Jun 2020 – Jul 2024");
   assert.equal(
     certifications.find((c) => c.code === "AI-102")?.validTo,
@@ -35,10 +35,10 @@ test("confirmed facts reach chat without obsolete claims or phone data", () => {
   assert.equal(certifications.length, 6);
 });
 test("curation and related links use real routes", () => {
-  // Curated on purpose: 2 company + 2 personal, quality over quantity.
-  assert.equal(projects.length, 4);
-  assert.equal(featuredProjects.length, 4);
-  assert.equal(companyProjects.length, 2);
+  // Curated on purpose: 3 company + 2 personal, quality over quantity.
+  assert.equal(projects.length, 5);
+  assert.equal(featuredProjects.length, 5);
+  assert.equal(companyProjects.length, 3);
   assert.equal(personalProjects.length, 2);
   assert.ok(projects.every((p) => p.caseStudy));
   // Private company code must never link to a repository.

@@ -13,7 +13,6 @@ import {
   certifications,
   cv,
   education,
-  earlierExperience,
   experience,
 } from "@/data/experience";
 import { companyProjects, personalProjects } from "@/data/projects";
@@ -37,8 +36,8 @@ export function WorkSection() {
         <SectionHead
           titleId="work-title"
           eyebrow="01 · Selected work"
-          title="Four projects, chosen with care"
-          lede="Depth over quantity: two products built at IE Network Solutions and two personal builds. Every claim is checked against the code, and every project has a case study."
+          title="Five projects, chosen with care"
+          lede="Depth over quantity: three products at IE Network Solutions and two personal builds, each with a case study."
         />
         <ul
           className="mb-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted"
@@ -96,7 +95,7 @@ export function Timeline() {
             </p>
             {role.points.length > 0 ? (
               <ul className="mt-3 max-w-3xl space-y-2 text-sm text-muted md:text-[0.95rem]">
-                {role.points.slice(0, 3).map((point) => (
+                {role.points.slice(0, 4).map((point) => (
                   <li key={point} className="flex gap-2.5">
                     <span
                       className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
@@ -135,10 +134,7 @@ export function ExperienceSection() {
             Earlier
           </h3>
           <ul className="mt-3 divide-y divide-line text-sm">
-            {[
-              ...experience.filter((r) => isInternship(r.title)),
-              earlierExperience,
-            ].map((r) => (
+            {experience.filter((r) => isInternship(r.title)).map((r) => (
               <li
                 key={`${r.title}-${r.period}`}
                 className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2.5"
@@ -164,7 +160,7 @@ export function SkillsSection() {
         <SectionHead
           titleId="skills-title"
           eyebrow="03 · Skills"
-          title="Tools I use every day"
+          title="What I work with"
           lede="Grouped by the kind of work. Tap a skill to see the projects where I used it."
         />
         <SkillExplorer

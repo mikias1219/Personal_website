@@ -12,13 +12,15 @@ export interface Role {
 export const experience: Role[] = [
   {
     period: "Nov 2026 – present",
-    title: "Tech / Product Engineer",
+    title: "Product Engineer",
     org: "IE Network Solutions",
     location: "Addis Ababa",
     current: true,
     points: [
-      "Own product and engineering delivery across internal platforms: scope features, set priorities, and clear release readiness.",
-      "Ship NestJS APIs, Next.js web and React Native mobile end to end, and integrate Azure AI into live business workflows.",
+      "Product owner and technical lead of Selamnew Operations: own the vision, roadmap and priorities, and turn business needs into requirements, approval workflows and reports.",
+      "Lead the move from the legacy supply chain system: 200+ projects, 260+ suppliers and 2,300+ manufacturers, with user acceptance testing and sign-off from each business team.",
+      "Lead development of an AI assistant that speeds up contract review from award to project kickoff, and connected the platform to the company CRM.",
+      "Lead the team through Agile sprints, manage every production release, and run DevOps: containers, CI/CD, Oracle Cloud servers and monitoring.",
     ],
   },
   {
@@ -27,8 +29,8 @@ export const experience: Role[] = [
     org: "IE Network Solutions",
     location: "Addis Ababa",
     points: [
-      "Designed and shipped full-stack internal products on NestJS, Next.js and React Native.",
-      "Built real-time collaboration features and standardized Docker packaging and CI pipelines.",
+      "Built Selamnew Collaboration, the company workspace on web and mobile: chat, team spaces, audio and video calls, calendar and meetings.",
+      "Handled DevOps end to end: Docker containers, Jenkins CI/CD pipelines, Linux servers and production monitoring.",
     ],
   },
   {
@@ -37,37 +39,35 @@ export const experience: Role[] = [
     org: "IE Network Solutions",
     location: "Addis Ababa",
     points: [
-      "Delivered production hiring AI on Microsoft Azure: CV extraction, candidate scoring and job matching.",
-      "Connected Azure OpenAI and Document Intelligence to Python APIs and React UIs.",
+      "Delivered an Azure AI solution that reads, scores and matches business documents for decision-makers, including CV extraction and job matching for hiring.",
+      "Built AI features for real business workflows with Azure OpenAI, Document Intelligence and Azure AI Search.",
     ],
   },
   {
-    // CONFIRM: expand the exact title "AI GTP" and supply its description. Do not infer responsibilities.
     period: "Mar 2025 – Jul 2025",
-    title: "AI GTP",
+    title: "AI & Data Science Graduate Trainee",
     org: "IE Network Solutions",
     location: "Hybrid",
-    points: [],
-    confirmation: "Title expansion and role description to be confirmed.",
+    points: [
+      "Graduate trainee program in AI and data science; promoted to Junior AI Engineer.",
+    ],
   },
   {
     period: "Feb 2025 – Jul 2025",
-    title: "Freelance Full-Stack Developer",
-    org: "Atlas Group",
-    location: "Remote",
-    type: "Freelance",
+    title: "Full-Stack Engineer",
+    org: "ATLAS",
     points: [
-      "Delivered client web products with Next.js, NestJS and PostgreSQL.",
+      "Built and launched web applications for clients with Next.js, NestJS and PostgreSQL, from requirements gathering to deployment.",
     ],
   },
   {
-    period: "Oct 2024 – Mar 2025",
-    title: "Software Developer",
+    period: "2023 – Mar 2025",
+    title: "Freelance Software Developer",
     org: "Self-employed",
     location: "Addis Ababa",
-    type: "Private client",
     points: [
-      "Built an inventory management system with Next.js, FastAPI and MySQL.",
+      "Built an inventory and sales system for a private company, with a desktop companion app for stock, customer records and receipt printing.",
+      "Built web applications for clients, from requirements to launch.",
     ],
   },
   {
@@ -86,14 +86,6 @@ export const experience: Role[] = [
     points: ["Developed SQL-backed full-stack web features."],
   },
 ];
-export const earlierExperience = {
-  period: "Sep 2022 – Mar 2024",
-  title: "Full-stack developer",
-  org: "Self-employed",
-  type: "Part-time",
-  confirmation: "Details to be confirmed.",
-};
-
 export interface Credential {
   id: string;
   name: string;
@@ -279,7 +271,7 @@ export const education = {
   school: "Addis Ababa University",
   period: "Jun 2020 – Jul 2024",
 };
-// User-selected CV: Mikias_Abate_CV.pdf (24 Nov 2026).
+// User-selected CV: Mikias_Abate_CV.pdf (22 Dec 2026).
 // Keep website facts sourced from typed records rather than parsing this PDF.
 // Never surface phone numbers from the PDF on the site or in the assistant.
 export const cv = {

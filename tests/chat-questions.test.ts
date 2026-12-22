@@ -15,9 +15,9 @@ const questions: Array<{
   expect: RegExp | "contact-fallback";
   note?: string;
 }> = [
-  { q: "Who is Mikias?", expect: /Tech \/ Product Engineer|IE Network|Addis/i },
+  { q: "Who is Mikias?", expect: /Product Engineer|IE Network|Addis/i },
   { q: "who is mikias abate", expect: /Mikias|Tech|Addis|IE Network/i },
-  { q: "What’s his current role?", expect: /Tech \/ Product Engineer/i },
+  { q: "What’s his current role?", expect: /Product Engineer/i },
   { q: "Where does he work now?", expect: /IE Network Solutions/i },
   {
     q: "Where did Mikias go to university?",
@@ -32,6 +32,7 @@ const questions: Array<{
   { q: "github?", expect: /github\.com\/mikias1219/i },
   { q: "Download his CV", expect: new RegExp(cv.url.replace("/", "\\/")) },
   { q: "What did he build on Selamnew Collaboration?", expect: /Collaboration|NestJS|LiveKit|chat/i },
+  { q: "Tell me about Selamnew Operations", expect: /2,300\+|procurement/i },
   { q: "Tell me about Workforce Intelligence", expect: /Workforce Intelligence|Tauri|Go API/i },
   { q: "Tell me about Checkpoint", expect: /Checkpoint|agent|approval/i },
   { q: "Tell me about Shop Manager", expect: /Telegram|stock|Amharic/i },
@@ -47,11 +48,11 @@ const questions: Array<{
   { q: "education history", expect: new RegExp(education.school) },
   { q: "junior AI engineer role", expect: /Junior AI Engineer/i },
   { q: "Prodigy internship", expect: /Prodigy InfoTech/i },
-  { q: "Atlas Group freelance", expect: /Atlas Group/i },
-  { q: "What is AI GTP?", expect: /AI GTP/i },
+  { q: "Atlas Group freelance", expect: /ATLAS/i },
+  { q: "What is AI GTP?", expect: /Graduate Trainee/i },
   {
     q: "years of experience",
-    expect: /Tech \/ Product Engineer|Software Engineer|IE Network Solutions/i,
+    expect: /Product Engineer|Software Engineer|IE Network Solutions/i,
   },
   { q: "Will he relocate to Europe?", expect: "contact-fallback" },
   { q: "What is his salary expectation?", expect: "contact-fallback" },

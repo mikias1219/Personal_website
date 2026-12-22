@@ -28,7 +28,7 @@ export function Hero() {
         .join(" · "),
     },
     { label: `At ${current.org}`, value: since ? `Since ${since}` : current.period },
-    { label: "Ships end to end", value: "API · Web · Mobile · AI" },
+    { label: "Product to production", value: "Roadmap · Code · Releases" },
   ];
 
   return (

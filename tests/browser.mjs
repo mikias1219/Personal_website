@@ -77,8 +77,8 @@ try {
   const text = await page.locator("main").textContent();
   for (const content of [
     "Prodigy InfoTech",
-    "AI GTP",
-    "Atlas Group",
+    "AI & Data Science Graduate Trainee",
+    "ATLAS",
     "Jenkins",
     "Redux",
     "Jun 2020 – Jul 2024",
@@ -134,7 +134,7 @@ try {
   await page.locator("#portfolio-question").fill("What is his current role?");
   await hero.getByRole("button", { name: "Send question" }).click();
   await hero
-    .getByText(/From portfolio records|Tech \/ Product Engineer|Software Engineer/)
+    .getByText(/From portfolio records|Product Engineer|Software Engineer/)
     .first()
     .waitFor();
 

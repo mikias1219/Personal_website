@@ -1,6 +1,7 @@
-// Four hand-picked projects: two from IE Network Solutions (private repos, so no
+// Five hand-picked projects: three from IE Network Solutions (private repos, so no
 // source links) and two personal builds (AI agent and Telegram shop app), each with decisions checked against the code. Facts here were checked against the
-// repositories (commit history, dependencies, tests, CI). Do not add unverified claims.
+// repositories (commit history, dependencies, tests, CI), except Selamnew Operations, whose facts come
+// from the CV and LinkedIn profile (Dec 2026). Do not add unverified claims.
 
 export type Category = "AI & LLM" | "Full-stack" | "Mobile" | "DevOps";
 export type Origin = "company" | "personal";
@@ -41,6 +42,34 @@ const gh = (repo: string) => `https://github.com/mikias1219/${repo}`;
 const ORG = "IE Network Solutions";
 
 export const projects: Project[] = [
+  {
+    title: "Selamnew Operations",
+    slug: "selamnew-operations",
+    origin: "company",
+    org: ORG,
+    private: true,
+    categories: ["Full-stack", "DevOps"],
+    caseStudy: true,
+    diagram: [
+      "CRM customers → projects",
+      "Procurement · inventory · assets",
+      "Finance and reports",
+      "Approvals · roles · audit trail",
+    ],
+    role: "Product owner and technical lead. I own the vision, roadmap and priorities, work with each business team on requirements and approval workflows, lead the development team through Agile sprints, and manage every production release and the DevOps behind it.",
+    outcome:
+      "The move from the legacy supply chain system covers 200+ projects, 260+ suppliers and 2,300+ manufacturers, with user acceptance testing and sign-off from each business team. Sales customers flow from the company CRM directly into projects. An AI assistant for contract review, from award to project kickoff, is in development.",
+    year: "2026",
+    tagline: "One platform for projects, supply chain, inventory, assets and finance.",
+    highlights: [
+      { value: "200+", label: "projects brought over from the legacy system" },
+      { value: "260+", label: "suppliers migrated" },
+      { value: "2,300+", label: "manufacturers migrated" },
+    ],
+    summary:
+      "Enterprise operations platform (ERP) covering project portfolio, procurement and supply chain, inventory, asset management and finance, with approval workflows, role-based access and an audit trail.",
+    stack: ["Next.js", "NestJS", "Docker", "CI/CD", "Oracle Cloud (OCI)"],
+  },
   {
     title: "Selamnew Collaboration",
     slug: "selamnew-collaboration",

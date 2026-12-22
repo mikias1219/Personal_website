@@ -11,12 +11,12 @@ export const personalFacts: PersonalFact[] = [
   {
     question: "Who is Mikias?",
     answer:
-      "Mikias Abate is a Tech / Product Engineer based in Addis Ababa, Ethiopia. He currently works at IE Network Solutions.",
+      "Mikias Abate is a Product Engineer based in Addis Ababa, Ethiopia. He currently works at IE Network Solutions.",
   },
   {
     question: "What is Mikias’s current role?",
     answer:
-      "Tech / Product Engineer at IE Network Solutions in Addis Ababa, from November 2026 to present.",
+      "Product Engineer at IE Network Solutions in Addis Ababa, from November 2026 to present. He is product owner and technical lead of Selamnew Operations.",
   },
   {
     question: "Where is Mikias based?",
@@ -45,6 +45,6 @@ export const personalFacts: PersonalFact[] = [
   {
     question: "What AI projects has Mikias built?",
     answer:
-      "His main AI project is Checkpoint, a personal AI chief of staff where risky actions wait for human approval, with a public demo, offline evals and CI. At IE Network Solutions he also delivered hiring AI on Azure: CV extraction, candidate scoring and job matching.",
+      "His main AI project is Checkpoint, a personal AI chief of staff where risky actions wait for human approval, with a public demo, offline evals and CI. At IE Network Solutions he also delivered hiring AI on Azure (CV extraction, candidate scoring and job matching), and he now leads development of a contract-review AI assistant.",
   },
 ];

@@ -6,7 +6,7 @@ test("offline portfolio lookup uses confirmed records and qualifies pending fact
     portfolioLookup("What is your current job?").text.includes("Nov 2026"),
   );
   assert.ok(
-    portfolioLookup("Explain AI GTP").text.includes("Pending confirmation"),
+    portfolioLookup("Explain AI GTP").text.includes("Graduate Trainee"),
   );
   assert.ok(portfolioLookup("Have you got DP-100?").text.includes("DP-100"));
   assert.ok(

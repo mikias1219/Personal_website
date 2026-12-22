@@ -3,16 +3,16 @@ import { SITE_URL } from "@/lib/config";
 
 export const site = {
   name: "Mikias Abate",
-  role: "Tech / Product Engineer",
+  role: "Product Engineer",
   url: SITE_URL,
   location: "Addis Ababa, Ethiopia",
   timeZone: "Africa/Addis_Ababa",
   utcOffset: "UTC+3",
   email: "mikiyasabate003@gmail.com",
   availability: "Open to full-time remote or hybrid roles worldwide",
-  headline: "I build full-stack products and the AI inside them.",
+  headline: "I lead enterprise products and build the AI inside them.",
   statement:
-    "NestJS APIs, Next.js web, React Native mobile, and Azure AI wired into tools teams already use.",
+    "Product owner and technical lead of Selamnew Operations, a platform for projects, supply chain, inventory, assets and finance. I set the roadmap, lead the team and ship the releases.",
   linkedin: "https://www.linkedin.com/in/mikiasabate/",
   github: "https://github.com/mikias1219",
 } as const;
@@ -24,9 +24,9 @@ export const socials = [
 ];
 
 export const about = [
-  "I’m a tech / product engineer based in Addis Ababa. At IE Network Solutions I own feature scope, delivery and release readiness across internal products.",
-  "I ship NestJS APIs, Next.js web and React Native mobile end to end, and integrate Azure AI — copilots, document intelligence and explainable matching — into tools teams already use.",
-  "I studied Information Systems at Addis Ababa University. I’m open to full-time remote or hybrid roles worldwide.",
+  "I’m a product engineer in Addis Ababa with 3+ years of taking digital products from idea to launch. I combine product ownership, team leadership and hands-on engineering.",
+  "At IE Network Solutions I own Selamnew Operations, the platform for projects, supply chain, inventory, assets and finance. Before that I built Selamnew Collaboration, the company’s web and mobile workspace.",
+  "I studied Information Systems at Addis Ababa University and I’m Microsoft-certified in AI and data science. I’m open to full-time remote or hybrid roles worldwide.",
 ];
 
 export const capabilities = [
@@ -41,7 +41,7 @@ export const capabilities = [
     title: "Full-stack products",
     number: "02",
     description: "APIs, interfaces and data models that work together.",
-    projects: ["selamnew-collaboration", "workforce-intelligence", "shop-manager"],
+    projects: ["selamnew-operations", "selamnew-collaboration", "workforce-intelligence", "shop-manager"],
   },
   {
     title: "Cloud & DevOps",
@@ -54,6 +54,20 @@ export const capabilities = [
 
 export const skills = [
   {
+    title: "Product & Leadership",
+    items: [
+      "Product Ownership",
+      "Roadmapping",
+      "Requirements Gathering",
+      "Business Process Design",
+      "Stakeholder Management",
+      "Team Leadership",
+      "Agile / Scrum",
+      "User Acceptance Testing",
+      "Jira",
+    ],
+  },
+  {
     title: "AI & Machine Learning",
     items: [
       "Azure AI Services",
@@ -62,6 +76,7 @@ export const skills = [
       "AI Agents",
       "AI Integration",
       "Python",
+      "Power BI",
     ],
   },
   {
@@ -73,6 +88,7 @@ export const skills = [
       "Django",
       "REST API Design",
       "PostgreSQL",
+      "SQL",
       "MongoDB",
       "Redis",
     ],
@@ -93,6 +109,7 @@ export const skills = [
     title: "Cloud & DevOps",
     items: [
       "Microsoft Azure",
+      "Oracle Cloud (OCI)",
       "Docker",
       "CI/CD",
       "Jenkins",
