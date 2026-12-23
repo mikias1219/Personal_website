@@ -81,7 +81,7 @@ export default async function CaseStudy({
           <ArrowLeft className="size-4" /> All work
         </Link>
 
-        <header className="mt-6 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+        <header className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <div>
             <ul className="mb-5 flex flex-wrap gap-2">
               {project.origin === "company" ? (
