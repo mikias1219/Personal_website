@@ -17,7 +17,13 @@ function toImages(project: Project): LightboxImage[] {
 }
 
 /** "View screens (n)" on a project card: opens every screenshot full screen. */
-export function ScreensButton({ project }: { project: Project }) {
+export function ScreensButton({
+  project,
+  className = "inline-flex min-h-11 items-center gap-2 rounded-full border border-transparent px-4 text-[0.95rem] font-semibold text-muted transition hover:bg-surface-2 hover:text-text",
+}: {
+  project: Project;
+  className?: string;
+}) {
   const box = useLightbox();
   const images = toImages(project);
   if (!images.length) return null;
@@ -27,7 +33,7 @@ export function ScreensButton({ project }: { project: Project }) {
         type="button"
         onClick={() => box.open(0)}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-transparent px-4 text-[0.95rem] font-semibold text-muted transition hover:bg-surface-2 hover:text-text"
+        className={className}
       >
         <Images className="size-4" aria-hidden /> View screens ({images.length})
       </button>

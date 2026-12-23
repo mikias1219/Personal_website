@@ -8,6 +8,10 @@ import { ShotFrame } from "./ShotFrame";
 import { Reveal } from "./Reveal";
 import { ScreensButton } from "./ScreenGallery";
 
+/** Quiet text link under the card buttons; keeps a 44px tap target. */
+const metaLink =
+  "inline-flex min-h-11 items-center gap-1.5 font-semibold text-muted no-underline transition hover:text-accent";
+
 /** Cover media: a framed screenshot, a plain composite, or the diagram fallback. */
 export function ProjectMedia({
   project,
@@ -89,7 +93,7 @@ export function ProjectCard({
           </div>
 
           <div>
-            <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">
+            <h3 className="text-balance text-2xl font-semibold tracking-tight md:text-3xl">
               <ViewTransition name={`project-title-${project.slug}`} share="morph" default="none">
                 <Link href={href} className="no-underline hover:text-accent">
                   {project.title}
@@ -138,30 +142,35 @@ export function ProjectCard({
             </ul>
           ) : null}
 
-          <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-            <Button href={href}>
-              Read case study <ArrowUpRight className="size-4" />
-            </Button>
-            {project.demoLink ? (
-              <Button href={project.demoLink} variant="secondary">
-                Live demo <ArrowUpRight className="size-4" />
+          {/* Same layout on every card: buttons, then one row of quiet links. */}
+          <div className="mt-auto flex flex-col gap-2 pt-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <Button href={href}>
+                Read case study <ArrowUpRight className="size-4" />
               </Button>
-            ) : null}
-            <ScreensButton project={project} />
-            {project.githubLink ? (
-              <Button href={project.githubLink} variant="ghost">
-                <Code2 className="size-4" /> Source
-              </Button>
-            ) : null}
-            {project.private ? (
-              <span className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted">
-                <Lock className="size-4" aria-hidden /> Private company code
-              </span>
+              {project.demoLink ? (
+                <Button href={project.demoLink} variant="secondary">
+                  Live demo <ArrowUpRight className="size-4" />
+                </Button>
+              ) : null}
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 text-sm">
+              <ScreensButton project={project} className={metaLink} />
+              {project.githubLink ? (
+                <a href={project.githubLink} className={metaLink} target="_blank" rel="noopener noreferrer">
+                  <Code2 className="size-4" aria-hidden /> Source
+                </a>
+              ) : null}
+              {project.private ? (
+                <span className="inline-flex min-h-11 items-center gap-1.5 text-muted">
+                  <Lock className="size-4" aria-hidden /> Private company code
+                </span>
+              ) : null}
+            </div>
+            {project.demoNote ? (
+              <p className="text-xs text-muted">{project.demoNote}</p>
             ) : null}
           </div>
-          {project.demoNote ? (
-            <p className="text-xs text-muted">{project.demoNote}</p>
-          ) : null}
         </div>
       </article>
     </Reveal>
