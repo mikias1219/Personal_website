@@ -25,7 +25,7 @@ export function ogImage(title: string) {
           }}
         >
           <span>MA · {site.name}</span>
-          <span style={{ color: "#60a5fa" }}>Software & AI</span>
+          <span style={{ color: "#60a5fa" }}>{site.role}</span>
         </div>
         <div
           style={{
@@ -48,7 +48,7 @@ export function ogImage(title: string) {
             color: "#94a3b8",
           }}
         >
-          <span>{site.role}</span>
+          <span>{site.availability}</span>
           <span>
             {site.location} · {site.utcOffset}
           </span>
