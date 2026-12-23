@@ -55,7 +55,7 @@ export function SkillExplorer({
         return (
           <div
             key={group.title}
-            className="card-glow h-full rounded-[1.25rem] border border-line bg-surface p-6 shadow-card"
+            className="card-glow h-full rounded-[1.25rem] border border-line bg-surface p-6 shadow-card md:last:odd:col-span-2"
           >
             <div className="flex items-center gap-3">
               <span className="inline-grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
