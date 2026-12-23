@@ -18,7 +18,7 @@ export const experience: Role[] = [
     current: true,
     points: [
       "Product owner and technical lead of Selamnew Operations: own the vision, roadmap and priorities, and turn business needs into requirements, approval workflows and reports.",
-      "Lead the move from the legacy supply chain system: 200+ projects, 260+ suppliers and 2,300+ manufacturers, with user acceptance testing and sign-off from each business team.",
+      "Led the full move from the legacy supply chain system: 200+ projects, 260+ suppliers and 2,300+ manufacturers, with user acceptance testing by the business teams.",
       "Lead development of an AI assistant that speeds up contract review from award to project kickoff, and connected the platform to the company CRM.",
       "Lead the team through Agile sprints, manage every production release, and run DevOps: containers, CI/CD, Oracle Cloud servers and monitoring.",
     ],

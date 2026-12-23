@@ -35,10 +35,10 @@ test("confirmed facts reach chat without obsolete claims or phone data", () => {
   assert.equal(certifications.length, 6);
 });
 test("curation and related links use real routes", () => {
-  // Curated on purpose: 3 company + 2 personal, quality over quantity.
-  assert.equal(projects.length, 5);
-  assert.equal(featuredProjects.length, 5);
-  assert.equal(companyProjects.length, 3);
+  // Curated on purpose: 5 company + 2 personal, quality over quantity.
+  assert.equal(projects.length, 7);
+  assert.equal(featuredProjects.length, 7);
+  assert.equal(companyProjects.length, 5);
   assert.equal(personalProjects.length, 2);
   assert.ok(projects.every((p) => p.caseStudy));
   // Private company code must never link to a repository.

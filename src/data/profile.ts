@@ -35,7 +35,7 @@ export const capabilities = [
     number: "01",
     description:
       "Document retrieval, grounded chat, copilots and AI workflows.",
-    projects: ["checkpoint-ai-agent"],
+    projects: ["project-initiation-agent", "ai-job-matching", "checkpoint-ai-agent"],
   },
   {
     title: "Full-stack products",

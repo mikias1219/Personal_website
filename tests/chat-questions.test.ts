@@ -33,6 +33,8 @@ const questions: Array<{
   { q: "Download his CV", expect: new RegExp(cv.url.replace("/", "\\/")) },
   { q: "What did he build on Selamnew Collaboration?", expect: /Collaboration|NestJS|LiveKit|chat/i },
   { q: "Tell me about Selamnew Operations", expect: /2,300\+|procurement/i },
+  { q: "Tell me about the Project Initiation Agent", expect: /Basecamp/ },
+  { q: "Tell me about AI Job Matching", expect: /recruit|candidates/i },
   { q: "Tell me about Workforce Intelligence", expect: /Workforce Intelligence|Tauri|Go API/i },
   { q: "Tell me about Compass", expect: /Compass/ },
   { q: "Tell me about Checkpoint", expect: /Compass/ },

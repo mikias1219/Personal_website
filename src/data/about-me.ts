@@ -45,6 +45,11 @@ export const personalFacts: PersonalFact[] = [
   {
     question: "What AI projects has Mikias built?",
     answer:
-      "His main AI project is Compass (earlier name: Checkpoint), a personal AI chief of staff where risky actions wait for human approval, with a public demo, offline evals and CI. At IE Network Solutions he also delivered hiring AI on Azure (CV extraction, candidate scoring and job matching), and he now leads development of a contract-review AI assistant.",
+      "His main AI project is Compass (earlier name: Checkpoint), a personal AI chief of staff where risky actions wait for human approval, with a public demo, offline evals and CI. At IE Network Solutions he also delivered hiring AI on Azure (CV extraction, candidate scoring and job matching), and he now leads development of the Project Initiation Agent, which reviews contracts and prepares project start-up documents.",
+  },
+  {
+    question: "Is the migration finished?",
+    answer:
+      "Yes. Mikias led the move from the legacy supply chain system to Selamnew Operations: 200+ projects, 260+ suppliers and 2,300+ manufacturers, tested with the business teams module by module.",
   },
 ];

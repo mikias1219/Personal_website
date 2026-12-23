@@ -1,4 +1,4 @@
-// Five hand-picked projects: three from IE Network Solutions (private repos, so no
+// Seven projects: five from IE Network Solutions (private repos, so no
 // source links) and two personal builds (AI agent and Telegram shop app), each with decisions checked against the code. Facts here were checked against the
 // repositories (commit history, dependencies, tests, CI), except Selamnew Operations, whose facts come
 // from the CV, LinkedIn and a read-only check of the live system and repositories (23 Dec 2026). Do not add unverified claims.
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     categories: ["Full-stack", "DevOps"],
     caseStudy: true,
     problem:
-      "Project, procurement and supplier work ran on an older supply chain system, separate from finance, inventory and assets. The company needed one place to run a project from award to delivery, with clear approvals and a record of every change, and it had to move years of live data without stopping daily work.",
+      "Project, procurement and supplier work ran on an older supply chain system, separate from finance, inventory and assets. The company needed one place to run a project from award to delivery, with clear approvals and a record of every change, and it had to take over the live data without stopping daily work.",
     diagram: [
       "Next.js operations frontend",
       "NestJS services per business area",
@@ -64,29 +64,29 @@ export const projects: Project[] = [
     ],
     role: "Product owner and technical lead. I own the vision, roadmap and priorities, turn each business team's needs into requirements and approval workflows, and lead the team through sprints and releases. I also write code across the frontend, sourcing, budget and audit log services.",
     outcome:
-      "The platform is live in production and connected to the company CRM. The move from the legacy supply chain system is in progress and covers 200+ projects, 260+ suppliers and 2,300+ manufacturers, with each module going through user acceptance testing before it is signed off. An AI assistant for project initiation, from pre-contract analysis to kickoff, is in development.",
+      "The platform is live in production and connected to the company CRM. The move from the legacy supply chain system is complete: 200+ projects, 260+ suppliers and 2,300+ manufacturers, tested with the business teams module by module. An AI agent for project initiation now builds on the same data.",
     year: "2026",
     tagline: "One platform for projects, supply chain, inventory, assets and finance.",
     frame: "browser",
     highlights: [
-      { value: "200+", label: "projects in the legacy migration" },
-      { value: "260+", label: "suppliers in the migration" },
-      { value: "2,300+", label: "manufacturers in the migration" },
+      { value: "200+", label: "projects moved from the legacy system" },
+      { value: "260+", label: "suppliers migrated" },
+      { value: "2,300+", label: "manufacturers migrated" },
     ],
     summary:
       "Enterprise operations platform (ERP) covering project portfolio, sourcing and procurement, inventory, fixed assets, budgets and finance, with approval workflows, role-based permissions and an audit log.",
     decisions: [
       {
         title: "Staging first, production last",
-        body: "Legacy data is copied into a staging environment, migrated and checked there, then tested by the business teams module by module. Production is updated only after a module is approved.",
+        body: "Legacy data was copied into a staging environment, migrated and checked there, then tested by the business teams module by module before production.",
       },
       {
         title: "Move useful data, not all data",
-        body: "Only active, project-related records are migrated. Deleted suppliers and manufacturers stay behind, so the new system starts clean.",
+        body: "Only active, project-related records were migrated. Deleted suppliers and manufacturers stayed behind, so the new system started clean.",
       },
       {
         title: "Run both systems until sign-off",
-        body: "The old and new systems stay in sync during the move, so teams keep working while each module is tested. The old one is switched off only once the cutover is approved.",
+        body: "The old and new systems stayed in sync during the move, so teams kept working while each module was tested.",
       },
       {
         title: "A service for each business area",
@@ -94,7 +94,7 @@ export const projects: Project[] = [
       },
       {
         title: "AI prepares, people approve",
-        body: "The assistant in development reads live project data and drafts documents for the project manager. People review and approve every result.",
+        body: "The project initiation agent reads live project data and drafts documents for the project manager. People review and approve every result.",
       },
     ],
     image: "/work/selamnew-operations/cover.webp",
@@ -200,6 +200,94 @@ export const projects: Project[] = [
       { src: "/work/workforce-intelligence/settings.webp", alt: "Workforce Intelligence capture and privacy settings", caption: "Capture and privacy policy, with a privacy mode that captures only the active window.", width: 1440, height: 900 },
     ],
     stack: ["React", "TypeScript", "Tauri", "Go", "Jenkins", "Docker"],
+  },
+  {
+    title: "Project Initiation Agent",
+    slug: "project-initiation-agent",
+    origin: "company",
+    org: ORG,
+    private: true,
+    categories: ["AI & LLM"],
+    caseStudy: true,
+    problem:
+      "Starting a project means checking contract documents, spotting what is missing or does not match, and preparing the same set of start-up documents every time. That work sits with the project manager, before delivery can begin.",
+    diagram: [
+      "Basecamp conversation",
+      "AI agent + skills",
+      "MCP tools for Selamnew Operations",
+      "Draft → person approves",
+    ],
+    role: "Lead developer. I connected the agent to Selamnew Operations through MCP tools, wrote its project initiation skills, and defined what it may draft and what needs a person.",
+    outcome:
+      "The agent has skills for pre-contract analysis, contract award and client kickoff, and is still in active development.",
+    year: "2026",
+    tagline: "An AI agent that prepares project start-up documents for people to approve.",
+    highlights: [
+      { value: "Checks", label: "missing and mismatched contract documents" },
+      { value: "Drafts", label: "risk register, concept note and kickoff" },
+      { value: "Asks", label: "a person approves and decides" },
+    ],
+    summary:
+      "AI agent for project managers that works inside Basecamp. It reads projects, bills of quantities, schedules and documents from Selamnew Operations, runs the pre-contract analysis, and prepares the documents a project needs to start.",
+    decisions: [
+      {
+        title: "Read first, write later",
+        body: "The agent started with read-only access to the operations platform. Creating drafts was added afterwards, as a separate step.",
+      },
+      {
+        title: "Work where the team already talks",
+        body: "Project managers ask in Basecamp and get the answer there, so there is no extra tool to learn.",
+      },
+      {
+        title: "Answers come from live data",
+        body: "It uses current projects, people and posted files, not general knowledge, and people make every decision.",
+      },
+    ],
+    stack: ["Python", "AI Agents", "MCP", "Docker", "Jenkins"],
+  },
+  {
+    title: "AI Job Matching",
+    slug: "ai-job-matching",
+    origin: "company",
+    org: ORG,
+    private: true,
+    categories: ["AI & LLM"],
+    caseStudy: true,
+    problem:
+      "Recruiters compare many CVs with many open jobs by hand. That is slow, and it is hard to explain later why one candidate ranked above another.",
+    diagram: [
+      "Recruitment backend (NestJS)",
+      "Azure Function API (Python)",
+      "Azure OpenAI GPT-4o",
+      "Cosmos DB · Blob Storage",
+    ],
+    role: "AI engineer. I built the matching service on Azure Functions and connected it to the recruitment backend, syncing jobs and candidates through Cosmos DB.",
+    outcome:
+      "Recruiters get a scored, explained shortlist for each job inside the recruitment system.",
+    year: "2025",
+    tagline: "Scores candidates against jobs and explains why.",
+    highlights: [
+      { value: "Score", label: "for every candidate and job pair" },
+      { value: "Reasons", label: "strengths, concerns and a recommendation" },
+      { value: "Batch", label: "many candidates against many jobs" },
+    ],
+    summary:
+      "Service that matches candidates to jobs with Azure OpenAI. It returns a match score with strengths, concerns and a recommendation, for one job or in batches, and keeps the results for the recruitment system to show.",
+    decisions: [
+      {
+        title: "Explain every score",
+        body: "Each match comes with strengths, concerns and a recommendation, so a recruiter can check the reasoning and still decide.",
+      },
+      {
+        title: "Keep the AI in its own service",
+        body: "Matching runs as a separate Azure Function, so it can change and scale without touching the recruitment backend.",
+      },
+      {
+        title: "A minimum score cuts the noise",
+        body: "Requests can set a minimum match score and a result limit, so weak matches never reach the recruiter.",
+      },
+    ],
+    stack: ["Python", "Azure Functions", "Azure OpenAI", "Cosmos DB", "Blob Storage", "NestJS"],
   },
   {
     title: "Compass — Approval-first AI Chief of Staff",

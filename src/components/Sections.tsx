@@ -36,8 +36,8 @@ export function WorkSection() {
         <SectionHead
           titleId="work-title"
           eyebrow="01 · Selected work"
-          title="Five projects, chosen with care"
-          lede="Depth over quantity: three products at IE Network Solutions and two personal builds, each with a case study."
+          title="Seven projects I helped build"
+          lede="Real work: five products at IE Network Solutions and two personal builds, each with a case study."
         />
         <ul
           className="mb-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted"
