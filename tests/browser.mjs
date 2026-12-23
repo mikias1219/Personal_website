@@ -112,10 +112,10 @@ try {
       contentType: "application/x-ndjson",
       body:
         [
-          { type: "text", text: "Checkpoint pauses risky actions for approval." },
+          { type: "text", text: "Compass pauses risky actions for approval." },
           {
             type: "sources",
-            sources: [{ label: "Checkpoint", href: "/work/checkpoint-ai-agent" }],
+            sources: [{ label: "Compass", href: "/work/checkpoint-ai-agent" }],
           },
           { type: "done" },
         ]
@@ -129,7 +129,7 @@ try {
   await hero
     .getByRole("button", { name: "What has he built with Azure AI?" })
     .click();
-  await hero.getByRole("link", { name: "Checkpoint" }).waitFor();
+  await hero.getByRole("link", { name: "Compass" }).waitFor();
   await page.unroute("**/api/chat");
   await page.locator("#portfolio-question").fill("What is his current role?");
   await hero.getByRole("button", { name: "Send question" }).click();

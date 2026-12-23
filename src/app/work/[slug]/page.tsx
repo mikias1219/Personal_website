@@ -136,6 +136,9 @@ export default async function CaseStudy({
                 </span>
               ) : null}
             </div>
+            {project.demoNote ? (
+              <p className="mt-3 text-sm text-muted">{project.demoNote}</p>
+            ) : null}
           </div>
           <div className="rounded-[1.5rem] border border-line bg-surface-2 p-5 sm:p-8">
             <ProjectMedia project={project} priority />

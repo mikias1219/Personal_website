@@ -24,6 +24,8 @@ export interface Project {
   stack?: string[];
   githubLink?: string;
   demoLink?: string;
+  /** Short note shown next to the demo link, e.g. a slow first load. */
+  demoNote?: string;
   /** Engineering decisions, each verified against the repository. */
   decisions?: { title: string; body: string }[];
   /** Real screenshots shown on the case-study page. Never include personal data. */
@@ -132,7 +134,7 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "Tauri", "Go", "Jenkins", "Docker"],
   },
   {
-    title: "Checkpoint — Approval-first AI Chief of Staff",
+    title: "Compass — Approval-first AI Chief of Staff",
     slug: "checkpoint-ai-agent",
     origin: "personal",
     categories: ["AI & LLM", "Full-stack"],
@@ -144,14 +146,14 @@ export const projects: Project[] = [
       "Gmail · Calendar · Telegram · MCP",
     ],
     outcome:
-      "A working agent that plans and drafts on its own, while anything outbound waits for one-tap approval. Public demo, 38 offline eval scenarios and CI included.",
+      "A working agent that plans and drafts on its own, while anything outbound waits for one-tap approval. Public demo, 67 offline eval scenarios and CI included.",
     year: "2026",
     tagline: "An AI chief of staff that plans and drafts alone, and asks before it acts.",
     frame: "browser",
     highlights: [
-      { value: "38", label: "offline eval scenarios in CI" },
-      { value: "67", label: "backend test files" },
-      { value: "32", label: "written architecture decisions" },
+      { value: "67", label: "offline eval scenarios in CI" },
+      { value: "85", label: "backend test files" },
+      { value: "39", label: "written architecture decisions" },
     ],
     summary:
       "Personal chief-of-staff agent built around safety: risky tools pause for durable approval, external email and web content is treated as untrusted, and every run is logged with a trace. Includes goals and plans, routines, memory, Google and Telegram integrations, MCP tools, and an isolated demo workspace on its own database.",
@@ -177,13 +179,14 @@ export const projects: Project[] = [
         body: "The demo runs on its own database with simulated outbound actions, per-IP rate limits and a nightly reset.",
       },
     ],
-    image: "/work/checkpoint-ai-agent/cover.webp",
+    image: "/work/checkpoint-ai-agent/compass-cover.webp",
     screenshots: [
-      { src: "/work/checkpoint-ai-agent/demo.webp", alt: "Public demo workspace of the agent with a chat box, seeded tasks and memories", caption: "The public demo workspace (shown under its working name, AURA). Outbound actions are simulated and run on a separate database.", width: 1280, height: 873 },
+      { src: "/work/checkpoint-ai-agent/compass-demo.webp", alt: "Public demo workspace of the agent with a chat box, seeded tasks and memories", caption: "The public demo workspace. Outbound actions are simulated and run on a separate database.", width: 1000, height: 625 },
     ],
     stack: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL", "MCP"],
     githubLink: gh("AI-Agent"),
     demoLink: "https://personal-ai-agent-lyart.vercel.app/demo",
+    demoNote: "First load can take up to a minute while the demo server wakes up.",
   },
   {
     title: "Shop Manager",

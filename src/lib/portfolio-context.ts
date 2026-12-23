@@ -187,7 +187,8 @@ function titleKeys(p: (typeof projects)[number]) {
     .split(/[^a-zA-Z0-9]+/)
     .filter(Boolean)
     .map((v) => v.toLowerCase());
-  return [...words, words.join("")];
+  // Slug words keep earlier project names (e.g. "Checkpoint") findable.
+  return [...new Set([...words, words.join(""), ...p.slug.split("-")])];
 }
 
 export function projectMatches(question: string) {

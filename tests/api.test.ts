@@ -114,7 +114,7 @@ test("AI SDK provider stream becomes text, related sources and completion events
           {
             content: {
               role: "model",
-              parts: [{ text: "Checkpoint pauses risky actions for approval." }],
+              parts: [{ text: "Compass pauses risky actions for approval." }],
             },
             finishReason: "STOP",
           },
@@ -131,7 +131,7 @@ test("AI SDK provider stream becomes text, related sources and completion events
     };
     const response = await chat(
       request("chat", {
-        messages: [{ role: "user", content: "Tell me about Checkpoint" }],
+        messages: [{ role: "user", content: "Tell me about Compass" }],
       }),
     );
     assert.equal(response.status, 200);
@@ -144,7 +144,7 @@ test("AI SDK provider stream becomes text, related sources and completion events
         .filter((e) => e.type === "text")
         .map((e) => e.text)
         .join(""),
-      "Checkpoint pauses risky actions for approval.",
+      "Compass pauses risky actions for approval.",
     );
     assert.ok(
       events

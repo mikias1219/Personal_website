@@ -159,6 +159,9 @@ export function ProjectCard({
               </span>
             ) : null}
           </div>
+          {project.demoNote ? (
+            <p className="text-xs text-muted">{project.demoNote}</p>
+          ) : null}
         </div>
       </article>
     </Reveal>
