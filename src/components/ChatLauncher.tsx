@@ -211,7 +211,7 @@ export function ChatLauncher() {
   return (
     <>
       <div
-        className={`fixed bottom-4 right-4 z-30 flex w-[min(20rem,calc(100vw-2rem))] items-center gap-1 transition duration-300 md:bottom-6 md:right-6 ${
+        className={`fixed bottom-4 right-4 z-30 flex items-center gap-1 transition duration-300 md:bottom-6 md:right-6 ${
           showBar
             ? "translate-y-0 opacity-100"
             : "pointer-events-none translate-y-4 opacity-0"
@@ -224,12 +224,23 @@ export function ChatLauncher() {
           aria-haspopup="dialog"
           aria-expanded={expanded}
           tabIndex={showBar ? 0 : -1}
-          className="glass group flex min-w-0 flex-1 items-center gap-3 rounded-full py-2 pl-2 pr-4 text-left shadow-card transition duration-300 hover:-translate-y-0.5 hover:border-accent/60"
+          className="glass group relative flex items-center rounded-full p-1.5 text-left shadow-card transition duration-300 hover:-translate-y-0.5 hover:border-accent/60"
         >
-          <span className="btn-grad inline-grid size-10 shrink-0 place-items-center rounded-full text-on-accent">
-            <Sparkles className="size-5" aria-hidden />
+          {/* Icon only, so the button never covers page content; the label
+              shows beside it on hover or keyboard focus. */}
+          <span className="btn-grad inline-grid size-11 shrink-0 place-items-center rounded-full text-on-accent">
+            <Sparkles
+              className={`size-5 ${busy ? "animate-pulse" : ""}`}
+              aria-hidden
+            />
           </span>
-          <span className="min-w-0 flex-1">
+          {hasChat && !busy && (
+            <span
+              className="absolute right-1 top-1 size-2.5 rounded-full bg-accent ring-2 ring-bg"
+              aria-hidden
+            />
+          )}
+          <span className="glass pointer-events-none absolute right-full top-1/2 mr-2 w-max max-w-[16rem] -translate-y-1/2 rounded-2xl px-3 py-2 opacity-0 shadow-card transition group-hover:opacity-100 group-focus-visible:opacity-100">
             <span className="block truncate text-sm font-semibold">
               {busy
                 ? "Finding an answer…"
@@ -249,13 +260,15 @@ export function ChatLauncher() {
                   ))}
                 </span>
               ) : (
-                "Roles, projects, stack, fit check"
+                <>
+                  Roles, projects, stack, fit check
+                  <kbd className="ml-2 hidden rounded bg-surface-2 px-1.5 py-0.5 text-[0.65rem] font-semibold sm:inline">
+                    ⌘K
+                  </kbd>
+                </>
               )}
             </span>
           </span>
-          <kbd className="hidden rounded bg-surface-2 px-1.5 py-0.5 text-[0.65rem] font-semibold text-muted sm:inline">
-            ⌘K
-          </kbd>
         </button>
         <button
           type="button"
