@@ -43,9 +43,13 @@ export function Header() {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) current = id;
       }
-      // At the very bottom, the last section is the one being read.
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
-        current = ids[ids.length - 1];
+      // At the very bottom, the last section is the one being read (if this page has it).
+      const last = ids[ids.length - 1];
+      if (
+        document.getElementById(last) &&
+        innerHeight + scrollY >= document.documentElement.scrollHeight - 4
+      )
+        current = last;
       setActive(current);
     };
     const onScroll = () => {
@@ -81,7 +85,9 @@ export function Header() {
     >
       <Container>
         <div
-          className={`glass relative rounded-full px-3 transition-shadow duration-300 sm:px-4 ${
+          className={`glass relative px-3 transition-[border-radius,box-shadow] duration-300 sm:px-4 ${
+            open ? "rounded-3xl" : "rounded-full"
+          } ${
             scrolled ? "shadow-card" : ""
           }`}
         >
