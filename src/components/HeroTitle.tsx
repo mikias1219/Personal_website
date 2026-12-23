@@ -1,10 +1,6 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
-
 /**
- * Headline whose words rise in one after another, once. Server and first client
- * render are identical; with reduced motion the words appear at once.
+ * Headline whose words rise in one after another, once. Pure CSS, so the
+ * words show before JavaScript loads; with reduced motion they appear at once.
  */
 export function HeroTitle({
   id,
@@ -17,24 +13,17 @@ export function HeroTitle({
   tail?: string;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
   const leadWords = lead.trim().split(/\s+/);
   const tailWords = tail ? tail.trim().split(/\s+/) : [];
 
   const word = (w: string, i: number) => (
-    <motion.span
+    <span
       key={`${w}-${i}`}
-      className="inline-block"
-      initial={{ opacity: 0, y: "0.4em", filter: "blur(6px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      transition={
-        reduce
-          ? { duration: 0 }
-          : { duration: 0.5, delay: 0.1 + i * 0.06, ease: [0.22, 0.8, 0.28, 1] }
-      }
+      className="hero-word inline-block"
+      style={{ animationDelay: `${100 + i * 60}ms` }}
     >
       {w}
-    </motion.span>
+    </span>
   );
 
   // Real text stays in the accessible name; the animated words are presentational.

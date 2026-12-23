@@ -186,6 +186,32 @@ body {
     opacity: 1 !important;
     transform: none !important;
   }
+  .hero-in,
+  .hero-word {
+    animation: none !important;
+  }
+}
+
+/* Hero entrance in CSS, so it plays before JavaScript loads (keeps LCP fast). */
+.hero-in {
+  animation: hero-in 0.35s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+@keyframes hero-in {
+  from {
+    /* 0.01, not 0: Chrome counts the text as painted, so LCP is not delayed. */
+    opacity: 0.01;
+    transform: translateY(16px);
+  }
+}
+.hero-word {
+  animation: hero-word 0.5s cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+@keyframes hero-word {
+  from {
+    opacity: 0.01;
+    transform: translateY(0.4em);
+    filter: blur(6px);
+  }
 }
 
 @media print {

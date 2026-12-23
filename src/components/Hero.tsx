@@ -6,7 +6,6 @@ import { certifications, cv, experience } from "@/data/experience";
 import { Button, Container } from "./ui";
 import { LocalTime } from "./LocalTime";
 import { SocialLinks } from "./SocialLinks";
-import { Reveal } from "./Reveal";
 import { PortfolioChat } from "./PortfolioChat";
 import { HeroTitle } from "./HeroTitle";
 
@@ -39,7 +38,7 @@ export function Hero() {
           className="grid items-center gap-12 pb-14 pt-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:pb-20 lg:pt-16"
           aria-labelledby="hero-title"
         >
-          <Reveal>
+          <div className="hero-in">
             <div className="flex items-center gap-3">
               <Image
                 src="/portraits/portrait-suit-480.webp"
@@ -110,9 +109,9 @@ export function Hero() {
                 <LocalTime />
               </p>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.08}>
+          <div className="hero-in [animation-delay:80ms]">
             <div className="relative">
               <div
                 id="ask"
@@ -121,7 +120,7 @@ export function Hero() {
                 <PortfolioChat variant="hero" headingId="hero-chat-title" />
               </div>
             </div>
-          </Reveal>
+          </div>
         </section>
       </Container>
     </div>
