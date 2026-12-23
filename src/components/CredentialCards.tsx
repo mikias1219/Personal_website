@@ -47,7 +47,7 @@ export function CredentialCards({ certs }: { certs: Cert[] }) {
 
   return (
     <>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2">
         {certs.map((c) => {
           const at = withPreview.findIndex((w) => w.id === c.id);
           return (
