@@ -62,19 +62,19 @@ export function ProjectCard({
             flip ? "lg:order-2" : ""
           }`}
         >
-          <span
-            className="pointer-events-none absolute left-5 top-4 text-6xl font-semibold tracking-tighter text-text/[0.06] sm:left-8 lg:text-8xl"
-            aria-hidden
-          >
-            {number}
-          </span>
           <div className="relative w-full">
             <ProjectMedia project={project} priority={index === 0} />
           </div>
         </Link>
 
         <div className="flex flex-col gap-5 p-6 md:p-8 lg:p-10">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className="mr-1 text-sm font-semibold tabular-nums tracking-widest text-muted"
+              aria-hidden
+            >
+              {number}
+            </span>
             {project.origin === "company" ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-[0.8rem] font-semibold text-accent">
                 <Building2 className="size-3.5" aria-hidden /> {project.org}
