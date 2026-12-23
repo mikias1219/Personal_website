@@ -65,7 +65,9 @@ export function CaseStudySections({
           <div className="overflow-hidden rounded-2xl border border-line">
             <ProjectVisual project={{ ...project, image: undefined }} />
           </div>
-          <ol className="flex flex-wrap items-center gap-2">
+          {/* The picture above is aria-hidden; this list carries the same
+              steps for screen readers without repeating them on screen. */}
+          <ol className="sr-only">
             {project.diagram.map((step) => (
               <li key={step} className="flex items-center gap-2">
                 <span className="rounded-xl border border-line bg-surface px-3 py-2 text-sm font-medium">
