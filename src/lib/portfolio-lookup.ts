@@ -28,8 +28,11 @@ function shortRole(r: (typeof experience)[number]) {
   return bits.join(" — ");
 }
 
-function shortProject(p: Project) {
+function shortProject(p: Project, detail = false) {
   const parts = [`**${p.title}** — ${p.summary}`];
+  // Role text is first person; keep only its opening title ("Product owner and technical lead").
+  if (detail && p.role) parts.push(`His role: ${p.role.split(/[.:]/)[0].replace(/^\w/, (c) => c.toLowerCase())}.`);
+  if (detail && p.outcome) parts.push(p.outcome);
   if (p.stack?.length) parts.push(`Stack: ${p.stack.slice(0, 5).join(", ")}.`);
   const links = [
     p.caseStudy && `[Case study](/work/${p.slug})`,
@@ -42,6 +45,94 @@ function shortProject(p: Project) {
 
 function shortCredential(c: (typeof certifications)[number]) {
   return `**${c.name.replace("Microsoft Certified: ", "")}** (${c.issuer}${c.code ? `, ${c.code}` : ""}) — [Verify](${c.verifyUrl})${c.pdfUrl ? ` · [PDF](${c.pdfUrl})` : ""}`;
+}
+
+const caseStudy = (slug: string) => `/work/${slug}`;
+
+/** Direct answers to common recruiter questions, built only from saved facts. */
+function recruiterIntent(q: string): PortfolioReply | null {
+  const ops = projects.find((p) => p.slug === "selamnew-operations");
+  const collab = projects.find((p) => p.slug === "selamnew-collaboration");
+  const currentRole = experience.find((r) => r.current) ?? experience[0];
+  const namesOtherProject = projectMatches(q).some(
+    (m) => m.score >= 100 && m.project.slug !== "selamnew-operations",
+  );
+
+  if (/\bphone\b|phone number|mobile number|telephone|whatsapp|cell number/.test(q)) {
+    return {
+      text: `His phone number isn't shared on this site. The best way to reach him is [email](mailto:${site.email}) or the [contact form](/#contact).`,
+      sources: [{ label: "Contact Mikias", href: "/#contact" }],
+    };
+  }
+
+  if (
+    ops &&
+    !namesOtherProject &&
+    /\bown(s|ed)?\b|responsib|in charge|accountab/.test(q)
+  ) {
+    return {
+      text: `At ${currentRole.org} he is **product owner and technical lead of ${ops.title}**${ops.tagline ? `: ${ops.tagline.toLowerCase().replace(/\.$/, "")}` : ""}. He owns the vision, roadmap and priorities, turns business needs into requirements and approval workflows, leads the team through sprints and manages every production release. He also writes code across the frontend, sourcing, budget and audit log services.\n\n[Case study](${caseStudy(ops.slug)}) · [Download CV](${cv.url})`,
+      sources: [
+        { label: `${ops.title} case study`, href: caseStudy(ops.slug) },
+        { label: "Experience", href: "/#experience" },
+      ],
+    };
+  }
+
+  if (
+    /\blead(s|er|ership|ing)?\b.*\bteams?\b|\bteams?\b.*\blead|manag(e|es|ing) (a |the )?team|people manag/.test(
+      q,
+    )
+  ) {
+    return {
+      text: `Yes. As ${currentRole.title} at ${currentRole.org} he is product owner and technical lead of ${ops?.title ?? "Selamnew Operations"}. He leads the team through Agile sprints, sets priorities and manages every production release, and he still writes code himself.\n\n[Experience](/#experience)${ops ? ` · [Case study](${caseStudy(ops.slug)})` : ""}`,
+      sources: [
+        { label: "Experience", href: "/#experience" },
+        ...(ops ? [{ label: `${ops.title} case study`, href: caseStudy(ops.slug) }] : []),
+      ],
+    };
+  }
+
+  if (
+    !projectMatches(q).some((m) => m.score >= 100) &&
+    /\b(ai|llm|genai|machine learning)\b.*\b(work|done|experience|projects?)\b|\bwhat ai\b/.test(q)
+  ) {
+    const ai = projects.filter((p) => p.categories.includes("AI & LLM"));
+    return {
+      text: `His AI work, all built for real workflows:\n${ai
+        .map((p) => `- **${p.title.split(" — ")[0]}** — ${p.summary}`)
+        .join("\n")}\n\nHe holds Microsoft AI-102 (Azure AI Engineer) and DP-100 (Azure Data Scientist). [Selected work](/#work)`,
+      sources: ai.slice(0, 3).map((p) => ({
+        label: p.title.split(" — ")[0],
+        href: caseStudy(p.slug),
+      })),
+    };
+  }
+
+  if (/\b(a )?(good |right |strong )?fit\b|suitable|right candidate|why (should we )?hire/.test(q)) {
+    return {
+      text: `Likely, for product engineer roles. He combines three things:\n- **Product ownership** — owns the roadmap and priorities of ${ops?.title ?? "Selamnew Operations"}, an enterprise platform live in production.\n- **Team leadership** — technical lead, runs Agile sprints and every production release.\n- **Hands-on engineering** — Next.js, NestJS, PostgreSQL, Azure AI, Docker and CI/CD.\n\nShare the role's must-have stack for a closer check. [Download CV](${cv.url}) · [Contact](/#contact)`,
+      sources: [
+        { label: "Download CV", href: cv.url },
+        { label: "Selected work", href: "/#work" },
+        { label: "Contact", href: "/#contact" },
+      ],
+    };
+  }
+
+  if (
+    collab &&
+    /\b(did|has|have|does)\b.*\b(build|built|work(ed)?|make|made|develop(ed)?)\b.*\bmobile\b|mobile app|react native|\bexpo\b/.test(
+      q,
+    )
+  ) {
+    return {
+      text: `Yes. He worked on all three parts of **${collab.title}**: the NestJS API, the Next.js web app and the **React Native (Expo)** mobile app, including Google and Microsoft sign-in on mobile. The product covers chat, calls, meetings, a document library and notifications.\n\n[Case study](${caseStudy(collab.slug)})`,
+      sources: [{ label: `${collab.title} case study`, href: caseStudy(collab.slug) }],
+    };
+  }
+
+  return null;
 }
 
 /** Structured, deterministic answers over saved facts. Never presented as model-generated. */
@@ -139,8 +230,18 @@ export function portfolioLookup(
     };
   }
 
-  let matched = projectMatches(context).map((m) => m.project);
-  const direct = projectMatches(question).map((m) => m.project);
+  const intent = recruiterIntent(current);
+  if (intent) return intent;
+
+  // A project named in full wins over partial matches ("Selamnew Operations"
+  // should not also pull in "Selamnew Collaboration").
+  const named = (s: string) => {
+    const ms = projectMatches(s);
+    const full = ms.filter((m) => m.score >= 100);
+    return (full.length ? full : ms).map((m) => m.project);
+  };
+  let matched = named(context);
+  const direct = named(question);
   if (direct.length) matched = direct;
 
   const ordinal = current.match(/\b(first|second|third)\b/);
@@ -306,7 +407,10 @@ export function portfolioLookup(
           ? `None of his seven featured projects is mobile-focused. His mobile skills are **${mobile.items.join(", ")}**. Ask him about mobile work directly via [Contact](/#contact).`
           : "None of his seven featured projects falls in that category. See [Work](/#work) for the full selection.",
       );
-    } else lines.push(chosen.map((p) => shortProject(p)).join("\n\n"));
+    } else
+      lines.push(
+        chosen.map((p) => shortProject(p, chosen.length === 1)).join("\n\n"),
+      );
   }
 
   if (wantsSkills) {

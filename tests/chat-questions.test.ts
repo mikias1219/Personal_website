@@ -111,6 +111,27 @@ test("lookup never invents senior titles or fake metrics", () => {
   assert.equal(site.role.includes("Senior"), false);
 });
 
+test("lookup gives direct answers to key recruiter questions", () => {
+  const cases: Array<[string, RegExp]> = [
+    ["What does he own at IE?", /product owner and technical lead of Selamnew Operations/i],
+    ["Does he lead a team?", /^Yes\b.*technical lead/is],
+    ["Did he build the mobile app?", /^Yes\b.*React Native/is],
+    ["Is the migration finished?", /^Yes\b.*2,300\+/is],
+    ["What AI work has he done?", /Project Initiation Agent.*AI Job Matching/is],
+    ["Is he a fit for a product engineer role?", /Product ownership.*Team leadership/is],
+    ["Tell me about Selamnew Operations", /Product owner and technical lead.*complete/is],
+  ];
+  for (const [q, expect] of cases) {
+    const reply = answer(q);
+    assert.match(reply.text, expect, `unexpected reply for: ${q}\n${reply.text}`);
+    assert.doesNotMatch(reply.text, notDocumented, `gap reply for: ${q}`);
+  }
+  assert.doesNotMatch(answer("Tell me about Selamnew Operations").text, /Selamnew Collaboration/);
+  const phone = answer("What is his phone number?").text;
+  assert.match(phone, /isn't shared/);
+  assert.doesNotMatch(phone, /\+?\d[\d\s-]{7,}/);
+});
+
 test("CV download path uses Mikias_Abate_CV.pdf", () => {
   assert.equal(cv.url, "/Mikias_Abate_CV.pdf");
   assert.equal(cv.filename, "Mikias_Abate_CV.pdf");

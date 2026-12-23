@@ -126,7 +126,7 @@ export const projects: Project[] = [
       "LiveKit calls · Yjs co-editing",
       "PostgreSQL · Redis · Elasticsearch",
     ],
-    role: "Software engineer on all three codebases: the NestJS API, the Next.js web app and the React Native mobile app. I built calls and meetings, the document library and co-editing, notifications, and calendar features, and handled deployment.",
+    role: "Software engineer on all three codebases: the NestJS API, the Next.js web app and the React Native (Expo) mobile app. I built calls and meetings, the document library and co-editing, notifications, and calendar features, and handled deployment.",
     outcome:
       "The web app is live in production, with a mobile app built from the same API: spaces, chat, audio and video calls, calendar and shared documents.",
     year: "2026",
