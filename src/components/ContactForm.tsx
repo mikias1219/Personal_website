@@ -95,7 +95,7 @@ export function ContactForm() {
 
   return (
     <form
-      className="grid gap-4 rounded-2xl border border-line bg-surface p-5 shadow-card md:p-6"
+      className="grid content-start gap-4 rounded-2xl border border-line bg-surface p-5 shadow-card md:p-6"
       onSubmit={submit}
       noValidate
     >

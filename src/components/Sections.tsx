@@ -287,7 +287,7 @@ export function ContactSection() {
           title="Let’s work together"
           lede="Hiring for a product or AI engineer, or have a project in mind? Email me, use the form, or ask the AI first for quick answers."
         />
-        <div className="grid gap-6 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           <Card className="flex flex-col gap-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-muted">
@@ -323,7 +323,7 @@ export function ContactSection() {
                 </dd>
               </div>
             </dl>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <AskAiButton variant="primary" />
               <Button href={cv.url} variant="secondary" download={cv.filename}>
                 <Download className="size-4" /> Download CV
