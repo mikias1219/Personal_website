@@ -115,7 +115,7 @@ export function Hero() {
             <div className="relative">
               <div
                 id="ask"
-                className="chat-surface flex h-[36rem] scroll-mt-28 flex-col overflow-hidden rounded-[1.5rem] shadow-card sm:h-[38rem]"
+                className="chat-surface flex h-[30rem] scroll-mt-28 flex-col overflow-hidden rounded-[1.5rem] shadow-card sm:h-[32rem] lg:h-[38rem]"
               >
                 <PortfolioChat variant="hero" headingId="hero-chat-title" />
               </div>
