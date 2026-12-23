@@ -92,7 +92,7 @@ export function CaseStudySections({
             {project.decisions.map((d) => (
               <li
                 key={d.title}
-                className="space-y-1 rounded-2xl border border-line bg-surface p-4"
+                className="space-y-1 rounded-2xl border border-line bg-surface p-4 md:odd:last:col-span-2"
               >
                 <h3 className="text-base font-semibold">{d.title}</h3>
                 <p className="text-sm text-muted">{d.body}</p>
