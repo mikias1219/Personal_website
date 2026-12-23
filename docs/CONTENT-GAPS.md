@@ -12,8 +12,14 @@ Facts the portfolio chat and site cannot answer today because they are not in `s
 | Work authorization | Work authorization / visa status outside Ethiopia? | Not documented |
 | Preferred roles | Preferred titles or team types? | Not documented |
 | Interests | Personal interests outside work? | Not documented |
-| Project screenshots | Real UI screenshots for featured projects | Optional `image` field exists; none set |
+| Project screenshots | Real UI screenshots for featured projects | Set for Selamnew Operations, Selamnew Collaboration, Workforce Intelligence and Compass (sample data only). Project Initiation Agent and AI Job Matching use diagrams |
 | Quantified metrics | Users, latency, revenue, or scale numbers | Not documented — do not invent |
+
+Documented scale: the Selamnew Operations migration (200+ projects, 260+ suppliers, 2,300+ manufacturers), approved by IE Network Solutions. Team size and release frequency are not documented.
+
+## Deployment
+
+- Set the AI, Redis and Resend environment variables in Vercel. Without them the chat falls back to the offline lookup and the contact form cannot send.
 
 ## Design notes
 
