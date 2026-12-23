@@ -103,6 +103,8 @@ export const projects: Project[] = [
       { src: "/work/selamnew-operations/projects.webp", alt: "Selamnew Operations project cards with status, start and end dates", caption: "Project portfolio with days left or overdue on every project.", width: 1240, height: 702 },
       { src: "/work/selamnew-operations/approvals.webp", alt: "Selamnew Operations approvals list with amounts, approver and status", caption: "Approvals: each request shows its amount, stage, approver and status.", width: 1272, height: 765 },
       { src: "/work/selamnew-operations/sourcing.webp", alt: "Selamnew Operations sourcing overview with open requests and pipeline", caption: "Sourcing overview, from open requests to awards.", width: 1272, height: 575 },
+      { src: "/work/selamnew-operations/finance.webp", alt: "Selamnew Operations finance dashboard with payables, receivables, cash, forex and guarantees", caption: "Finance dashboard: payables, receivables, cash, forex and guarantees.", width: 1252, height: 708 },
+      { src: "/work/selamnew-operations/budget.webp", alt: "Selamnew Operations budget dashboard with cost, available budget and monthly cash flow", caption: "Budget dashboard with available budget, pending approvals and monthly cash flow.", width: 1252, height: 742 },
       { src: "/work/selamnew-operations/users.webp", alt: "Selamnew Operations user list with department, role and status", caption: "Users by department, role and status.", width: 1262, height: 785 },
       { src: "/work/selamnew-operations/roles.webp", alt: "Selamnew Operations permission matrix by module and action", caption: "Role permissions by module and action: view, create, edit, delete, export and approve.", width: 1262, height: 470 },
     ],
