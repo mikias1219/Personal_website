@@ -25,7 +25,7 @@ export const socials = [
 
 export const about = [
   "I’m a product engineer in Addis Ababa with 3+ years of taking digital products from idea to launch. I combine product ownership, team leadership and hands-on engineering.",
-  "At IE Network Solutions I own Selamnew Operations, the platform for projects, supply chain, inventory, assets and finance. Before that I built Selamnew Collaboration, the company’s web and mobile workspace.",
+  "At IE Network Solutions I own Selamnew Operations, the platform for projects, supply chain, inventory, assets and finance. Before that I worked on Selamnew Collaboration, the company’s web and mobile workspace, across its API, web app and mobile app.",
   "I studied Information Systems at Addis Ababa University and I’m Microsoft-certified in AI and data science. I’m open to full-time remote or hybrid roles worldwide.",
 ];
 

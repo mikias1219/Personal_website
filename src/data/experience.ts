@@ -29,7 +29,7 @@ export const experience: Role[] = [
     org: "IE Network Solutions",
     location: "Addis Ababa",
     points: [
-      "Built Selamnew Collaboration, the company workspace on web and mobile: chat, team spaces, audio and video calls, calendar and meetings.",
+      "Worked on all three parts of Selamnew Collaboration, the company workspace: the NestJS API, the Next.js web app and the React Native mobile app. Built calls and meetings, the document library and co-editing, notifications and calendar.",
       "Handled DevOps end to end: Docker containers, Jenkins CI/CD pipelines, Linux servers and production monitoring.",
     ],
   },
