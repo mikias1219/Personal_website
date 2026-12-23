@@ -1,7 +1,7 @@
 // Five hand-picked projects: three from IE Network Solutions (private repos, so no
 // source links) and two personal builds (AI agent and Telegram shop app), each with decisions checked against the code. Facts here were checked against the
 // repositories (commit history, dependencies, tests, CI), except Selamnew Operations, whose facts come
-// from the CV and LinkedIn profile (Dec 2026). Do not add unverified claims.
+// from the CV, LinkedIn and a read-only check of the live system and repositories (23 Dec 2026). Do not add unverified claims.
 
 export type Category = "AI & LLM" | "Full-stack" | "Mobile" | "DevOps";
 export type Origin = "company" | "personal";
@@ -18,6 +18,8 @@ export interface Project {
   diagram?: string[];
   outcome?: string;
   role?: string;
+  /** Why the product was needed, shown above the summary on the case study. */
+  problem?: string;
   title: string;
   summary: string;
   year?: string;
@@ -52,25 +54,59 @@ export const projects: Project[] = [
     private: true,
     categories: ["Full-stack", "DevOps"],
     caseStudy: true,
+    problem:
+      "Project, procurement and supplier work ran on an older supply chain system, separate from finance, inventory and assets. The company needed one place to run a project from award to delivery, with clear approvals and a record of every change, and it had to move years of live data without stopping daily work.",
     diagram: [
-      "CRM customers → projects",
-      "Procurement · inventory · assets",
-      "Finance and reports",
-      "Approvals · roles · audit trail",
+      "Next.js operations frontend",
+      "NestJS services per business area",
+      "PostgreSQL",
+      "Approvals · roles · audit log",
     ],
-    role: "Product owner and technical lead. I own the vision, roadmap and priorities, work with each business team on requirements and approval workflows, lead the development team through Agile sprints, and manage every production release and the DevOps behind it.",
+    role: "Product owner and technical lead. I own the vision, roadmap and priorities, turn each business team's needs into requirements and approval workflows, and lead the team through sprints and releases. I also write code across the frontend, sourcing, budget and audit log services.",
     outcome:
-      "The move from the legacy supply chain system covers 200+ projects, 260+ suppliers and 2,300+ manufacturers, with user acceptance testing and sign-off from each business team. Sales customers flow from the company CRM directly into projects. An AI assistant for contract review, from award to project kickoff, is in development.",
+      "The platform is live in production and connected to the company CRM. The move from the legacy supply chain system is in progress and covers 200+ projects, 260+ suppliers and 2,300+ manufacturers, with each module going through user acceptance testing before it is signed off. An AI assistant for project initiation, from pre-contract analysis to kickoff, is in development.",
     year: "2026",
     tagline: "One platform for projects, supply chain, inventory, assets and finance.",
+    frame: "browser",
     highlights: [
-      { value: "200+", label: "projects brought over from the legacy system" },
-      { value: "260+", label: "suppliers migrated" },
-      { value: "2,300+", label: "manufacturers migrated" },
+      { value: "200+", label: "projects in the legacy migration" },
+      { value: "260+", label: "suppliers in the migration" },
+      { value: "2,300+", label: "manufacturers in the migration" },
     ],
     summary:
-      "Enterprise operations platform (ERP) covering project portfolio, procurement and supply chain, inventory, asset management and finance, with approval workflows, role-based access and an audit trail.",
-    stack: ["Next.js", "NestJS", "Docker", "CI/CD", "Oracle Cloud (OCI)"],
+      "Enterprise operations platform (ERP) covering project portfolio, sourcing and procurement, inventory, fixed assets, budgets and finance, with approval workflows, role-based permissions and an audit log.",
+    decisions: [
+      {
+        title: "Staging first, production last",
+        body: "Legacy data is copied into a staging environment, migrated and checked there, then tested by the business teams module by module. Production is updated only after a module is approved.",
+      },
+      {
+        title: "Move useful data, not all data",
+        body: "Only active, project-related records are migrated. Deleted suppliers and manufacturers stay behind, so the new system starts clean.",
+      },
+      {
+        title: "Run both systems until sign-off",
+        body: "The old and new systems stay in sync during the move, so teams keep working while each module is tested. The old one is switched off only once the cutover is approved.",
+      },
+      {
+        title: "A service for each business area",
+        body: "Projects, sourcing, inventory, finance, budgets, approvals and audit logging are separate NestJS services behind one frontend, so each can be changed and released on its own.",
+      },
+      {
+        title: "AI prepares, people approve",
+        body: "The assistant in development reads live project data and drafts documents for the project manager. People review and approve every result.",
+      },
+    ],
+    image: "/work/selamnew-operations/cover.webp",
+    screenshots: [
+      { src: "/work/selamnew-operations/dashboard.webp", alt: "Selamnew Operations portfolio dashboard with active projects, next action and approval queue", caption: "Portfolio dashboard: active projects, the next action and the approval queue. All screens use sample data.", width: 1262, height: 775 },
+      { src: "/work/selamnew-operations/projects.webp", alt: "Selamnew Operations project cards with status, start and end dates", caption: "Project portfolio with days left or overdue on every project.", width: 1240, height: 702 },
+      { src: "/work/selamnew-operations/approvals.webp", alt: "Selamnew Operations approvals list with amounts, approver and status", caption: "Approvals: each request shows its amount, stage, approver and status.", width: 1272, height: 765 },
+      { src: "/work/selamnew-operations/sourcing.webp", alt: "Selamnew Operations sourcing overview with open requests and pipeline", caption: "Sourcing overview, from open requests to awards.", width: 1272, height: 575 },
+      { src: "/work/selamnew-operations/users.webp", alt: "Selamnew Operations user list with department, role and status", caption: "Users by department, role and status.", width: 1262, height: 785 },
+      { src: "/work/selamnew-operations/roles.webp", alt: "Selamnew Operations permission matrix by module and action", caption: "Role permissions by module and action: view, create, edit, delete, export and approve.", width: 1262, height: 470 },
+    ],
+    stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Docker", "Jenkins", "Oracle Cloud (OCI)"],
   },
   {
     title: "Selamnew Collaboration",
@@ -78,26 +114,58 @@ export const projects: Project[] = [
     origin: "company",
     org: ORG,
     private: true,
-    categories: ["Full-stack"],
+    categories: ["Full-stack", "Mobile"],
     caseStudy: true,
+    problem:
+      "Teams need chat, calls, meetings and documents in the same place as the rest of their work, on the web and on their phones, with the company in control of who can see what.",
     diagram: [
-      "Next.js web app",
+      "Next.js web + React Native mobile",
       "NestJS API + Socket.IO",
-      "PostgreSQL · Redis · LiveKit",
+      "LiveKit calls · Yjs co-editing",
+      "PostgreSQL · Redis · Elasticsearch",
     ],
-    role: "Main contributor to the NestJS API and the Next.js web app.",
+    role: "Software engineer on all three codebases: the NestJS API, the Next.js web app and the React Native mobile app. I built calls and meetings, the document library and co-editing, notifications, and calendar features, and handled deployment.",
     outcome:
-      "Real-time chat, calls and collaborative documents in one workspace.",
+      "The web app is live in production, with a mobile app built from the same API: spaces, chat, audio and video calls, calendar and shared documents.",
     year: "2026",
-    tagline: "Chat, calls and documents in one team workspace.",
+    tagline: "Chat, calls, meetings and documents in one team workspace.",
+    frame: "browser",
     highlights: [
-      { value: "Real-time", label: "chat in spaces and channels" },
-      { value: "Audio + video", label: "calls with guest join links" },
-      { value: "Co-editing", label: "rich text with @mentions" },
+      { value: "3 codebases", label: "API, web and mobile" },
+      { value: "Calls", label: "recording, in-call chat and guest links" },
+      { value: "Co-editing", label: "live documents with @mentions" },
     ],
     summary:
-      "Team collaboration platform: real-time chat in spaces and channels, audio and video calls with guest join links, collaborative rich-text editing with @mentions, search and role-based access control.",
-    stack: ["NestJS", "Next.js", "PostgreSQL", "Redis", "Elasticsearch", "Socket.IO", "LiveKit"],
+      "Team workspace on web and mobile: chat in spaces and channels, audio and video calls with recording and guest join links, meeting scheduling, and documents that several people can edit at once, with search and role-based access control.",
+    decisions: [
+      {
+        title: "One media engine for calls",
+        body: "Calls first supported both Jitsi and LiveKit. The API moved to LiveKit only, which left one path for joining, recording and in-call chat to build and maintain.",
+      },
+      {
+        title: "Documents merge edits without conflicts",
+        body: "Documents use Yjs with a Tiptap editor, so people can type in the same document at the same time and see each other's cursors.",
+      },
+      {
+        title: "Real-time events work across servers",
+        body: "Socket.IO uses a Redis adapter, so a message reaches every connected user whichever API instance they are on.",
+      },
+      {
+        title: "Guests join by link",
+        body: "People outside the workspace can join a call from an invitation link, with their identity and access managed separately from members.",
+      },
+      {
+        title: "Sharing has levels and approvals",
+        body: "Library items have access roles, approval requests, versions and a trash that can be restored, instead of a simple shared or private switch.",
+      },
+    ],
+    image: "/work/selamnew-collaboration/cover.webp",
+    screenshots: [
+      { src: "/work/selamnew-collaboration/calendar.webp", alt: "Selamnew Collaboration month calendar with day, week and month views", caption: "Calendar with day, week and month views and time zone support.", width: 1288, height: 805 },
+      { src: "/work/selamnew-collaboration/calls.webp", alt: "Selamnew Collaboration call history with incoming, outgoing and missed calls", caption: "Call history with speed dial. Names are sample data.", width: 1288, height: 470 },
+      { src: "/work/selamnew-collaboration/documents.webp", alt: "Selamnew Collaboration document library with presentations and templates", caption: "Document library with folders, sharing, templates and trash.", width: 1288, height: 560 },
+    ],
+    stack: ["NestJS", "Next.js", "React Native", "TypeScript", "PostgreSQL", "Redis", "Elasticsearch", "Socket.IO", "LiveKit", "Yjs"],
   },
   {
     title: "Workforce Intelligence",

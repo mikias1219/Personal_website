@@ -30,6 +30,11 @@ export function CaseStudySections({
       return (
         <section id="overview" className="space-y-3">
           <h2 className="text-2xl font-semibold tracking-tight">Overview</h2>
+          {project.problem ? (
+            <p className="max-w-[70ch] text-base text-muted md:text-lg">
+              {project.problem}
+            </p>
+          ) : null}
           <p className="max-w-[70ch] text-base text-muted md:text-lg">
             {project.summary}
           </p>
