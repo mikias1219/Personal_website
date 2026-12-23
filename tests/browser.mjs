@@ -100,11 +100,11 @@ try {
       throw new Error("Section link reloaded the document");
   }
 
-  // Curated work: exactly four project cards (2 company, 2 personal).
+  // Curated work: exactly seven project cards (5 company, 2 personal; see content.test.ts).
   const cards = page.locator("#work article");
   await cards.first().scrollIntoViewIfNeeded();
-  if ((await cards.count()) !== 4)
-    throw new Error(`Expected 4 curated project cards, found ${await cards.count()}`);
+  if ((await cards.count()) !== 7)
+    throw new Error(`Expected 7 curated project cards, found ${await cards.count()}`);
 
   await page.route("**/api/chat", (r) =>
     r.fulfill({
