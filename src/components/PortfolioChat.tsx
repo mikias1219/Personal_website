@@ -332,7 +332,7 @@ export function PortfolioChat({
             className="max-h-40 min-h-10 min-w-0 flex-1 resize-none border-0 bg-transparent px-2.5 py-2 text-sm outline-none focus:outline-none focus-visible:outline-none placeholder:text-muted"
           />
           <button
-            className="btn-grad inline-grid size-10 shrink-0 place-items-center rounded-xl text-on-accent transition active:scale-95 disabled:cursor-not-allowed disabled:bg-surface-2 disabled:bg-none disabled:text-muted disabled:shadow-none"
+            className="btn-grad inline-grid size-11 shrink-0 sm:size-10 place-items-center rounded-xl text-on-accent transition active:scale-95 disabled:cursor-not-allowed disabled:bg-surface-2 disabled:bg-none disabled:text-muted disabled:shadow-none"
             type={busy ? "button" : "submit"}
             disabled={!busy && !input.trim()}
             onClick={busy ? () => stop() : undefined}

@@ -32,14 +32,14 @@ export function ProjectMedia({
         height={Math.round((first.width * 10) / 16)}
         label={project.title}
         priority={priority}
-        className="transition duration-300 group-hover:shadow-[var(--glow)]"
+        className="transition duration-200 group-hover:shadow-[var(--glow)]"
       />
       </ViewTransition>
     );
   }
   return (
     <ViewTransition name={`project-media-${project.slug}`} share="morph" default="none">
-      <div className="overflow-hidden rounded-xl border border-line shadow-card transition duration-300 group-hover:shadow-[var(--glow)]">
+      <div className="overflow-hidden rounded-xl border border-line shadow-card transition duration-200 group-hover:shadow-[var(--glow)]">
         <ProjectVisual project={project} />
       </div>
     </ViewTransition>
@@ -140,7 +140,7 @@ function Title({
       <ViewTransition name={`project-title-${project.slug}`} share="morph" default="none">
         <Link
           href={`/work/${project.slug}`}
-          className="no-underline hover:text-accent"
+          className="-my-3 inline-block py-3 no-underline hover:text-accent"
           aria-label={subtitle ? project.title : undefined}
         >
           {name}

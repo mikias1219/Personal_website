@@ -120,7 +120,7 @@ export function Hero() {
                 <span>
                   <span className="font-medium text-text">{operations.title}</span> · portfolio dashboard, sample data
                 </span>
-                <Link href={`/work/${operations.slug}`} className="text-link text-sm font-medium">
+                <Link href={`/work/${operations.slug}`} className="text-link -my-3 inline-block py-3 text-sm font-medium">
                   Read the case study
                 </Link>
               </figcaption>

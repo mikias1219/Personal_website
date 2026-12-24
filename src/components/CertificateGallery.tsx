@@ -40,7 +40,7 @@ function CertificateCard({ c }: { c: Credential }) {
               height={707}
               sizes="(max-width: 52rem) 90vw, 520px"
               alt={`Certificate for ${c.name}, awarded to Mikias Abate`}
-              className="w-full transition duration-500 group-hover:scale-[1.02]"
+              className="w-full transition duration-200 group-hover:scale-[1.02]"
             />
           </button>
           <Lightbox

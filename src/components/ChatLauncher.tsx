@@ -246,7 +246,7 @@ export function ChatLauncher() {
   return (
     <>
       <div
-        className={`fixed bottom-4 right-4 z-30 flex items-center gap-1 transition duration-300 md:bottom-6 md:right-6 ${
+        className={`fixed bottom-4 right-4 z-30 flex items-center gap-1 transition duration-200 md:bottom-6 md:right-6 ${
           showBar
             ? "translate-y-0 opacity-100"
             : "pointer-events-none translate-y-4 opacity-0"
@@ -259,7 +259,7 @@ export function ChatLauncher() {
           aria-haspopup="dialog"
           aria-expanded={expanded}
           tabIndex={showBar ? 0 : -1}
-          className="glass group relative flex items-center rounded-full p-1.5 text-left shadow-card transition duration-300 hover:-translate-y-0.5 hover:border-accent/60"
+          className="glass group relative flex items-center rounded-full p-1.5 text-left shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-accent/60"
         >
           {/* Icon only, so the button never covers page content; the label
               shows beside it on hover or keyboard focus. */}
@@ -310,7 +310,7 @@ export function ChatLauncher() {
           onClick={() => setBarHidden(true)}
           tabIndex={showBar ? 0 : -1}
           aria-label="Hide chat bar (⌘K brings it back)"
-          className="glass inline-grid size-9 shrink-0 place-items-center rounded-full text-muted shadow-card transition hover:text-text"
+          className="glass inline-grid size-11 shrink-0 md:size-9 place-items-center rounded-full text-muted shadow-card transition hover:text-text"
         >
           <X className="size-4" aria-hidden />
         </button>

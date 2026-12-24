@@ -81,11 +81,11 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-[padding] duration-300 ${scrolled ? "pt-2" : "pt-3"}`}
+      className={`sticky top-0 z-40 transition-[padding] duration-200 ${scrolled ? "pt-2" : "pt-3"}`}
     >
       <Container>
         <div
-          className={`glass relative px-3 transition-[border-radius,box-shadow] duration-300 sm:px-4 ${
+          className={`glass relative px-3 transition-[border-radius,box-shadow] duration-200 sm:px-4 ${
             open ? "rounded-3xl" : "rounded-full"
           } ${
             scrolled ? "shadow-card" : ""
@@ -93,13 +93,13 @@ export function Header() {
         >
           <ScrollProgress />
           <div
-            className={`flex items-center gap-3 transition-[min-height] duration-300 ${
+            className={`flex items-center gap-3 transition-[min-height] duration-200 ${
               scrolled ? "min-h-12" : "min-h-14"
             }`}
           >
             <Link
               href="/#top"
-              className="inline-flex items-center gap-2 pl-1 text-base font-semibold tracking-tight no-underline"
+              className="inline-flex min-h-11 items-center gap-2 pl-1 text-base font-semibold tracking-tight no-underline"
               aria-label={`${site.name} — home`}
             >
               <span

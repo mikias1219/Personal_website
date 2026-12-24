@@ -81,10 +81,10 @@ export function HeroPrompt() {
           placeholder="Ask about my work or skills"
           autoComplete="off"
           enterKeyHint="send"
-          className="min-h-10 min-w-0 flex-1 border-0 bg-transparent text-base outline-none placeholder:text-muted focus:outline-none focus-visible:outline-none sm:text-sm"
+          className="min-h-11 min-w-0 flex-1 sm:min-h-10 border-0 bg-transparent text-base outline-none placeholder:text-muted focus:outline-none focus-visible:outline-none sm:text-sm"
         />
         <button
-          className="btn-grad inline-grid size-10 shrink-0 place-items-center rounded-full text-on-accent transition active:scale-95 disabled:cursor-not-allowed"
+          className="btn-grad inline-grid size-11 shrink-0 sm:size-10 place-items-center rounded-full text-on-accent transition active:scale-95 disabled:cursor-not-allowed"
           type={busy ? "button" : "submit"}
           disabled={!busy && !input.trim()}
           onClick={busy ? () => stop() : undefined}
