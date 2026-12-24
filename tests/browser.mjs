@@ -139,15 +139,19 @@ try {
     .waitFor();
 
   // The floating window never opens by itself; the bar opens the same conversation.
+  // The bar steps aside over the contact form, so open it from mid-page.
   await page.locator("#contact").scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
   if (await page.locator("dialog[open]").count())
     throw new Error("Chat window opened without being asked");
+  await page.locator("#experience").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
   await page.getByRole("button", { name: /Continue chat|Ask Mikias/ }).click();
   await page.getByRole("dialog").waitFor();
   await page.locator("#floating-question").waitFor();
   await page.keyboard.press("Escape");
 
+  await page.locator("#contact").scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: "Send message" }).click();
   await page.locator("#name-error").waitFor();
   await page.locator("#contact-name").fill("Example Recruiter");
@@ -174,16 +178,17 @@ try {
 
   await page.goto(base, { waitUntil: "networkidle" });
   await page.screenshot({
-    path: "reports/home-light-desktop.png",
+    path: "reports/home-dark-desktop.png",
     fullPage: true,
   });
-  await page.getByRole("button", { name: /Switch to dark mode/i }).click();
+  // Dark is the default; the toggle switches to light and the choice persists.
+  await page.getByRole("button", { name: /Switch to light mode/i }).click();
   await page.reload({ waitUntil: "networkidle" });
-  if ((await page.locator("html").getAttribute("data-theme")) !== "dark")
+  if ((await page.locator("html").getAttribute("data-theme")) !== "light")
     throw new Error("Theme did not persist");
-  await audit("home dark");
+  await audit("home light");
   await page.screenshot({
-    path: "reports/home-dark-desktop.png",
+    path: "reports/home-light-desktop.png",
     fullPage: true,
   });
 
@@ -220,7 +225,7 @@ try {
   await audit("certifications mobile");
 
   await page.screenshot({
-    path: "reports/home-mobile-dark.png",
+    path: "reports/certifications-mobile.png",
     fullPage: true,
   });
 
