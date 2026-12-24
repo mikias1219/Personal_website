@@ -48,7 +48,42 @@ export function ChatLauncher() {
   } | null>(null);
   const heroVisible = pathname === "/" && heroInView;
   const expanded = open && !heroVisible;
-  const showBar = pastHero && !heroVisible && !open && !barHidden;
+  // Out of the way where it would sit on top of something: over the contact form
+  // and footer, and (on narrow screens, where there is no gutter) while scrolling down.
+  const [overForm, setOverForm] = useState(false);
+  const [scrollingDown, setScrollingDown] = useState(false);
+  const showBar =
+    pastHero && !heroVisible && !open && !barHidden && !overForm && !scrollingDown;
+
+  useEffect(() => {
+    const targets = [
+      document.getElementById("contact"),
+      document.querySelector("body > footer, footer"),
+    ].filter((el): el is HTMLElement => !!el);
+    const seen = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) seen.add(e.target);
+        else seen.delete(e.target);
+      }
+      setOverForm(seen.size > 0);
+    });
+    targets.forEach((t) => observer.observe(t));
+
+    const narrow = window.matchMedia("(max-width: 1023px)");
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setScrollingDown(narrow.matches && y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [pathname]);
 
   // Restore the remembered position after mount.
   useEffect(() => {

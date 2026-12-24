@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -23,9 +24,7 @@ import { TimelineRail } from "./TimelineRail";
 import { PrintExpand } from "./PrintExpand";
 import { SkillExplorer } from "./SkillExplorer";
 import { CredentialList } from "./CredentialList";
-import { PortraitSwap } from "./PortraitSwap";
 import { ContactForm } from "./ContactForm";
-import { AskAiButton } from "./AskAiButton";
 import { CopyEmail } from "./CopyEmail";
 import { WorkingHours } from "./WorkingHours";
 import { SocialLinks } from "./SocialLinks";
@@ -266,11 +265,6 @@ export function CredentialsSection() {
 }
 
 export function AboutSection() {
-  const facts = [
-    { label: "Works at", value: experience[0].org, icon: Building2 },
-    { label: "Studied at", value: education.school, icon: GraduationCap },
-  ];
-
   return (
     <Section id="about" ariaLabelledby="about-title" divided>
       <Container>
@@ -285,25 +279,17 @@ export function AboutSection() {
             {about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            <dl className="mt-8 grid gap-3 sm:grid-cols-2">
-              {facts.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="rounded-2xl border border-line bg-surface p-4"
-                >
-                  <fact.icon className="size-4 text-accent" aria-hidden />
-                  <dt className="mt-2 text-xs uppercase tracking-wide text-muted">
-                    {fact.label}
-                  </dt>
-                  <dd className="mt-0.5 text-sm font-medium text-text">
-                    {fact.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
           <figure className="order-first mx-auto w-full max-w-[18rem] md:order-none md:mx-0 md:max-w-none">
-            <PortraitSwap />
+            <Image
+              src="/portraits/portrait-suit-800.webp"
+              alt="Portrait of Mikias Abate in a blue suit and red tie"
+              width={800}
+              height={1000}
+              sizes="(max-width: 768px) 288px, 320px"
+              style={{ objectPosition: "50% 14%" }}
+              className="aspect-square w-full rounded-[1.5rem] border border-line bg-surface-2 object-cover shadow-card"
+            />
             <figcaption className="mt-3 flex items-center gap-2 text-sm text-muted">
               <MapPin className="size-4 text-accent" aria-hidden />
               {site.location} · {site.utcOffset}
@@ -323,9 +309,10 @@ export function ContactSection() {
           titleId="contact-title"
           eyebrow="06 · Contact"
           title="Let’s work together"
-          lede="Hiring for a product or AI engineer, or have a project in mind? Email me, use the form, or ask the AI first for quick answers."
+          lede="Hiring for a product or AI engineer, or have a project in mind? Send me a message, or email me directly."
         />
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <ContactForm />
           <Card className="flex flex-col gap-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-muted">
@@ -333,9 +320,9 @@ export function ContactSection() {
               </p>
               <a
                 href={`mailto:${site.email}`}
-                className="mt-1 inline-flex items-center gap-2 break-all text-xl font-semibold tracking-tight text-text no-underline hover:underline hover:underline"
+                className="mt-1 inline-flex min-h-11 items-center gap-2 break-all text-base font-semibold text-text no-underline hover:underline"
               >
-                <Mail className="size-5 shrink-0" aria-hidden />
+                <Mail className="size-4 shrink-0" aria-hidden />
                 {site.email}
               </a>
               <div className="mt-3">
@@ -362,14 +349,12 @@ export function ContactSection() {
               </div>
             </dl>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <AskAiButton variant="primary" />
               <Button href={cv.url} variant="secondary" download={cv.filename}>
                 <Download className="size-4" /> Download CV
               </Button>
             </div>
             <SocialLinks includeEmail={false} />
           </Card>
-          <ContactForm />
         </div>
       </Container>
     </Section>

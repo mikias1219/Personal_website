@@ -130,17 +130,6 @@ export function Header() {
               ))}
             </nav>
             <div className="ml-auto flex items-center gap-2 lg:ml-2">
-              <button
-                type="button"
-                onClick={askAi}
-                className="btn-grad hidden min-h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-on-accent transition active:scale-[0.97] sm:inline-flex"
-                aria-haspopup="dialog"
-              >
-                <Sparkles className="size-4" aria-hidden /> Ask AI
-                <kbd className="hidden rounded bg-black/15 px-1.5 py-0.5 text-xs font-semibold md:inline">
-                  ⌘K
-                </kbd>
-              </button>
               <ThemeToggle />
               <button
                 type="button"
@@ -172,12 +161,13 @@ export function Header() {
               ))}
               <button
                 type="button"
-                className="rounded-xl px-3 py-3 text-left text-base font-medium text-text hover:bg-surface-2"
+                className="inline-flex items-center gap-2 rounded-xl px-3 py-3 text-left text-base font-medium text-text hover:bg-surface-2"
                 onClick={() => {
                   setOpen(false);
-                  openPanel();
+                  askAi();
                 }}
               >
+                <Sparkles className="size-4 text-accent" aria-hidden />
                 Ask the AI assistant
               </button>
               <a
