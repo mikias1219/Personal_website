@@ -211,7 +211,7 @@ export function SkillsSection() {
           titleId="skills-title"
           eyebrow="03 · Skills"
           title="What I work with"
-          lede="Grouped by the kind of work. Tap a skill to see the projects where I used it."
+          lede="The core of my stack first, then the rest by kind of work. Skills with a count or a dotted underline open the projects where I used them."
         />
         <SkillExplorer
           groups={skills}
