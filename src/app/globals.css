@@ -375,6 +375,33 @@ dialog::backdrop {
   filter: brightness(0.92);
 }
 
+/* Loading placeholder behind screenshots; the opaque image covers it once loaded */
+.shot-skel {
+  background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in oklab, var(--color-text) 6%, transparent) 50%,
+      transparent 70%
+    )
+    var(--color-surface-2);
+  background-size: 200% 100%;
+  /* A few passes only, so loaded pages stop repainting it */
+  animation: shot-shimmer 1.4s linear 6;
+}
+@keyframes shot-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-skel {
+    animation: none;
+  }
+}
+
 /* Certificate thumbnails: white paper, toned down on dark pages */
 :root[data-theme="dark"] .cert-thumb img {
   filter: brightness(0.86);

@@ -76,10 +76,6 @@ export function CaseStudySections({
               </li>
             ))}
           </ol>
-          <p className="text-sm text-muted">
-            A high-level overview of recorded capabilities, not a deployment
-            diagram.
-          </p>
         </section>
       ) : null;
     case "decisions":

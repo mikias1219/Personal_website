@@ -8,6 +8,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { Button, Container, Section } from "@/components/ui";
 import { ProjectMedia } from "@/components/ProjectCard";
 import { ProjectVisual } from "@/components/ProjectVisual";
+import { TocNav } from "@/components/TocNav";
 import {
   CaseStudySections,
   type CaseSection,
@@ -190,7 +191,7 @@ export default async function CaseStudy({
                 {project.role ? (
                   <div>
                     <dt className="text-muted">My role</dt>
-                    <dd className="font-medium">{project.role}</dd>
+                    <dd className="font-medium">{project.roleTitle ?? project.role}</dd>
                   </div>
                 ) : null}
                 {project.stack?.length ? (
@@ -210,26 +211,7 @@ export default async function CaseStudy({
                 ) : null}
               </dl>
             </div>
-            <nav
-              aria-label="On this page"
-              className="hidden rounded-2xl border border-line bg-surface p-5 lg:block"
-            >
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">
-                On this page
-              </h2>
-              <ul className="mt-3 space-y-1">
-                {toc.map((t) => (
-                  <li key={t.id}>
-                    <a
-                      href={`#${t.id}`}
-                      className="block rounded-lg px-2 py-1.5 text-sm text-muted no-underline hover:bg-surface-2 hover:text-text"
-                    >
-                      {t.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <TocNav items={toc.map(({ id, label }) => ({ id, label }))} />
           </aside>
         </div>
 

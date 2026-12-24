@@ -52,15 +52,17 @@ export function ShotFrame({
           sizes={sizes}
         />
       ) : (
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          priority={priority}
-          sizes={sizes}
-          className="block h-auto w-full bg-surface-2 transition duration-200 ease-out group-hover:scale-[1.02]"
-        />
+        <div className="shot-skel">
+          <Image
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            priority={priority}
+            sizes={sizes}
+            className="relative block h-auto w-full transition duration-200 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
+          />
+        </div>
       )}
     </div>
   );
@@ -93,7 +95,7 @@ export function CroppedImage({
 }) {
   return (
     <div
-      className={`relative overflow-hidden bg-surface-2 ${className}`}
+      className={`shot-skel relative overflow-hidden ${className}`}
       style={{ aspectRatio: `${crop.w} / ${crop.h}` }}
     >
       <Image

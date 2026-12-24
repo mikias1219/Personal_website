@@ -18,6 +18,8 @@ export interface Project {
   diagram?: string[];
   outcome?: string;
   role?: string;
+  /** A short form of role for the case-study sidebar, in the same words. */
+  roleTitle?: string;
   /** Why the product was needed, shown above the summary on the case study. */
   problem?: string;
   title: string;
@@ -62,6 +64,7 @@ export const projects: Project[] = [
       "PostgreSQL",
       "Approvals · roles · audit log",
     ],
+    roleTitle: "Product owner and technical lead",
     role: "Product owner and technical lead. I own the vision, roadmap and priorities, turn each business team's needs into requirements and approval workflows, and lead the team through sprints and releases. I also write code across the frontend, sourcing, budget and audit log services.",
     outcome:
       "The platform is live in production and connected to the company CRM. The move from the legacy supply chain system is complete: 200+ projects, 260+ suppliers and 2,300+ manufacturers, tested with the business teams module by module. An AI agent for project initiation now builds on the same data.",
@@ -126,6 +129,7 @@ export const projects: Project[] = [
       "LiveKit calls · Yjs co-editing",
       "PostgreSQL · Redis · Elasticsearch",
     ],
+    roleTitle: "Software engineer on all three codebases",
     role: "Software engineer on all three codebases: the NestJS API, the Next.js web app and the React Native (Expo) mobile app. I built calls and meetings, the document library and co-editing, notifications, and calendar features, and handled deployment.",
     outcome:
       "The web app is live in production, with a mobile app built from the same API: spaces, chat, audio and video calls, calendar and shared documents.",
@@ -182,6 +186,7 @@ export const projects: Project[] = [
       "Go API",
       "Jenkins + Docker delivery",
     ],
+    roleTitle: "Main contributor",
     role: "Main contributor to the web workspace, desktop tracker and browser extension, and a major contributor to the Go API.",
     outcome:
       "Web, desktop and browser clients on one API, with automated build and release pipelines.",
@@ -219,6 +224,7 @@ export const projects: Project[] = [
       "MCP tools for Selamnew Operations",
       "Draft → person approves",
     ],
+    roleTitle: "Lead developer",
     role: "Lead developer. I connected the agent to Selamnew Operations through MCP tools, wrote its project initiation skills, and defined what it may draft and what needs a person.",
     outcome:
       "The agent has skills for pre-contract analysis, contract award and client kickoff, and is still in active development.",
@@ -263,6 +269,7 @@ export const projects: Project[] = [
       "Azure OpenAI GPT-4o",
       "Cosmos DB · Blob Storage",
     ],
+    roleTitle: "AI engineer",
     role: "AI engineer. I built the matching service on Azure Functions and connected it to the recruitment backend, syncing jobs and candidates through Cosmos DB.",
     outcome:
       "Recruiters get a scored, explained shortlist for each job inside the recruitment system.",
