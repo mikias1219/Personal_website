@@ -20,7 +20,7 @@ export function Reveal({
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10% 0px" }}
-      transition={{ duration: 0.35, delay, ease: [0.22, 0.8, 0.28, 1] }}
+      transition={{ duration: 0.25, delay, ease: [0.22, 0.8, 0.28, 1] }}
     >
       {children}
     </motion.div>

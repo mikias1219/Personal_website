@@ -36,7 +36,7 @@ export function HeroTitle({
           </span>
         ))}
         {tailWords.length ? (
-          <span className="block text-accent">
+          <span className="block text-muted">
             {tailWords.map((w, i) => (
               <span key={i}>
                 {word(w, leadWords.length + i)}

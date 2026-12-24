@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
 const buttonBase =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[0.95rem] font-semibold no-underline transition duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-55";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold no-underline transition duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-55";
 
 const buttonVariants = {
   primary:
@@ -81,17 +81,21 @@ export function Section({
   children,
   className = "",
   ariaLabelledby,
+  divided = false,
 }: {
   id?: string;
   children: ReactNode;
   className?: string;
   ariaLabelledby?: string;
+  /** A thin rule above the section, for stacked home-page sections. */
+  divided?: boolean;
 }) {
+  // About 72px between sections on phones, 120px on desktop.
   return (
     <section
       id={id}
       aria-labelledby={ariaLabelledby}
-      className={`scroll-mt-24 py-14 md:py-20 ${className}`.trim()}
+      className={`py-9 md:py-15 ${divided ? "border-t border-line" : ""} ${className}`.trim()}
     >
       {children}
     </section>
@@ -112,11 +116,11 @@ export function SectionHead({
   eyebrow?: string;
 }) {
   return (
-    <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
       <div className="max-w-2xl">
         {eyebrow ? (
-          <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-            <span className="h-px w-6 bg-accent" aria-hidden />
+          <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
+            <span className="h-px w-6 bg-line" aria-hidden />
             {eyebrow}
           </p>
         ) : null}
@@ -126,7 +130,7 @@ export function SectionHead({
         >
           {title}
         </h2>
-        <p className="mt-4 max-w-[62ch] text-base text-muted md:text-lg">
+        <p className="mt-3 max-w-[62ch] text-base text-muted">
           {lede}
         </p>
       </div>
@@ -137,7 +141,7 @@ export function SectionHead({
 
 export function Badge({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-line bg-surface-2/70 px-3 py-1 text-[0.8rem] font-medium text-muted">
+    <span className="inline-flex items-center rounded-full border border-line bg-surface-2/70 px-3 py-1 text-xs font-medium text-muted">
       {children}
     </span>
   );

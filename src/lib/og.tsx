@@ -12,8 +12,8 @@ export function ogImage(title: string) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "70px",
-          background: "#0b1220",
-          color: "#e8eef8",
+          background: "#0a0b0d",
+          color: "#f4f5f2",
           fontFamily: "sans-serif",
         }}
       >
@@ -25,7 +25,7 @@ export function ogImage(title: string) {
           }}
         >
           <span>MA · {site.name}</span>
-          <span style={{ color: "#60a5fa" }}>{site.role}</span>
+          <span style={{ color: "#c6ff3d" }}>{site.role}</span>
         </div>
         <div
           style={{
@@ -42,10 +42,10 @@ export function ogImage(title: string) {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "1px solid #243044",
+            borderTop: "1px solid #24282e",
             paddingTop: 24,
             fontSize: 22,
-            color: "#94a3b8",
+            color: "#a3a8ae",
           }}
         >
           <span>{site.availability}</span>

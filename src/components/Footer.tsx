@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowUp, Code2, Globe, Mail } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { site, socials } from "@/data/profile";
 import { navigation } from "@/lib/navigation";
 import { Container } from "./ui";
+import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 
-const icons = { GitHub: Code2, LinkedIn: Globe, Email: Mail } as const;
+const icons = { GitHub: GitHubIcon, LinkedIn: LinkedInIcon, Email: Mail } as const;
 
 /** The page is static, so this is the month of the last build (deploy). */
 const updated = new Intl.DateTimeFormat("en-GB", {
@@ -17,9 +18,9 @@ export function Footer() {
   return (
     <footer className="mt-8 border-t border-line bg-surface/50">
       <Container>
-        <div className="grid gap-10 py-14 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <div className="grid gap-10 py-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div>
-            <p className="text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
+            <p className="text-2xl font-semibold tracking-tight md:text-3xl">
               {site.name}
             </p>
             <p className="mt-3 max-w-[48ch] text-muted">

@@ -8,6 +8,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { Button, Container, Section } from "@/components/ui";
 import { ProjectMedia } from "@/components/ProjectCard";
 import { ProjectVisual } from "@/components/ProjectVisual";
+import { TocNav } from "@/components/TocNav";
 import {
   CaseStudySections,
   type CaseSection,
@@ -85,7 +86,7 @@ export default async function CaseStudy({
           <div>
             <ul className="mb-5 flex flex-wrap gap-2">
               {project.origin === "company" ? (
-                <li className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-sm font-semibold text-accent">
+                <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3 py-1 text-sm font-semibold text-text">
                   <Building2 className="size-3.5" aria-hidden /> {project.org}
                 </li>
               ) : (
@@ -108,11 +109,11 @@ export default async function CaseStudy({
               ) : null}
             </ul>
             <ViewTransition name={`project-title-${project.slug}`} share="morph" default="none">
-              <h1 className="text-4xl tracking-tight md:text-5xl">
+              <h1 className="text-3xl tracking-tight md:text-5xl">
                 {project.title}
               </h1>
             </ViewTransition>
-            <p className="mt-4 text-lg text-muted">
+            <p className="mt-4 text-base text-muted md:text-xl">
               {project.tagline ?? project.outcome ?? project.summary}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -149,7 +150,7 @@ export default async function CaseStudy({
           <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
             {project.highlights.map((h) => (
               <div key={h.label} className="bg-surface p-5 md:p-6">
-                <dt className="text-2xl font-semibold tracking-tight text-accent md:text-3xl">
+                <dt className="text-xl font-semibold tracking-tight text-accent md:text-3xl">
                   {h.value}
                 </dt>
                 <dd className="mt-1 text-sm text-muted">{h.label}</dd>
@@ -190,7 +191,7 @@ export default async function CaseStudy({
                 {project.role ? (
                   <div>
                     <dt className="text-muted">My role</dt>
-                    <dd className="font-medium">{project.role}</dd>
+                    <dd className="font-medium">{project.roleTitle ?? project.role}</dd>
                   </div>
                 ) : null}
                 {project.stack?.length ? (
@@ -210,26 +211,7 @@ export default async function CaseStudy({
                 ) : null}
               </dl>
             </div>
-            <nav
-              aria-label="On this page"
-              className="hidden rounded-2xl border border-line bg-surface p-5 lg:block"
-            >
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">
-                On this page
-              </h2>
-              <ul className="mt-3 space-y-1">
-                {toc.map((t) => (
-                  <li key={t.id}>
-                    <a
-                      href={`#${t.id}`}
-                      className="block rounded-lg px-2 py-1.5 text-sm text-muted no-underline hover:bg-surface-2 hover:text-text"
-                    >
-                      {t.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <TocNav items={toc.map(({ id, label }) => ({ id, label }))} />
           </aside>
         </div>
 
@@ -246,7 +228,7 @@ export default async function CaseStudy({
               <ProjectVisual project={next} />
             </div>
             <span>
-              <span className="block text-xl font-semibold tracking-tight md:text-2xl">
+              <span className="block text-xl font-semibold tracking-tight md:text-xl">
                 {next.title}
               </span>
               <span className="mt-1 block text-sm text-muted">

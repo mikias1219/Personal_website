@@ -48,7 +48,42 @@ export function ChatLauncher() {
   } | null>(null);
   const heroVisible = pathname === "/" && heroInView;
   const expanded = open && !heroVisible;
-  const showBar = pastHero && !heroVisible && !open && !barHidden;
+  // Out of the way where it would sit on top of something: over the contact form
+  // and footer, and (on narrow screens, where there is no gutter) while scrolling down.
+  const [overForm, setOverForm] = useState(false);
+  const [scrollingDown, setScrollingDown] = useState(false);
+  const showBar =
+    pastHero && !heroVisible && !open && !barHidden && !overForm && !scrollingDown;
+
+  useEffect(() => {
+    const targets = [
+      document.getElementById("contact"),
+      document.querySelector("body > footer, footer"),
+    ].filter((el): el is HTMLElement => !!el);
+    const seen = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) seen.add(e.target);
+        else seen.delete(e.target);
+      }
+      setOverForm(seen.size > 0);
+    });
+    targets.forEach((t) => observer.observe(t));
+
+    const narrow = window.matchMedia("(max-width: 1023px)");
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setScrollingDown(narrow.matches && y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [pathname]);
 
   // Restore the remembered position after mount.
   useEffect(() => {
@@ -211,7 +246,7 @@ export function ChatLauncher() {
   return (
     <>
       <div
-        className={`fixed bottom-4 right-4 z-30 flex items-center gap-1 transition duration-300 md:bottom-6 md:right-6 ${
+        className={`fixed bottom-4 right-4 z-30 flex items-center gap-1 transition duration-200 md:bottom-6 md:right-6 ${
           showBar
             ? "translate-y-0 opacity-100"
             : "pointer-events-none translate-y-4 opacity-0"
@@ -224,7 +259,7 @@ export function ChatLauncher() {
           aria-haspopup="dialog"
           aria-expanded={expanded}
           tabIndex={showBar ? 0 : -1}
-          className="glass group relative flex items-center rounded-full p-1.5 text-left shadow-card transition duration-300 hover:-translate-y-0.5 hover:border-accent/60"
+          className="glass group relative flex items-center rounded-full p-1.5 text-left shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-accent/60"
         >
           {/* Icon only, so the button never covers page content; the label
               shows beside it on hover or keyboard focus. */}
@@ -262,7 +297,7 @@ export function ChatLauncher() {
               ) : (
                 <>
                   Roles, projects, stack, fit check
-                  <kbd className="ml-2 hidden rounded bg-surface-2 px-1.5 py-0.5 text-[0.65rem] font-semibold sm:inline">
+                  <kbd className="ml-2 hidden rounded bg-surface-2 px-1.5 py-0.5 text-xs font-semibold sm:inline">
                     ⌘K
                   </kbd>
                 </>
@@ -275,7 +310,7 @@ export function ChatLauncher() {
           onClick={() => setBarHidden(true)}
           tabIndex={showBar ? 0 : -1}
           aria-label="Hide chat bar (⌘K brings it back)"
-          className="glass inline-grid size-9 shrink-0 place-items-center rounded-full text-muted shadow-card transition hover:text-text"
+          className="glass inline-grid size-11 shrink-0 md:size-9 place-items-center rounded-full text-muted shadow-card transition hover:text-text"
         >
           <X className="size-4" aria-hidden />
         </button>

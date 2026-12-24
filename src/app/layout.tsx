@@ -38,14 +38,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#060914" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f7fb" },
-  ],
+  // Dark by default; the theme script and toggle switch it for a saved light choice.
+  themeColor: "#0a0b0d",
 };
 
-/* Follows the visitor's system setting; a stored visitor choice always wins. */
-const themeScript = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t})();`;
+/* Dark for first-time visitors; a stored visitor choice always wins. */
+const themeScript = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;if(t==='light')addEventListener('DOMContentLoaded',function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#f5f7fb'})})();`;
 
 export default function RootLayout({
   children,
@@ -81,6 +79,10 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={GeistSans.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Without JS the reveal animation never runs: show that content at once */}
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
       </head>
       <body className="font-sans antialiased">
         <a className="skip-link" href="#main">

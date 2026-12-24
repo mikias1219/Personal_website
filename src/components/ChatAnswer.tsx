@@ -43,7 +43,7 @@ function inline(text: string): ReactNode[] {
             <Link
               key={key}
               href={href}
-              className="font-semibold text-accent underline underline-offset-2"
+              className="font-semibold text-link underline-offset-2"
             >
               {link[1]}
             </Link>
@@ -53,7 +53,7 @@ function inline(text: string): ReactNode[] {
               href={href}
               target={href.startsWith("mailto:") ? undefined : "_blank"}
               rel="noopener noreferrer"
-              className="font-semibold text-accent underline underline-offset-2"
+              className="font-semibold text-link underline-offset-2"
             >
               {link[1]}
             </a>
@@ -121,11 +121,11 @@ export function ChatAnswer({ content }: { content: string }) {
       }
       blocks.push(
         ordered ? (
-          <ol key={start} className="my-2 list-decimal space-y-1 pl-5 marker:text-accent">
+          <ol key={start} className="my-2 list-decimal space-y-1 pl-5 marker:text-muted">
             {items}
           </ol>
         ) : (
-          <ul key={start} className="my-2 list-disc space-y-1 pl-5 marker:text-accent">
+          <ul key={start} className="my-2 list-disc space-y-1 pl-5 marker:text-muted">
             {items}
           </ul>
         ),

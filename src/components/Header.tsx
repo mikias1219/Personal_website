@@ -81,11 +81,11 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-[padding] duration-300 ${scrolled ? "pt-2" : "pt-3"}`}
+      className={`sticky top-0 z-40 transition-[padding] duration-200 ${scrolled ? "pt-2" : "pt-3"}`}
     >
       <Container>
         <div
-          className={`glass relative px-3 transition-[border-radius,box-shadow] duration-300 sm:px-4 ${
+          className={`glass relative px-3 transition-[border-radius,box-shadow] duration-200 sm:px-4 ${
             open ? "rounded-3xl" : "rounded-full"
           } ${
             scrolled ? "shadow-card" : ""
@@ -93,13 +93,13 @@ export function Header() {
         >
           <ScrollProgress />
           <div
-            className={`flex items-center gap-3 transition-[min-height] duration-300 ${
+            className={`flex items-center gap-3 transition-[min-height] duration-200 ${
               scrolled ? "min-h-12" : "min-h-14"
             }`}
           >
             <Link
               href="/#top"
-              className="inline-flex items-center gap-2 pl-1 text-base font-semibold tracking-tight no-underline"
+              className="inline-flex min-h-11 items-center gap-2 pl-1 text-base font-semibold tracking-tight no-underline"
               aria-label={`${site.name} — home`}
             >
               <span
@@ -130,17 +130,6 @@ export function Header() {
               ))}
             </nav>
             <div className="ml-auto flex items-center gap-2 lg:ml-2">
-              <button
-                type="button"
-                onClick={askAi}
-                className="btn-grad hidden min-h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-on-accent transition active:scale-[0.97] sm:inline-flex"
-                aria-haspopup="dialog"
-              >
-                <Sparkles className="size-4" aria-hidden /> Ask AI
-                <kbd className="hidden rounded bg-black/15 px-1.5 py-0.5 text-[0.65rem] font-semibold md:inline">
-                  ⌘K
-                </kbd>
-              </button>
               <ThemeToggle />
               <button
                 type="button"
@@ -172,12 +161,13 @@ export function Header() {
               ))}
               <button
                 type="button"
-                className="rounded-xl px-3 py-3 text-left text-base font-medium text-accent hover:bg-surface-2"
+                className="inline-flex items-center gap-2 rounded-xl px-3 py-3 text-left text-base font-medium text-text hover:bg-surface-2"
                 onClick={() => {
                   setOpen(false);
-                  openPanel();
+                  askAi();
                 }}
               >
+                <Sparkles className="size-4 text-accent" aria-hidden />
                 Ask the AI assistant
               </button>
               <a

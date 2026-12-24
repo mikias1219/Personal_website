@@ -9,7 +9,7 @@ export default function NotFound() {
     <Container>
       <section className="py-24 md:py-32">
         <p className="text-sm font-medium text-muted">404</p>
-        <h1 className="mt-3 text-4xl tracking-tight md:text-5xl">
+        <h1 className="mt-3 text-3xl tracking-tight md:text-5xl">
           Page not found
         </h1>
         <p className="mt-4 max-w-xl text-muted">
@@ -21,7 +21,7 @@ export default function NotFound() {
         </div>
         <p className="mt-4 text-sm">
           Or{" "}
-          <Link href="/#contact" className="font-semibold text-accent underline">
+          <Link href="/#contact" className="font-semibold text-link">
             contact Mikias
           </Link>
           .

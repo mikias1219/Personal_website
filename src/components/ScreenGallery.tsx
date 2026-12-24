@@ -19,7 +19,7 @@ function toImages(project: Project): LightboxImage[] {
 /** "View screens (n)" on a project card: opens every screenshot full screen. */
 export function ScreensButton({
   project,
-  className = "inline-flex min-h-11 items-center gap-2 rounded-full border border-transparent px-4 text-[0.95rem] font-semibold text-muted transition hover:bg-surface-2 hover:text-text",
+  className = "inline-flex min-h-11 items-center gap-2 rounded-full border border-transparent px-4 text-sm font-semibold text-muted transition hover:bg-surface-2 hover:text-text",
 }: {
   project: Project;
   className?: string;
@@ -52,7 +52,7 @@ export function ScreensButton({
 export function PhoneFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="mx-auto w-full max-w-[17rem] rounded-[2.25rem] border border-line bg-text p-2 shadow-card">
-      <div className="relative overflow-hidden rounded-[1.75rem] bg-surface">
+      <div className="shot shot-skel relative overflow-hidden rounded-[1.75rem]">
         {children}
       </div>
     </div>
@@ -64,14 +64,17 @@ export function ScreenGallery({ project }: { project: Project }) {
   const box = useLightbox();
   const shots = project.screenshots ?? [];
   const images = toImages(project);
+  // The first two wide shots run full width; later ones share a two-column row.
+  let wide = 0;
 
   return (
     <>
       <ul className="grid gap-8 sm:grid-cols-2">
         {shots.map((shot, i) => {
           const portrait = shot.height > shot.width;
+          const large = !portrait && wide++ < 2;
           return (
-            <li key={shot.src} className={portrait ? "" : "sm:col-span-2"}>
+            <li key={shot.src} className={large ? "sm:col-span-2" : ""}>
               <figure className="space-y-3">
                 <button
                   type="button"
@@ -88,7 +91,7 @@ export function ScreenGallery({ project }: { project: Project }) {
                         width={shot.width}
                         height={shot.height}
                         sizes="272px"
-                        className="h-auto w-full transition duration-500 group-hover:scale-[1.02]"
+                        className="relative h-auto w-full transition duration-200 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
                       />
                     </PhoneFrame>
                   ) : project.frame === "browser" ? (
@@ -98,17 +101,17 @@ export function ScreenGallery({ project }: { project: Project }) {
                       width={shot.width}
                       height={shot.height}
                       label={project.title}
-                      sizes="(max-width: 1024px) 100vw, 768px"
+                      sizes={large ? "(max-width: 1024px) 100vw, 768px" : "(max-width: 640px) 100vw, 384px"}
                     />
                   ) : (
-                    <div className="overflow-hidden rounded-2xl border border-line bg-surface-2">
+                    <div className="shot shot-skel overflow-hidden rounded-2xl border border-line">
                       <Image
                         src={shot.src}
                         alt={shot.alt}
                         width={shot.width}
                         height={shot.height}
-                        sizes="(max-width: 768px) 100vw, 768px"
-                        className="h-auto w-full transition duration-500 group-hover:scale-[1.02]"
+                        sizes={large ? "(max-width: 768px) 100vw, 768px" : "(max-width: 640px) 100vw, 384px"}
+                        className="relative h-auto w-full transition duration-200 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
                       />
                     </div>
                   )}

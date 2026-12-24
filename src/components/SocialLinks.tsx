@@ -1,9 +1,10 @@
-import { Code2, Globe, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { socials } from "@/data/profile";
 
 const icons = {
-  GitHub: Code2,
-  LinkedIn: Globe,
+  GitHub: GitHubIcon,
+  LinkedIn: LinkedInIcon,
   Email: Mail,
 } as const;
 
@@ -23,7 +24,7 @@ export function SocialLinks({
           <li key={s.label}>
             <a
               href={s.href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-3.5 text-sm font-medium text-muted no-underline transition hover:border-accent hover:bg-accent-soft hover:text-text"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-3.5 text-sm font-medium text-muted no-underline transition hover:border-text hover:text-text"
               {...(s.href.startsWith("http")
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}

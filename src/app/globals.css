@@ -26,34 +26,36 @@
   --text: #0b1020;
   --muted: #4a5470;
   --line: #dde2ef;
-  --accent: #4338ca;
-  --accent-2: #0e7490;
-  --accent-soft: #eceeff;
+  /* Deep olive green: 5:1 on white. Bright lime is never used as text on light. */
+  --accent: #4d7c0f;
+  --accent-2: #3f6212;
+  --accent-soft: #f1f7e7;
   --on-accent: #ffffff;
   --danger: #b42318;
   --ok: #067647;
   --shadow: 0 1px 2px rgb(11 16 32 / 0.04), 0 12px 32px -16px rgb(40 50 120 / 0.22);
   --glow: 0 12px 32px -18px rgb(40 50 120 / 0.35);
   --overlay: rgb(11 16 32 / 0.45);
-  --header-h: 4.5rem;
+  /* Height of the sticky nav once scrolled (8px offset + 48px bar). Anchors land just below it. */
+  --header-h: 3.5rem;
   --grad: linear-gradient(120deg, var(--accent), var(--accent-2));
   color-scheme: light;
 }
 
 /* Dark theme */
 :root[data-theme="dark"] {
-  --bg: #060914;
-  --surface: #0d1325;
-  --surface-2: #141b33;
-  --text: #eef1ff;
-  --muted: #98a3c4;
-  --line: #1d2744;
-  --accent: #8b9bff;
-  --accent-2: #38d9f5;
-  --accent-soft: #151c3d;
-  --on-accent: #070a18;
+  --bg: #0a0b0d;
+  --surface: #121417;
+  --surface-2: #1a1d21;
+  --text: #f4f5f2;
+  --muted: #a3a8ae;
+  --line: #24282e;
+  --accent: #c6ff3d;
+  --accent-2: #a8e01f;
+  --accent-soft: #1c2412;
+  --on-accent: #0a0b0d;
   --danger: #fca5a5;
-  --ok: #6ee7a8;
+  --ok: #4ade80;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 20px 50px -24px rgb(0 0 0 / 0.7);
   --glow: 0 16px 40px -20px rgb(0 0 0 / 0.8);
   --overlay: rgb(0 0 0 / 0.65);
@@ -61,7 +63,7 @@
 }
 
 html {
-  scroll-padding-top: calc(var(--header-h) + 1rem);
+  scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -219,6 +221,15 @@ body {
     display: none !important;
   }
 
+  /* Collapsed experience details always print in full. */
+  details.print-open::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+  details.print-open > summary {
+    display: none;
+  }
+
   body {
     background: #fff;
     color: #000;
@@ -227,6 +238,18 @@ body {
 
 
 /* ───────── Design system ───────── */
+
+/* Inline links: neutral text, accent only in the underline. */
+.text-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.text-link:hover {
+  text-decoration-color: var(--accent);
+}
 
 /* One solid accent. No gradient text or buttons. */
 .grad-text {
@@ -347,6 +370,38 @@ dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 
+/* Product screenshots: a touch dimmer on dark pages so white UI doesn't glare */
+:root[data-theme="dark"] .shot img {
+  filter: brightness(0.92);
+}
+
+/* Loading placeholder behind screenshots; the opaque image covers it once loaded */
+.shot-skel {
+  background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in oklab, var(--color-text) 6%, transparent) 50%,
+      transparent 70%
+    )
+    var(--color-surface-2);
+  background-size: 200% 100%;
+  /* A few passes only, so loaded pages stop repainting it */
+  animation: shot-shimmer 1.4s linear 6;
+}
+@keyframes shot-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-skel {
+    animation: none;
+  }
+}
+
 /* Certificate thumbnails: white paper, toned down on dark pages */
 :root[data-theme="dark"] .cert-thumb img {
   filter: brightness(0.86);
@@ -408,5 +463,13 @@ dialog::backdrop {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* Horizontal chip rows that swipe on phones */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }

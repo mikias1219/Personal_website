@@ -80,7 +80,7 @@ export function ContactForm() {
         <h3
           ref={doneRef}
           tabIndex={-1}
-          className="text-2xl font-semibold tracking-tight outline-none"
+          className="text-xl font-semibold tracking-tight outline-none"
         >
           Thanks{sentTo ? `, ${sentTo}` : ""}. Your message is on its way.
         </h3>
@@ -176,7 +176,7 @@ export function ContactForm() {
             ? (
               <>
                 {error}{" "}
-                <a className="font-semibold text-accent underline" href={`mailto:${site.email}`}>
+                <a className="font-semibold text-link" href={`mailto:${site.email}`}>
                   Email {site.email}
                 </a>
               </>

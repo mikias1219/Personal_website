@@ -26,7 +26,7 @@ export function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
+      className={`inline-flex min-h-11 items-center md:min-h-9 gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
         state === "copied"
           ? "border-ok/50 bg-ok/10 text-ok"
           : "border-line text-muted hover:border-accent/60 hover:text-text"

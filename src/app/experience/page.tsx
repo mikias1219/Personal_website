@@ -17,14 +17,14 @@ export default function Experience() {
     <Container>
       <Section>
         <header className="max-w-3xl">
-          <h1 className="text-4xl tracking-tight md:text-5xl">{site.name}</h1>
-          <p className="mt-3 text-lg text-muted">
+          <h1 className="text-3xl tracking-tight md:text-5xl">{site.name}</h1>
+          <p className="mt-3 text-base text-muted md:text-xl">
             {site.role}, {site.location} ({site.utcOffset})
           </p>
           <p className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
             {socials.map((s) => (
               <a
-                className="min-h-11 inline-flex items-center text-accent no-underline"
+                className="min-h-11 inline-flex items-center text-text no-underline hover:underline"
                 key={s.label}
                 href={s.href}
               >
@@ -42,7 +42,7 @@ export default function Experience() {
       </Section>
       <Section>
         <h2 className="mb-6 text-3xl tracking-tight">Experience</h2>
-        <Timeline />
+        <Timeline full />
       </Section>
       <Section>
         <h2 className="mb-4 text-3xl tracking-tight">Education</h2>
@@ -75,7 +75,7 @@ export default function Experience() {
               id={`verify-${c.id}`}
             >
               <div>
-                <h3 className="text-lg font-semibold">
+                <h3 className="text-xl font-semibold">
                   {c.name.replace("Microsoft Certified: ", "")}
                 </h3>
                 <p className="mt-1 text-sm text-muted">
@@ -85,7 +85,7 @@ export default function Experience() {
               <p className="text-sm text-muted">ID {c.credentialId}</p>
               <p>
                 <a
-                  className="inline-flex min-h-11 items-center font-semibold text-accent no-underline"
+                  className="inline-flex min-h-11 items-center font-semibold text-text no-underline hover:underline"
                   href={c.verifyUrl}
                 >
                   Verify
