@@ -19,7 +19,7 @@ export function Footer() {
       <Container>
         <div className="grid gap-10 py-14 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div>
-            <p className="text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
+            <p className="text-3xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
               {site.name}
             </p>
             <p className="mt-3 max-w-[48ch] text-muted">

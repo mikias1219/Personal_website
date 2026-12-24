@@ -132,7 +132,7 @@ export function PortfolioChat({
         ) : null}
         <Avatar />
         <div className="min-w-0 flex-1">
-          <h2 className="text-[0.95rem] font-semibold" id={headingId}>
+          <h2 className="text-sm font-semibold" id={headingId}>
             Ask Mikias’s AI
           </h2>
         </div>

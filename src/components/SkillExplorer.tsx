@@ -61,7 +61,7 @@ export function SkillExplorer({
               <span className="inline-grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
                 <Icon className="size-5" aria-hidden />
               </span>
-              <h3 className="text-lg font-semibold tracking-tight">{group.title}</h3>
+              <h3 className="text-xl font-semibold tracking-tight">{group.title}</h3>
             </div>
             <ul className="mt-5 flex flex-wrap gap-2">
               {group.items.map((item) => {
@@ -73,7 +73,7 @@ export function SkillExplorer({
                       type="button"
                       aria-pressed={on}
                       onClick={() => setSelected(on ? null : item)}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.8rem] font-medium transition ${
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition ${
                         on
                           ? "border-accent bg-accent text-on-accent"
                           : "border-line bg-surface-2/70 text-muted hover:border-accent/60 hover:text-text"
@@ -82,7 +82,7 @@ export function SkillExplorer({
                       {item}
                       {count ? (
                         <span
-                          className={`inline-grid min-w-4 place-items-center rounded-full px-1 text-[0.65rem] tabular-nums ${
+                          className={`inline-grid min-w-4 place-items-center rounded-full px-1 text-xs tabular-nums ${
                             on ? "bg-black/15" : "bg-accent-soft text-accent"
                           }`}
                           aria-label={`used in ${count} project${count > 1 ? "s" : ""}`}

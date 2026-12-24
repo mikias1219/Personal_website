@@ -262,7 +262,7 @@ export function ChatLauncher() {
               ) : (
                 <>
                   Roles, projects, stack, fit check
-                  <kbd className="ml-2 hidden rounded bg-surface-2 px-1.5 py-0.5 text-[0.65rem] font-semibold sm:inline">
+                  <kbd className="ml-2 hidden rounded bg-surface-2 px-1.5 py-0.5 text-xs font-semibold sm:inline">
                     ⌘K
                   </kbd>
                 </>

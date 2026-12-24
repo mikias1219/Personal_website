@@ -29,13 +29,13 @@ export function CaseStudySections({
     case "problem":
       return (
         <section id="overview" className="space-y-3">
-          <h2 className="text-2xl font-semibold tracking-tight">Overview</h2>
+          <h2 className="text-xl font-semibold tracking-tight">Overview</h2>
           {project.problem ? (
-            <p className="max-w-[70ch] text-base text-muted md:text-lg">
+            <p className="max-w-[70ch] text-base text-muted">
               {project.problem}
             </p>
           ) : null}
-          <p className="max-w-[70ch] text-base text-muted md:text-lg">
+          <p className="max-w-[70ch] text-base text-muted">
             {project.summary}
           </p>
         </section>
@@ -43,15 +43,15 @@ export function CaseStudySections({
     case "screens":
       return project.screenshots?.length ? (
         <section id="screens" className="space-y-4">
-          <h2 className="text-2xl font-semibold tracking-tight">Screens</h2>
+          <h2 className="text-xl font-semibold tracking-tight">Screens</h2>
           <ScreenGallery project={project} />
         </section>
       ) : null;
     case "role":
       return project.role ? (
         <section id="role" className="space-y-3">
-          <h2 className="text-2xl font-semibold tracking-tight">My role</h2>
-          <p className="max-w-[70ch] text-base text-muted md:text-lg">
+          <h2 className="text-xl font-semibold tracking-tight">My role</h2>
+          <p className="max-w-[70ch] text-base text-muted">
             {project.role}
           </p>
         </section>
@@ -59,7 +59,7 @@ export function CaseStudySections({
     case "architecture":
       return project.diagram?.length ? (
         <section id="how-it-works" className="space-y-4">
-          <h2 className="text-2xl font-semibold tracking-tight">
+          <h2 className="text-xl font-semibold tracking-tight">
             How it works
           </h2>
           <div className="overflow-hidden rounded-2xl border border-line">
@@ -85,7 +85,7 @@ export function CaseStudySections({
     case "decisions":
       return project.decisions?.length ? (
         <section id="decisions" className="space-y-4">
-          <h2 className="text-2xl font-semibold tracking-tight">
+          <h2 className="text-xl font-semibold tracking-tight">
             Key decisions
           </h2>
           <ul className="grid gap-3 md:grid-cols-2">
@@ -104,7 +104,7 @@ export function CaseStudySections({
     case "stack":
       return project.stack?.length ? (
         <section id="stack" className="space-y-3">
-          <h2 className="text-2xl font-semibold tracking-tight">Stack</h2>
+          <h2 className="text-xl font-semibold tracking-tight">Stack</h2>
           <ul className="flex flex-wrap gap-2">
             {project.stack.map((s) => (
               <li key={s}>
@@ -117,8 +117,8 @@ export function CaseStudySections({
     case "outcome":
       return project.outcome ? (
         <section id="outcome" className="space-y-3">
-          <h2 className="text-2xl font-semibold tracking-tight">Outcome</h2>
-          <p className="max-w-[70ch] text-base text-muted md:text-lg">
+          <h2 className="text-xl font-semibold tracking-tight">Outcome</h2>
+          <p className="max-w-[70ch] text-base text-muted">
             {project.outcome}
           </p>
         </section>
@@ -126,7 +126,7 @@ export function CaseStudySections({
     case "links":
       return project.githubLink || project.demoLink ? (
         <section id="links" className="space-y-3">
-          <h2 className="text-2xl font-semibold tracking-tight">Links</h2>
+          <h2 className="text-xl font-semibold tracking-tight">Links</h2>
           <p className="flex flex-wrap gap-4 text-sm font-semibold">
             {project.githubLink ? (
               <a

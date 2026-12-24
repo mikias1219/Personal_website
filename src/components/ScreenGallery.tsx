@@ -19,7 +19,7 @@ function toImages(project: Project): LightboxImage[] {
 /** "View screens (n)" on a project card: opens every screenshot full screen. */
 export function ScreensButton({
   project,
-  className = "inline-flex min-h-11 items-center gap-2 rounded-full border border-transparent px-4 text-[0.95rem] font-semibold text-muted transition hover:bg-surface-2 hover:text-text",
+  className = "inline-flex min-h-11 items-center gap-2 rounded-full border border-transparent px-4 text-sm font-semibold text-muted transition hover:bg-surface-2 hover:text-text",
 }: {
   project: Project;
   className?: string;

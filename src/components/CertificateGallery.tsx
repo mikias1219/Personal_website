@@ -155,7 +155,7 @@ export function CertificateGallery({
         .filter((g) => issuer === "All" || issuer === g)
         .map((g) => (
           <section className="mt-10" key={g} aria-labelledby={`issuer-${g}`}>
-            <h2 id={`issuer-${g}`} className="mb-5 text-2xl font-semibold">
+            <h2 id={`issuer-${g}`} className="mb-5 text-xl font-semibold">
               {g}
             </h2>
             <div className="grid gap-5 md:grid-cols-2">

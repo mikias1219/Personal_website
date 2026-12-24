@@ -80,7 +80,7 @@ export function ProjectCard({
               {number}
             </span>
             {project.origin === "company" ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-[0.8rem] font-semibold text-accent">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
                 <Building2 className="size-3.5" aria-hidden /> {project.org}
               </span>
             ) : (
@@ -93,7 +93,7 @@ export function ProjectCard({
           </div>
 
           <div>
-            <h3 className="text-balance text-2xl font-semibold tracking-tight md:text-3xl">
+            <h3 className="text-balance text-xl font-semibold tracking-tight md:text-3xl">
               <ViewTransition name={`project-title-${project.slug}`} share="morph" default="none">
                 <Link href={href} className="no-underline hover:text-accent">
                   {project.title}
@@ -101,7 +101,7 @@ export function ProjectCard({
               </ViewTransition>
             </h3>
             {project.tagline ? (
-              <p className="mt-2 text-base font-medium text-text md:text-lg">
+              <p className="mt-2 text-base font-medium text-text">
                 {project.tagline}
               </p>
             ) : null}
@@ -114,7 +114,7 @@ export function ProjectCard({
             <dl className="grid grid-cols-3 gap-3 border-y border-line py-4">
               {project.highlights.map((h) => (
                 <div key={h.label}>
-                  <dt className="text-lg font-semibold tracking-tight text-text md:text-xl">
+                  <dt className="text-xl font-semibold tracking-tight text-text md:text-xl">
                     {h.value}
                   </dt>
                   <dd className="mt-0.5 text-xs leading-snug text-muted">

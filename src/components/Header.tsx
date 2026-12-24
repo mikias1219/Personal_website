@@ -137,7 +137,7 @@ export function Header() {
                 aria-haspopup="dialog"
               >
                 <Sparkles className="size-4" aria-hidden /> Ask AI
-                <kbd className="hidden rounded bg-black/15 px-1.5 py-0.5 text-[0.65rem] font-semibold md:inline">
+                <kbd className="hidden rounded bg-black/15 px-1.5 py-0.5 text-xs font-semibold md:inline">
                   ⌘K
                 </kbd>
               </button>

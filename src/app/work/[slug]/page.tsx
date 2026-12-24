@@ -108,11 +108,11 @@ export default async function CaseStudy({
               ) : null}
             </ul>
             <ViewTransition name={`project-title-${project.slug}`} share="morph" default="none">
-              <h1 className="text-4xl tracking-tight md:text-5xl">
+              <h1 className="text-3xl tracking-tight md:text-5xl">
                 {project.title}
               </h1>
             </ViewTransition>
-            <p className="mt-4 text-lg text-muted">
+            <p className="mt-4 text-base text-muted md:text-xl">
               {project.tagline ?? project.outcome ?? project.summary}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -149,7 +149,7 @@ export default async function CaseStudy({
           <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
             {project.highlights.map((h) => (
               <div key={h.label} className="bg-surface p-5 md:p-6">
-                <dt className="text-2xl font-semibold tracking-tight text-accent md:text-3xl">
+                <dt className="text-xl font-semibold tracking-tight text-accent md:text-3xl">
                   {h.value}
                 </dt>
                 <dd className="mt-1 text-sm text-muted">{h.label}</dd>
@@ -246,7 +246,7 @@ export default async function CaseStudy({
               <ProjectVisual project={next} />
             </div>
             <span>
-              <span className="block text-xl font-semibold tracking-tight md:text-2xl">
+              <span className="block text-xl font-semibold tracking-tight md:text-xl">
                 {next.title}
               </span>
               <span className="mt-1 block text-sm text-muted">

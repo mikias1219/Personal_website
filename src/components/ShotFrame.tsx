@@ -34,7 +34,7 @@ export function ShotFrame({
         <span className="size-2.5 rounded-full bg-line" />
         <span className="size-2.5 rounded-full bg-line" />
         <span className="size-2.5 rounded-full bg-line" />
-        <span className="ml-2 truncate rounded-md bg-bg/60 px-3 py-0.5 text-[0.7rem] text-muted">
+        <span className="ml-2 truncate rounded-md bg-bg/60 px-3 py-0.5 text-xs text-muted">
           {label}
         </span>
       </div>

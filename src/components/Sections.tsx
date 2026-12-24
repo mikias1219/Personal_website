@@ -31,7 +31,7 @@ import { SocialLinks } from "./SocialLinks";
 export function WorkSection() {
   const all = [...companyProjects, ...personalProjects];
   return (
-    <Section id="work" ariaLabelledby="work-title">
+    <Section id="work" ariaLabelledby="work-title" divided>
       <Container>
         <SectionHead
           titleId="work-title"
@@ -78,7 +78,7 @@ export function Timeline() {
           />
           <div className="card-glow rounded-[1.25rem] border border-line bg-surface p-5 shadow-card md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <h3 className="text-lg font-semibold tracking-tight md:text-xl">
+              <h3 className="text-xl font-semibold tracking-tight md:text-xl">
                 {role.title}
                 {role.current ? (
                   <span className="ml-2 inline-flex rounded-full bg-accent-soft px-2.5 py-0.5 align-middle text-xs font-semibold text-accent">
@@ -94,7 +94,7 @@ export function Timeline() {
               {role.type ? ` · ${role.type}` : ""}
             </p>
             {role.points.length > 0 ? (
-              <ul className="mt-3 max-w-3xl space-y-2 text-sm text-muted md:text-[0.95rem]">
+              <ul className="mt-3 max-w-3xl space-y-2 text-sm text-muted md:text-base">
                 {role.points.slice(0, 4).map((point) => (
                   <li key={point} className="flex gap-2.5">
                     <span
@@ -115,7 +115,7 @@ export function Timeline() {
 
 export function ExperienceSection() {
   return (
-    <Section id="experience" ariaLabelledby="experience-title">
+    <Section id="experience" ariaLabelledby="experience-title" divided>
       <Container>
         <SectionHead
           titleId="experience-title"
@@ -155,7 +155,7 @@ export function ExperienceSection() {
 
 export function SkillsSection() {
   return (
-    <Section id="skills" ariaLabelledby="skills-title">
+    <Section id="skills" ariaLabelledby="skills-title" divided>
       <Container>
         <SectionHead
           titleId="skills-title"
@@ -180,7 +180,7 @@ export function SkillsSection() {
 export function CredentialsSection() {
   const preview = certifications.slice(0, 4);
   return (
-    <Section id="credentials" ariaLabelledby="credentials-title">
+    <Section id="credentials" ariaLabelledby="credentials-title" divided>
       <Container>
         <SectionHead
           titleId="credentials-title"
@@ -214,7 +214,7 @@ export function CredentialsSection() {
             <GraduationCap className="size-6" aria-hidden />
           </span>
           <div>
-            <h3 className="text-lg font-semibold tracking-tight">
+            <h3 className="text-xl font-semibold tracking-tight">
               {education.degree}
             </h3>
             <p className="mt-0.5 text-sm text-muted">
@@ -234,7 +234,7 @@ export function AboutSection() {
   ];
 
   return (
-    <Section id="about" ariaLabelledby="about-title">
+    <Section id="about" ariaLabelledby="about-title" divided>
       <Container>
         <SectionHead
           titleId="about-title"
@@ -243,7 +243,7 @@ export function AboutSection() {
           lede="Who I am, what I work on, and what I’m looking for next."
         />
         <div className="grid items-start gap-10 md:grid-cols-[minmax(0,1fr)_16rem] lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
-          <div className="max-w-[70ch] space-y-4 text-base text-muted md:text-lg">
+          <div className="max-w-[70ch] space-y-4 text-base text-muted">
             {about.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -279,7 +279,7 @@ export function AboutSection() {
 
 export function ContactSection() {
   return (
-    <Section id="contact" ariaLabelledby="contact-title">
+    <Section id="contact" ariaLabelledby="contact-title" divided>
       <Container>
         <SectionHead
           titleId="contact-title"
@@ -295,7 +295,7 @@ export function ContactSection() {
               </p>
               <a
                 href={`mailto:${site.email}`}
-                className="mt-1 inline-flex items-center gap-2 break-all text-lg font-semibold tracking-tight text-text no-underline hover:underline hover:underline"
+                className="mt-1 inline-flex items-center gap-2 break-all text-xl font-semibold tracking-tight text-text no-underline hover:underline hover:underline"
               >
                 <Mail className="size-5 shrink-0" aria-hidden />
                 {site.email}

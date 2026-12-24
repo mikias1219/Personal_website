@@ -17,8 +17,8 @@ export default function Experience() {
     <Container>
       <Section>
         <header className="max-w-3xl">
-          <h1 className="text-4xl tracking-tight md:text-5xl">{site.name}</h1>
-          <p className="mt-3 text-lg text-muted">
+          <h1 className="text-3xl tracking-tight md:text-5xl">{site.name}</h1>
+          <p className="mt-3 text-base text-muted md:text-xl">
             {site.role}, {site.location} ({site.utcOffset})
           </p>
           <p className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
@@ -75,7 +75,7 @@ export default function Experience() {
               id={`verify-${c.id}`}
             >
               <div>
-                <h3 className="text-lg font-semibold">
+                <h3 className="text-xl font-semibold">
                   {c.name.replace("Microsoft Certified: ", "")}
                 </h3>
                 <p className="mt-1 text-sm text-muted">

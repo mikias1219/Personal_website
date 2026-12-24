@@ -49,7 +49,7 @@ export function Hero() {
                 className="size-[4.5rem] rounded-full object-cover object-[50%_14%] ring-2 ring-surface shadow-card"
               />
               <div>
-                <p className="text-lg font-semibold leading-tight">{site.name}</p>
+                <p className="text-xl font-semibold leading-tight">{site.name}</p>
                 <p className="text-sm text-muted">
                   {current.title} · {current.org}
                 </p>
@@ -75,9 +75,9 @@ export function Hero() {
               id="hero-title"
               lead={lead}
               tail={tail || undefined}
-              className="mt-5 max-w-[21ch] text-[2.5rem] leading-[1.05] tracking-tight sm:text-6xl lg:text-[3.25rem] xl:text-[3.75rem]"
+              className="mt-5 max-w-[21ch] text-3xl leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl"
             />
-            <p className="mt-5 max-w-[56ch] text-base text-muted md:text-lg">
+            <p className="mt-5 max-w-[56ch] text-base text-muted">
               {site.statement}
             </p>
 

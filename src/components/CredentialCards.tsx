@@ -85,7 +85,7 @@ export function CredentialCards({ certs }: { certs: Cert[] }) {
                   Verified by {c.issuer}
                   {c.code ? ` · ${c.code}` : ""}
                 </p>
-                <h3 className="mt-2 text-base font-semibold leading-snug tracking-tight md:text-lg">
+                <h3 className="mt-2 text-base font-semibold leading-snug tracking-tight md:text-xl">
                   {short(c.name)}
                 </h3>
                 <p className="mt-1 text-xs text-muted">

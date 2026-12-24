@@ -48,10 +48,10 @@ export default function Certifications() {
           <ArrowLeft className="size-4" /> Back to portfolio
         </Link>
         <header className="mt-6 max-w-3xl">
-          <h1 className="text-4xl tracking-tight md:text-5xl">
+          <h1 className="text-3xl tracking-tight md:text-5xl">
             Certifications
           </h1>
-          <p className="mt-4 text-lg text-muted">
+          <p className="mt-4 text-base text-muted md:text-xl">
             AI engineering, machine learning and data engineering from Microsoft
             and DataCamp. Every certificate has a public verification link, and{" "}
             {pdfs.length} PDF copies are available.
