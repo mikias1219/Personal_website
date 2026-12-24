@@ -150,7 +150,7 @@ export function HeroPrompt() {
       {showPanel ? (
         <div
           id="hero-chat-panel"
-          className="msg-in absolute inset-x-0 border border-line bg-surface top-full z-30 mt-2 flex max-h-[min(26rem,62vh)] flex-col overflow-hidden rounded-2xl shadow-card"
+          className="msg-in mt-3 flex border border-line bg-surface max-h-[min(26rem,62vh)] flex-col overflow-hidden rounded-2xl shadow-card"
         >
           <div className="flex items-center gap-2.5 border-b border-line px-4 py-2.5">
             <Avatar size={28} />

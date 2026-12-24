@@ -40,7 +40,7 @@ export function Hero() {
       <div className="grid-bg" aria-hidden />
       <Container className="relative z-10">
         <section
-          className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 pb-10 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12 lg:pb-14 lg:pt-14"
+          className="grid grid-cols-[minmax(0,1fr)] items-start gap-10 pb-10 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12 lg:pb-14 lg:pt-14"
           aria-labelledby="hero-title"
         >
           <div className="hero-in relative z-20">
@@ -99,7 +99,7 @@ export function Hero() {
           </div>
 
           {operations && shot ? (
-            <figure className="hero-in [animation-delay:80ms]">
+            <figure className="hero-in [animation-delay:80ms] lg:mt-11">
               <Link
                 href={`/work/${operations.slug}`}
                 className="group block rounded-xl no-underline"
