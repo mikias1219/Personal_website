@@ -42,7 +42,7 @@ export default function Experience() {
       </Section>
       <Section>
         <h2 className="mb-6 text-3xl tracking-tight">Experience</h2>
-        <Timeline />
+        <Timeline full />
       </Section>
       <Section>
         <h2 className="mb-4 text-3xl tracking-tight">Education</h2>

@@ -221,6 +221,15 @@ body {
     display: none !important;
   }
 
+  /* Collapsed experience details always print in full. */
+  details.print-open::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+  details.print-open > summary {
+    display: none;
+  }
+
   body {
     background: #fff;
     color: #000;

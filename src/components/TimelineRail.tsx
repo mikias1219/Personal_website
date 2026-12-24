@@ -1,12 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
 import { useRef, type ReactNode } from "react";
 
 /** Timeline list whose rail fills with the accent colour as the reader scrolls past it. */
 export function TimelineRail({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLOListElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 70%", "end 60%"],
@@ -14,14 +13,14 @@ export function TimelineRail({ children }: { children: ReactNode }) {
   const fill = useSpring(scrollYProgress, { stiffness: 200, damping: 40, mass: 0.3 });
 
   return (
-    <ol ref={ref} className="relative space-y-5 pl-8 md:pl-10">
+    <ol ref={ref} className="relative space-y-5 pl-8 md:pl-0">
       <span
-        className="timeline-line absolute bottom-2 left-[0.55rem] top-2 w-px md:left-[0.8rem]"
+        className="timeline-line absolute bottom-2 left-[0.55rem] top-2 w-px md:left-[calc(9rem+1.25rem)]"
         aria-hidden
       />
       <motion.span
-        className="absolute bottom-2 left-[0.55rem] top-2 w-px origin-top bg-accent md:left-[0.8rem]"
-        style={{ scaleY: reduce ? 1 : fill }}
+        className="absolute bottom-2 left-[0.55rem] top-2 w-px origin-top bg-accent md:left-[calc(9rem+1.25rem)] motion-reduce:transform-none!"
+        style={{ scaleY: fill }}
         aria-hidden
       />
       {children}

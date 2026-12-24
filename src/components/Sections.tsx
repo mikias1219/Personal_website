@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
+  ChevronDown,
   Download,
   Mail,
   GraduationCap,
@@ -19,6 +20,7 @@ import { companyProjects, personalProjects } from "@/data/projects";
 import { Button, Card, Container, Section, SectionHead } from "./ui";
 import { ProjectFilter } from "./ProjectFilter";
 import { TimelineRail } from "./TimelineRail";
+import { PrintExpand } from "./PrintExpand";
 import { SkillExplorer } from "./SkillExplorer";
 import { CredentialCards } from "./CredentialCards";
 import { PortraitSwap } from "./PortraitSwap";
@@ -59,57 +61,123 @@ export function WorkSection() {
   );
 }
 
-const isInternship = (title: string) => /intern/i.test(title);
+type Role = (typeof experience)[number];
 
-export function Timeline() {
-  const roles = experience.filter((r) => !isInternship(r.title));
+const MAIN_ORG = "IE Network Solutions";
+const roleKey = (r: Role) => `${r.title}-${r.org}-${r.period}`;
+
+function Bullets({ points }: { points: string[] }) {
   return (
-    <TimelineRail>
-      {roles.map((role) => (
-        <li
-          key={`${role.title}-${role.org}-${role.period}`}
-          className="relative"
-        >
+    <ul className="space-y-2 text-sm text-muted md:text-base">
+      {points.map((point) => (
+        <li key={point} className="flex gap-2.5">
           <span
-            className={`absolute -left-8 top-6 z-10 size-3 rounded-full ring-4 ring-bg md:-left-10 md:size-3.5 ${
-              role.current ? "pulse-dot bg-accent" : "border-2 border-accent bg-bg"
-            }`}
+            className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
             aria-hidden
           />
-          <div className="card-glow rounded-[1.25rem] border border-line bg-surface p-5 shadow-card md:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <h3 className="text-xl font-semibold tracking-tight md:text-xl">
-                {role.title}
-                {role.current ? (
-                  <span className="ml-2 inline-flex rounded-full bg-accent-soft px-2.5 py-0.5 align-middle text-xs font-semibold text-accent">
-                    Current
-                  </span>
-                ) : null}
-              </h3>
-              <p className="text-sm font-medium text-muted">{role.period}</p>
-            </div>
-            <p className="mt-1 text-sm text-muted">
-              {role.org}
-              {role.location ? ` · ${role.location}` : ""}
-              {role.type ? ` · ${role.type}` : ""}
-            </p>
-            {role.points.length > 0 ? (
-              <ul className="mt-3 max-w-3xl space-y-2 text-sm text-muted md:text-base">
-                {role.points.slice(0, 4).map((point) => (
-                  <li key={point} className="flex gap-2.5">
-                    <span
-                      className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
-                      aria-hidden
-                    />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
+          {point}
         </li>
       ))}
-    </TimelineRail>
+    </ul>
+  );
+}
+
+function RoleItem({ role, full }: { role: Role; full: boolean }) {
+  const shown = full ? role.points : role.points.slice(0, 2);
+  const rest = full ? [] : role.points.slice(2);
+  return (
+    <li className="relative md:grid md:grid-cols-[9rem_minmax(0,1fr)] md:gap-x-10">
+      <span
+        className={`absolute -left-8 top-6 z-10 size-3 rounded-full ring-4 ring-bg md:left-[calc(9rem+1.25rem-0.4375rem)] md:size-3.5 ${
+          role.current ? "pulse-dot bg-accent" : "border-2 border-accent bg-bg"
+        }`}
+        aria-hidden
+      />
+      <p className="hidden pt-5 text-right text-sm font-medium leading-snug text-muted md:block">
+        {role.period}
+      </p>
+      <div className="card-glow rounded-[1.25rem] border border-line bg-surface p-5 shadow-card md:p-6">
+        <h3 className="text-xl font-semibold tracking-tight">
+          {role.title}
+          {role.current ? (
+            <span className="ml-2 inline-flex rounded-full bg-accent-soft px-2.5 py-0.5 align-middle text-xs font-semibold text-accent">
+              Current
+            </span>
+          ) : null}
+        </h3>
+        <p className="mt-1 text-sm text-muted">
+          <span className="md:hidden">{role.period} · </span>
+          {role.org}
+          {role.location ? ` · ${role.location}` : ""}
+          {role.type ? ` · ${role.type}` : ""}
+        </p>
+        {shown.length > 0 ? (
+          <div className="mt-3">
+            <Bullets points={shown} />
+          </div>
+        ) : null}
+        {rest.length > 0 ? (
+          <details className="print-open group/more mt-2">
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-text hover:text-accent md:min-h-9 [&::-webkit-details-marker]:hidden">
+              <span className="group-open/more:hidden">Show {rest.length} more</span>
+              <span className="hidden group-open/more:inline">Show less</span>
+            </summary>
+            <div className="mt-1">
+              <Bullets points={rest} />
+            </div>
+          </details>
+        ) : null}
+      </div>
+    </li>
+  );
+}
+
+/** Full = every role and every point (the /experience page). Otherwise the current
+ *  company's roles show two points each and earlier roles collapse. */
+export function Timeline({ full = false }: { full?: boolean }) {
+  const main = full ? experience : experience.filter((r) => r.org === MAIN_ORG);
+  const earlier = full ? [] : experience.filter((r) => r.org !== MAIN_ORG);
+  return (
+    <>
+      <TimelineRail>
+        {main.map((role) => (
+          <RoleItem key={roleKey(role)} role={role} full={full} />
+        ))}
+      </TimelineRail>
+      {earlier.length > 0 ? (
+        <details className="print-open group/earlier mt-6 md:ml-[calc(9rem+2.5rem)]">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-[1.25rem] border border-dashed border-line px-5 text-sm font-semibold hover:border-accent [&::-webkit-details-marker]:hidden">
+            <span>
+              Earlier roles{" "}
+              <span className="font-normal text-muted">({earlier.length})</span>
+            </span>
+            <ChevronDown
+              className="size-4 text-muted transition-transform duration-200 group-open/earlier:rotate-180 motion-reduce:transition-none"
+              aria-hidden
+            />
+          </summary>
+          <ol className="mt-5 space-y-5">
+            {earlier.map((role) => (
+              <li key={roleKey(role)} className="rounded-[1.25rem] border border-line bg-surface p-5 md:p-6">
+                <h3 className="text-base font-semibold tracking-tight md:text-xl">
+                  {role.title}
+                </h3>
+                <p className="mt-1 text-sm text-muted">
+                  {role.period} · {role.org}
+                  {role.location ? ` · ${role.location}` : ""}
+                  {role.type ? ` · ${role.type}` : ""}
+                </p>
+                {role.points.length > 0 ? (
+                  <div className="mt-3">
+                    <Bullets points={role.points} />
+                  </div>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </details>
+      ) : null}
+    </>
   );
 }
 
@@ -129,25 +197,7 @@ export function ExperienceSection() {
           }
         />
         <Timeline />
-        <div className="mt-8 rounded-[1.25rem] border border-dashed border-line p-5 md:p-6">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">
-            Earlier
-          </h3>
-          <ul className="mt-3 divide-y divide-line text-sm">
-            {experience.filter((r) => isInternship(r.title)).map((r) => (
-              <li
-                key={`${r.title}-${r.period}`}
-                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2.5"
-              >
-                <span>
-                  <span className="font-medium">{r.title}</span>
-                  <span className="text-muted"> · {r.org}</span>
-                </span>
-                <span className="text-muted">{r.period}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <PrintExpand />
       </Container>
     </Section>
   );
