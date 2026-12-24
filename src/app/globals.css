@@ -361,6 +361,11 @@ dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 
+/* Product screenshots: a touch dimmer on dark pages so white UI doesn't glare */
+:root[data-theme="dark"] .shot img {
+  filter: brightness(0.92);
+}
+
 /* Certificate thumbnails: white paper, toned down on dark pages */
 :root[data-theme="dark"] .cert-thumb img {
   filter: brightness(0.86);
@@ -422,5 +427,13 @@ dialog::backdrop {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* Horizontal chip rows that swipe on phones */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }

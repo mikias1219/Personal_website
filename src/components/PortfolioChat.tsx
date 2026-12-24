@@ -13,7 +13,7 @@ import { FIT_PREFIX } from "@/lib/fit-check";
 const greeting = `Hi, I’m ${site.name.split(" ")[0]}’s AI assistant. Ask me anything about his experience, projects or skills.`;
 
 /** Starter questions shown before the first message. Answerable from the data files. */
-const starters = [
+export const starters = [
   "What does he do at IE Network Solutions?",
   "What has he built with Azure AI?",
   "What is his main tech stack?",
@@ -47,7 +47,7 @@ function TypedGreeting({ text }: { text: string }) {
   );
 }
 
-function Avatar({ size = 36 }: { size?: number }) {
+export function Avatar({ size = 36 }: { size?: number }) {
   return (
     <span
       className="btn-grad relative inline-grid shrink-0 place-items-center rounded-full text-on-accent"
@@ -56,6 +56,112 @@ function Avatar({ size = 36 }: { size?: number }) {
     >
       <Sparkles style={{ width: size * 0.5, height: size * 0.5 }} />
     </span>
+  );
+}
+
+/** The conversation turns and any error. Shared by the hero prompt and the chat window. */
+export function ChatMessages() {
+  const { messages, busy, error, retry } = usePortfolioConversation();
+  return (
+    <>
+      {messages.map((m, index) => {
+        const isLast = index === messages.length - 1;
+        const streaming = isLast && busy && m.role === "assistant";
+        return m.role === "user" ? (
+          <div
+            className="msg-in btn-grad ml-auto max-w-[88%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md px-4 py-2.5 text-sm font-medium text-on-accent"
+            key={m.id}
+          >
+            <span className="sr-only">You: </span>
+            {m.content.startsWith(FIT_PREFIX)
+              ? "Job description fit check"
+              : m.content}
+          </div>
+        ) : (
+          <div className="msg-in flex items-start gap-2.5" key={m.id}>
+            <Avatar size={28} />
+            <div className="min-w-0 max-w-[88%] rounded-2xl rounded-tl-md bg-surface-2 px-4 py-3 text-sm">
+              <span className="sr-only">Assistant: </span>
+              {m.content ? (
+                <div className={streaming ? "stream-cursor" : ""}>
+                  <ChatAnswer content={m.content} />
+                </div>
+              ) : m.stopped ? (
+                <p className="text-muted">The answer was stopped.</p>
+              ) : (
+                <span
+                  className="inline-flex items-center gap-1.5 py-1.5"
+                  role="status"
+                  aria-label="Finding an answer"
+                >
+                  {[0, 1, 2].map((n) => (
+                    <i
+                      key={n}
+                      className="typing-dot size-2 rounded-full bg-accent"
+                      style={{ animationDelay: `${n * 150}ms` }}
+                    />
+                  ))}
+                </span>
+              )}
+              {m.sources?.length && !streaming ? (
+                <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Related pages">
+                  {m.sources.map((src) => (
+                    <li key={src.href}>
+                      <Link
+                        href={src.href}
+                        className="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-medium text-accent no-underline transition hover:border-accent"
+                      >
+                        {src.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {m.notice ? (
+                <p className="mt-2 text-xs text-muted">{m.notice}</p>
+              ) : null}
+              {m.stopped && m.content && !busy ? (
+                <p className="mt-2 text-xs text-muted">
+                  Stopped early.{" "}
+                  <button
+                    type="button"
+                    className="font-semibold text-link"
+                    onClick={retry}
+                  >
+                    Try again
+                  </button>
+                </p>
+              ) : null}
+            </div>
+          </div>
+        );
+      })}
+
+      {error ? (
+        <div
+          className="rounded-xl border border-danger/30 bg-danger/10 px-3 py-2 text-sm"
+          role="alert"
+        >
+          {error}{" "}
+          <button
+            type="button"
+            className="font-semibold text-link"
+            onClick={retry}
+          >
+            Try again
+          </button>{" "}
+          or{" "}
+          <a
+            href={cv.url}
+            download={cv.filename}
+            className="font-semibold text-link"
+          >
+            download the CV
+          </a>
+          .
+        </div>
+      ) : null}
+    </>
   );
 }
 
@@ -77,7 +183,7 @@ export function PortfolioChat({
   /** Pointer handlers that make the header a drag handle for the floating window. */
   dragProps?: React.HTMLAttributes<HTMLElement>;
 }) {
-  const { messages, busy, error, announcement, send, stop, reset, retry } =
+  const { messages, busy, announcement, send, stop, reset } =
     usePortfolioConversation();
   const [input, setInput] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -193,103 +299,7 @@ export function PortfolioChat({
           </div>
         ) : null}
 
-        {messages.map((m, index) => {
-          const isLast = index === messages.length - 1;
-          const streaming = isLast && busy && m.role === "assistant";
-          return m.role === "user" ? (
-            <div
-              className="msg-in btn-grad ml-auto max-w-[88%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md px-4 py-2.5 text-sm font-medium text-on-accent"
-              key={m.id}
-            >
-              <span className="sr-only">You: </span>
-              {m.content.startsWith(FIT_PREFIX)
-                ? "Job description fit check"
-                : m.content}
-            </div>
-          ) : (
-            <div className="msg-in flex items-start gap-2.5" key={m.id}>
-              <Avatar size={28} />
-              <div className="min-w-0 max-w-[88%] rounded-2xl rounded-tl-md bg-surface-2 px-4 py-3 text-sm">
-                <span className="sr-only">Assistant: </span>
-                {m.content ? (
-                  <div className={streaming ? "stream-cursor" : ""}>
-                    <ChatAnswer content={m.content} />
-                  </div>
-                ) : m.stopped ? (
-                  <p className="text-muted">The answer was stopped.</p>
-                ) : (
-                  <span
-                    className="inline-flex items-center gap-1.5 py-1.5"
-                    role="status"
-                    aria-label="Finding an answer"
-                  >
-                    {[0, 1, 2].map((n) => (
-                      <i
-                        key={n}
-                        className="typing-dot size-2 rounded-full bg-accent"
-                        style={{ animationDelay: `${n * 150}ms` }}
-                      />
-                    ))}
-                  </span>
-                )}
-                {m.sources?.length && !streaming ? (
-                  <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Related pages">
-                    {m.sources.map((src) => (
-                      <li key={src.href}>
-                        <Link
-                          href={src.href}
-                          className="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-medium text-accent no-underline transition hover:border-accent"
-                        >
-                          {src.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {m.notice ? (
-                  <p className="mt-2 text-xs text-muted">{m.notice}</p>
-                ) : null}
-                {m.stopped && m.content && !busy ? (
-                  <p className="mt-2 text-xs text-muted">
-                    Stopped early.{" "}
-                    <button
-                      type="button"
-                      className="font-semibold text-link"
-                      onClick={retry}
-                    >
-                      Try again
-                    </button>
-                  </p>
-                ) : null}
-              </div>
-            </div>
-          );
-        })}
-
-        {error ? (
-          <div
-            className="rounded-xl border border-danger/30 bg-danger/10 px-3 py-2 text-sm"
-            role="alert"
-          >
-            {error}{" "}
-            <button
-              type="button"
-              className="font-semibold text-link"
-              onClick={retry}
-            >
-              Try again
-            </button>{" "}
-            or{" "}
-            <a
-              href={cv.url}
-              download={cv.filename}
-              className="font-semibold text-link"
-            >
-              download the CV
-            </a>
-            .
-          </div>
-        ) : null}
+        <ChatMessages />
       </div>
 
       <form

@@ -6,7 +6,9 @@ import { certifications, cv, experience } from "@/data/experience";
 import { Button, Container } from "./ui";
 import { LocalTime } from "./LocalTime";
 import { SocialLinks } from "./SocialLinks";
-import { PortfolioChat } from "./PortfolioChat";
+import { HeroPrompt } from "./HeroPrompt";
+import { ShotFrame } from "./ShotFrame";
+import { projects } from "@/data/projects";
 import { HeroTitle } from "./HeroTitle";
 
 export function Hero() {
@@ -30,15 +32,18 @@ export function Hero() {
     { label: "Product to production", value: "Roadmap · Code · Releases" },
   ];
 
+  const operations = projects.find((p) => p.slug === "selamnew-operations");
+  const shot = operations?.screenshots?.[0];
+
   return (
-    <div id="top" className="relative isolate overflow-hidden">
+    <div id="top" className="relative isolate z-10 overflow-x-clip">
       <div className="grid-bg" aria-hidden />
       <Container className="relative z-10">
         <section
-          className="grid items-center gap-12 pb-14 pt-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:pb-20 lg:pt-16"
+          className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 pb-10 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12 lg:pb-14 lg:pt-14"
           aria-labelledby="hero-title"
         >
-          <div className="hero-in">
+          <div className="hero-in relative z-20">
             <div className="flex items-center gap-3">
               <Image
                 src="/portraits/portrait-suit-480.webp"
@@ -46,10 +51,10 @@ export function Hero() {
                 width={160}
                 height={160}
                 priority
-                className="size-[4.5rem] rounded-full object-cover object-[50%_14%] ring-2 ring-surface shadow-card"
+                className="size-14 rounded-full object-cover object-[50%_14%] ring-2 ring-surface"
               />
               <div>
-                <p className="text-xl font-semibold leading-tight">{site.name}</p>
+                <p className="text-base font-semibold leading-tight">{site.name}</p>
                 <p className="text-sm text-muted">
                   {current.title} · {current.org}
                 </p>
@@ -58,7 +63,7 @@ export function Hero() {
 
             <Link
               href="/#contact"
-              className="group relative mt-7 flex w-fit items-center gap-2.5 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-sm font-medium text-text no-underline backdrop-blur transition hover:border-ok/60"
+              className="group relative mt-6 flex w-fit items-center gap-2.5 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-sm font-medium text-text no-underline backdrop-blur transition hover:border-ok/60"
             >
               <span
                 className="pulse-dot relative size-2 shrink-0 rounded-full bg-ok"
@@ -81,7 +86,7 @@ export function Hero() {
               {site.statement}
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
               <Button href={cv.url} download={cv.filename}>
                 <Download className="size-4" /> Download CV
               </Button>
@@ -90,35 +95,52 @@ export function Hero() {
               </Button>
             </div>
 
-            <dl className="mt-10 grid max-w-xl gap-x-6 gap-y-4 border-t border-line pt-6 sm:grid-cols-3">
+            <HeroPrompt />
+          </div>
+
+          {operations && shot ? (
+            <figure className="hero-in [animation-delay:80ms]">
+              <Link
+                href={`/work/${operations.slug}`}
+                className="group block rounded-xl no-underline"
+                aria-label={`${operations.title} case study`}
+              >
+                <ShotFrame
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  label={operations.title}
+                  priority
+                  crop={{ x: 232, y: 36, w: 1030, h: 640 }}
+                  sizes="(max-width: 1024px) 120vw, 760px"
+                />
+              </Link>
+              <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-muted">
+                <span>
+                  <span className="font-medium text-text">{operations.title}</span> · portfolio dashboard, sample data
+                </span>
+                <Link href={`/work/${operations.slug}`} className="text-link text-sm font-medium">
+                  Read the case study
+                </Link>
+              </figcaption>
+            </figure>
+          ) : null}
+
+          <div className="flex flex-col gap-4 border-t border-line pt-5 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between">
+            <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
               {facts.map((f) => (
-                <div key={f.label}>
-                  <dt className="text-xs font-medium uppercase tracking-wider text-muted">
-                    {f.label}
-                  </dt>
-                  <dd className="mt-1 text-sm font-semibold leading-snug">
-                    {f.value}
-                  </dd>
+                <div key={f.label} className="flex flex-wrap gap-x-1.5">
+                  <dt className="text-muted">{f.label}:</dt>
+                  <dd className="font-medium">{f.value}</dd>
                 </div>
               ))}
             </dl>
-
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <SocialLinks includeEmail={false} />
               <p className="text-sm text-muted">
                 <LocalTime />
               </p>
-            </div>
-          </div>
-
-          <div className="hero-in [animation-delay:80ms]">
-            <div className="relative">
-              <div
-                id="ask"
-                className="chat-surface flex h-[30rem] scroll-mt-28 flex-col overflow-hidden rounded-[1.5rem] shadow-card sm:h-[32rem] lg:h-[38rem]"
-              >
-                <PortfolioChat variant="hero" headingId="hero-chat-title" />
-              </div>
             </div>
           </div>
         </section>
