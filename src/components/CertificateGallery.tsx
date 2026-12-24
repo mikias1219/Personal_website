@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Download, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import type { Credential } from "@/data/experience";
+import { FilterPills } from "./FilterPills";
 import { Lightbox, useLightbox } from "./Lightbox";
 
 type Issuer = "All" | Credential["issuer"];
@@ -122,32 +123,22 @@ export function CertificateGallery({
   return (
     <>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-        <div
-          className="flex flex-wrap gap-2"
-          role="group"
-          aria-label="Filter certificates by issuer"
-        >
-          {options.map((o) => (
-            <button
-              key={o}
-              type="button"
-              className={`rounded-full border px-3.5 py-2 text-sm transition ${
-                issuer === o
-                  ? "border-text bg-text text-bg"
-                  : "border-line bg-surface text-muted hover:border-text hover:text-text"
-              }`}
-              aria-pressed={issuer === o}
-              onClick={() => setIssuer(o)}
-            >
-              {o} (
-              {o === "All"
+        <FilterPills
+          label="Filter certificates by issuer"
+          tone="ink"
+          active={issuer}
+          onChange={setIssuer}
+          options={options.map((o) => ({
+            id: o,
+            label: o,
+            count:
+              o === "All"
                 ? credentials.length
-                : credentials.filter((c) => c.issuer === o).length}
-              )
-            </button>
-          ))}
-        </div>
-        <p className="text-sm text-muted" role="status">
+                : credentials.filter((c) => c.issuer === o).length,
+          }))}
+          status={`Showing ${shown.length} of ${credentials.length} certificates`}
+        />
+        <p className="text-sm text-muted" aria-hidden="true">
           Showing {shown.length} of {credentials.length}
         </p>
       </div>

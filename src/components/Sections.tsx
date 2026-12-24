@@ -22,7 +22,7 @@ import { ProjectFilter } from "./ProjectFilter";
 import { TimelineRail } from "./TimelineRail";
 import { PrintExpand } from "./PrintExpand";
 import { SkillExplorer } from "./SkillExplorer";
-import { CredentialCards } from "./CredentialCards";
+import { CredentialList } from "./CredentialList";
 import { PortraitSwap } from "./PortraitSwap";
 import { ContactForm } from "./ContactForm";
 import { AskAiButton } from "./AskAiButton";
@@ -242,29 +242,17 @@ export function CredentialsSection() {
               href="/certifications"
               className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-text no-underline hover:underline"
             >
-              Full gallery <ArrowUpRight className="size-4" />
+              View all {certifications.length} <ArrowUpRight className="size-4" />
             </Link>
           }
         />
-        <CredentialCards
-          certs={preview.map((c) => ({
-            id: c.id,
-            name: c.name,
-            issuer: c.issuer,
-            code: c.code,
-            issued: c.issued,
-            validTo: c.validTo,
-            verifyUrl: c.verifyUrl,
-            pdfUrl: c.pdfUrl,
-            previewUrl: c.previewUrl,
-          }))}
-        />
+        <CredentialList certs={preview} />
         <Card className="mt-6 flex items-center gap-4">
           <span className="inline-grid size-12 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
             <GraduationCap className="size-6" aria-hidden />
           </span>
           <div>
-            <h3 className="text-xl font-semibold tracking-tight">
+            <h3 className="text-lg font-semibold tracking-tight md:text-xl">
               {education.degree}
             </h3>
             <p className="mt-0.5 text-sm text-muted">
