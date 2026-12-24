@@ -24,7 +24,7 @@ export function ShotFrame({
   sizes?: string;
   className?: string;
   /** Show only this region of the image, in source pixels, scaled to fill the frame. */
-  crop?: { x: number; y: number; w: number; h: number };
+  crop?: Crop;
 }) {
   return (
     <div
@@ -42,25 +42,15 @@ export function ShotFrame({
         </span>
       </div>
       {crop ? (
-        <div
-          className="relative overflow-hidden bg-surface-2"
-          style={{ aspectRatio: `${crop.w} / ${crop.h}` }}
-        >
-          <Image
-            src={src}
-            alt={alt}
-            width={width}
-            height={height}
-            priority={priority}
-            sizes={sizes}
-            className="absolute max-w-none origin-top-left transition duration-500 ease-out group-hover:scale-[1.02]"
-            style={{
-              width: `${(width / crop.w) * 100}%`,
-              left: `${(-crop.x / crop.w) * 100}%`,
-              top: `${(-crop.y / crop.h) * 100}%`,
-            }}
-          />
-        </div>
+        <CroppedImage
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          crop={crop}
+          priority={priority}
+          sizes={sizes}
+        />
       ) : (
         <Image
           src={src}
@@ -69,9 +59,57 @@ export function ShotFrame({
           height={height}
           priority={priority}
           sizes={sizes}
-          className="block h-auto w-full bg-surface-2 transition duration-500 ease-out group-hover:scale-[1.03]"
+          className="block h-auto w-full bg-surface-2 transition duration-200 ease-out group-hover:scale-[1.02]"
         />
       )}
+    </div>
+  );
+}
+
+export type Crop = { x: number; y: number; w: number; h: number };
+
+/**
+ * Shows one region of a screenshot (in source pixels), scaled to fill a box
+ * with the region's aspect ratio. Used for edge-to-edge card and hero media.
+ */
+export function CroppedImage({
+  src,
+  alt,
+  width,
+  height,
+  crop,
+  priority = false,
+  sizes,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  crop: Crop;
+  priority?: boolean;
+  sizes?: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`relative overflow-hidden bg-surface-2 ${className}`}
+      style={{ aspectRatio: `${crop.w} / ${crop.h}` }}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        priority={priority}
+        sizes={sizes}
+        className="absolute max-w-none origin-top-left transition duration-200 ease-out group-hover:scale-[1.02]"
+        style={{
+          width: `${(width / crop.w) * 100}%`,
+          left: `${(-crop.x / crop.w) * 100}%`,
+          top: `${(-crop.y / crop.h) * 100}%`,
+        }}
+      />
     </div>
   );
 }
