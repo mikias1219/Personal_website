@@ -130,7 +130,7 @@ export function CaseStudySections({
           <p className="flex flex-wrap gap-4 text-sm font-semibold">
             {project.githubLink ? (
               <a
-                className="inline-flex min-h-11 items-center gap-2 text-accent no-underline"
+                className="inline-flex min-h-11 items-center gap-2 text-text no-underline hover:underline"
                 href={project.githubLink}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -140,7 +140,7 @@ export function CaseStudySections({
             ) : null}
             {project.demoLink ? (
               <a
-                className="inline-flex min-h-11 items-center gap-2 text-accent no-underline"
+                className="inline-flex min-h-11 items-center gap-2 text-text no-underline hover:underline"
                 href={project.demoLink}
                 target="_blank"
                 rel="noopener noreferrer"

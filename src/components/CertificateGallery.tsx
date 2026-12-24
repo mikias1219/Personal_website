@@ -86,7 +86,7 @@ function CertificateCard({ c }: { c: Credential }) {
       </ul>
       <p className="mt-auto flex flex-wrap gap-4 text-sm font-semibold">
         <a
-          className="inline-flex min-h-11 items-center gap-1 text-accent no-underline"
+          className="inline-flex min-h-11 items-center gap-1 text-text no-underline hover:underline"
           href={c.verifyUrl}
           target="_blank"
           rel="noopener noreferrer"

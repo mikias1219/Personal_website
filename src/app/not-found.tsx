@@ -21,7 +21,7 @@ export default function NotFound() {
         </div>
         <p className="mt-4 text-sm">
           Or{" "}
-          <Link href="/#contact" className="font-semibold text-accent underline">
+          <Link href="/#contact" className="font-semibold text-link">
             contact Mikias
           </Link>
           .

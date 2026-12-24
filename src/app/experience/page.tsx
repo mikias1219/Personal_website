@@ -24,7 +24,7 @@ export default function Experience() {
           <p className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
             {socials.map((s) => (
               <a
-                className="min-h-11 inline-flex items-center text-accent no-underline"
+                className="min-h-11 inline-flex items-center text-text no-underline hover:underline"
                 key={s.label}
                 href={s.href}
               >
@@ -85,7 +85,7 @@ export default function Experience() {
               <p className="text-sm text-muted">ID {c.credentialId}</p>
               <p>
                 <a
-                  className="inline-flex min-h-11 items-center font-semibold text-accent no-underline"
+                  className="inline-flex min-h-11 items-center font-semibold text-text no-underline hover:underline"
                   href={c.verifyUrl}
                 >
                   Verify

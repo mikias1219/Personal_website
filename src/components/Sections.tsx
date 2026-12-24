@@ -86,7 +86,7 @@ export function Timeline() {
                   </span>
                 ) : null}
               </h3>
-              <p className="text-sm font-medium text-accent">{role.period}</p>
+              <p className="text-sm font-medium text-muted">{role.period}</p>
             </div>
             <p className="mt-1 text-sm text-muted">
               {role.org}
@@ -190,7 +190,7 @@ export function CredentialsSection() {
           action={
             <Link
               href="/certifications"
-              className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent no-underline"
+              className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-text no-underline hover:underline"
             >
               Full gallery <ArrowUpRight className="size-4" />
             </Link>
@@ -295,7 +295,7 @@ export function ContactSection() {
               </p>
               <a
                 href={`mailto:${site.email}`}
-                className="mt-1 inline-flex items-center gap-2 break-all text-lg font-semibold tracking-tight text-accent no-underline hover:underline"
+                className="mt-1 inline-flex items-center gap-2 break-all text-lg font-semibold tracking-tight text-text no-underline hover:underline hover:underline"
               >
                 <Mail className="size-5 shrink-0" aria-hidden />
                 {site.email}

@@ -96,7 +96,7 @@ export function CredentialCards({ certs }: { certs: Cert[] }) {
                     href={c.verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1 text-accent no-underline"
+                    className="inline-flex min-h-11 items-center gap-1 text-text no-underline hover:underline"
                   >
                     Verify <ExternalLink className="size-3.5" />
                   </a>

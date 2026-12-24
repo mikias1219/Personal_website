@@ -172,7 +172,7 @@ export function Header() {
               ))}
               <button
                 type="button"
-                className="rounded-xl px-3 py-3 text-left text-base font-medium text-accent hover:bg-surface-2"
+                className="rounded-xl px-3 py-3 text-left text-base font-medium text-text hover:bg-surface-2"
                 onClick={() => {
                   setOpen(false);
                   openPanel();

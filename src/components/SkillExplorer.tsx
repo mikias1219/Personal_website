@@ -141,7 +141,7 @@ export function SkillExplorer({
                             send(`Where has Mikias used ${open}?`);
                             openPanel();
                           }}
-                          className="font-semibold text-accent underline underline-offset-2 disabled:opacity-50"
+                          className="font-semibold text-link underline-offset-2 disabled:opacity-50"
                         >
                           Ask the AI where I’ve used it
                         </button>

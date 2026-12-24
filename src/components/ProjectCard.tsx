@@ -101,7 +101,7 @@ export function ProjectCard({
               </ViewTransition>
             </h3>
             {project.tagline ? (
-              <p className="mt-2 text-base font-medium text-accent md:text-lg">
+              <p className="mt-2 text-base font-medium text-text md:text-lg">
                 {project.tagline}
               </p>
             ) : null}

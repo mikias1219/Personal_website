@@ -115,8 +115,8 @@ export function SectionHead({
     <div className="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
       <div className="max-w-2xl">
         {eyebrow ? (
-          <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-            <span className="h-px w-6 bg-accent" aria-hidden />
+          <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
+            <span className="h-px w-6 bg-line" aria-hidden />
             {eyebrow}
           </p>
         ) : null}

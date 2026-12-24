@@ -62,7 +62,7 @@ export default function Certifications() {
           Verification links open the issuer’s own credential page. Microsoft
           PDFs are print copies of those records; DataCamp PDFs are the original
           certificates.{" "}
-          <Link className="font-semibold text-accent underline" href="/#contact">
+          <Link className="font-semibold text-link" href="/#contact">
             Talk about a role or project
           </Link>
         </p>

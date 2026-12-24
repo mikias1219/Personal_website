@@ -176,7 +176,7 @@ export function ContactForm() {
             ? (
               <>
                 {error}{" "}
-                <a className="font-semibold text-accent underline" href={`mailto:${site.email}`}>
+                <a className="font-semibold text-link" href={`mailto:${site.email}`}>
                   Email {site.email}
                 </a>
               </>

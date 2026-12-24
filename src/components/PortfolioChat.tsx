@@ -254,7 +254,7 @@ export function PortfolioChat({
                     Stopped early.{" "}
                     <button
                       type="button"
-                      className="font-semibold text-accent underline"
+                      className="font-semibold text-link"
                       onClick={retry}
                     >
                       Try again
@@ -274,7 +274,7 @@ export function PortfolioChat({
             {error}{" "}
             <button
               type="button"
-              className="font-semibold text-accent underline"
+              className="font-semibold text-link"
               onClick={retry}
             >
               Try again
@@ -283,7 +283,7 @@ export function PortfolioChat({
             <a
               href={cv.url}
               download={cv.filename}
-              className="font-semibold text-accent underline"
+              className="font-semibold text-link"
             >
               download the CV
             </a>
